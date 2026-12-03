@@ -1,0 +1,46 @@
+.mac33-preview {
+  width: min(1120px, calc(100% - 40px));
+  margin: clamp(32px, 7vw, 88px) auto;
+}
+
+.mac33-preview .mac33-label {
+  margin-bottom: 8px;
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.mac33-preview h2 {
+  margin: 0 0 24px;
+}
+
+.mac33-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.mac33-preview figure {
+  margin: 0;
+}
+
+.mac33-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.mac33-preview figcaption {
+  margin-top: 12px;
+}
+
+.mac33-preview figcaption strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+@media (max-width: 720px) {
+  .mac33-preview-grid {
+    grid-template-columns: 1fr;
+  }
+}

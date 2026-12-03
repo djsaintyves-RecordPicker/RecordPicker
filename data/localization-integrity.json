@@ -8,7 +8,7 @@
     "en-au": "e2e32b729378ae86186d8376c7ab6339338644b67d662f087db5cf6599a71041",
     "en-ca": "0b67375e01f7d000c6f484655ec1a502a94ba918b47bca626c22448323bc4b10",
     "en-gb": "34d0c8d0a99d71877a7eca399c1e3189214d2418742e698d03e46258958d0607",
-    "en-us": "bb806871afdefd0fe05dd49b4f9293bf98de19b8f398e2835bb622a252114636",
+    "en-us": "a862304f68e4a065adfae78d3e2fa7e311b433232d37246739a86054dcd283e8",
     "es-es": "7b188b25788cc3a7b3dd465fe31b3f582b271c5506efbd81f112564907e2e9a6",
     "es-mx": "12bf51b7892a60f1a5517582f21bec44a2bb61a6a85f70035596ea1f71f497f5",
     "fi": "24963e05f0fb456234b75cc6e23465d33df31dd59e70d2e68499f5a70ed0ae90",
@@ -26,7 +26,7 @@
     "pt-br": "179882a7d55e4d3e29299abfb9d60df4a0991f4cf5774c860aef582d1af1ed7f",
     "pt-pt": "d7c402868903b21b99c9f0d3f448ce77322922a4739b06a3380c4f395a817e39",
     "ru": "127c8cd6a5088cf414d5f87cb2840b0a19fb2e8883a29453490f81ba7ebd46fa",
-    "shared": "f7c7ec27938297e8772bbe974adb0f6f374858d315e7240603446685b34ca2c2",
+    "shared": "f0d02967878094119eef4b1926243e2ad1b12cb0dbe956897a0e72caf8d023b1",
     "sv": "bf5c027daad4413e50fa8ff6f6f4ccbc1b69b688c9f3d07a7a96900d0eda2904",
     "th": "f85af6147d3505391026ba574229cf668df80be4045d818fea94e70769831f53",
     "tr": "c190287373f9df2983d09e2f3bde69b0a4f5dcbe1412877780b7ae7a660b76ab",
@@ -36,6 +36,6 @@
   },
   "locale_group_count": 33,
   "page_count": 1066,
-  "review_reason": "Align Open Graph and Twitter preview metadata on 14 French and British pages",
+  "review_reason": "Publish an explicitly labeled Mac 3.3 preview with authentic Carousel and Crate Digging captures",
   "schema": 1
 }

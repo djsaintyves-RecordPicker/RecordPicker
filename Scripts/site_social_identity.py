@@ -11,6 +11,7 @@ from site_campaign_links import normalize as normalize_campaign_links
 ROOT = Path(__file__).resolve().parents[1]
 IMAGES = {
     'features': ('/assets/social/social-home.png?v=20260924-v26', 'Record Picker'),
+    'mac-preview': ('/assets/social/mac33-preview.jpg', 'Record Picker 3.3 for Mac'),
     'hub': ('/assets/brand/rps/icon-512.png', 'Record Picker Studio'),
     'dulpi': ('/apps/assets/dulpi-icon.png', 'Dulpi'),
     'music': ('/apps/assets/october-mess-s05e02.webp', 'My Musical Update'),
@@ -41,15 +42,21 @@ def normalize(raw, kind):
     assert head.title and head.canonical, kind
     image, alt = IMAGES[kind]
     if kind == 'features': alt = head.title
+    if kind == 'mac-preview' and '<html lang="fr' in raw:
+        alt = 'Aperçu de Record Picker 3.3 sur Mac'
+    elif kind == 'mac-preview':
+        alt = 'Preview of Record Picker 3.3 for Mac'
     values = {
         'og:type': head.meta.get('og:type', 'website'),
         'og:title': head.title, 'og:description': head.meta['description'],
         'og:url': head.canonical, 'og:site_name': 'Record Picker Studio',
         'og:image': 'https://recordpicker.app'+image, 'og:image:alt': alt,
-        'twitter:card': 'summary_large_image' if kind == 'features' else 'summary', 'twitter:title': head.title,
+        'twitter:card': 'summary_large_image' if kind in {'features', 'mac-preview'} else 'summary', 'twitter:title': head.title,
         'twitter:description': head.meta['description'],
         'twitter:image': 'https://recordpicker.app'+image, 'twitter:image:alt': alt,
     }
+    if kind == 'mac-preview':
+        values.update({'og:image:width': '1200', 'og:image:height': '630'})
     for key, value in values.items():
         attr = 'property' if key.startswith('og:') else 'name'
         tag = '<meta '+attr+'="'+key+'" content="'+escape(value, quote=True)+'">'
@@ -78,8 +85,9 @@ def pages():
     for relative in feature_pages['pages']:
         yield ROOT/relative, 'features'
     mac_pages = json.loads((ROOT/'data/mac-search-metadata-2026-10-22.json').read_text())
+    preview_pages = {'mac-app/index.html', 'en-gb/mac-app/index.html', 'fr/mac-app/index.html'}
     for relative in mac_pages['pages']:
-        yield ROOT/relative, 'features'
+        yield ROOT/relative, 'mac-preview' if relative in preview_pages else 'features'
 
 def main():
     parser = argparse.ArgumentParser()
