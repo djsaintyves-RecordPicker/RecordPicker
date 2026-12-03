@@ -32,6 +32,8 @@ DUPLICATE_INFORMATION_ROUTES = {
     'choose-vinyl-record', 'random-vinyl-record-picker', 'manage-vinyl-collection',
     'support', 'privacy', 'readme', 'screenshots',
 }
+# The UK editorial pages carry a distinct policy, help content or presentation.
+UK_EDITORIAL_ROUTES = {'privacy', 'readme', 'screenshots', 'support'}
 CANONICAL = re.compile(r'<link rel="canonical" href="([^"]+)">')
 ALTERNATE = re.compile(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">')
 ANCHOR_HREF = re.compile(r'(<a\b[^>]*?\shref\s*=\s*)([\"\'])(.*?)(\2)', re.I)
@@ -71,7 +73,10 @@ def public_url(locale: str, route: str) -> str:
 def canonical_for(path: Path, root: Path = ROOT) -> str:
     locale, route = identity(path, root)
     counterpart_locale = locale
-    if locale == 'en-us' or (locale in {'en-au', 'en-ca', 'en-gb'} and route in DUPLICATE_INFORMATION_ROUTES):
+    regional_duplicate = (locale in {'en-au', 'en-ca', 'en-gb'}
+                          and route in DUPLICATE_INFORMATION_ROUTES
+                          and (locale != 'en-gb' or route not in UK_EDITORIAL_ROUTES))
+    if locale == 'en-us' or regional_duplicate:
         counterpart_locale = ''
     elif locale == 'fr-ca' and route in DUPLICATE_INFORMATION_ROUTES | {'mac-app'}:
         counterpart_locale = 'fr'

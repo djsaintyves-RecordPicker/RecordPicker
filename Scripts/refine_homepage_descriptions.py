@@ -159,6 +159,28 @@ FORBIDDEN = (
 SEARCH_DESCRIPTION_OVERRIDES = {'': 'Catalogue your vinyl records and CDs, import a Discogs CSV and rediscover albums with Random Pick. Free for up to 100 records; Light or Pro, with no subscription.', 'fr': 'Cataloguez vos vinyles et CD, importez un CSV Discogs et retrouvez quoi écouter avec Random Pick. Gratuit jusqu’à 100 disques, puis Light ou Pro en achat unique sans abonnement.', 'it': 'Cataloga vinili e CD, importa un CSV Discogs e riscopri gli album con una selezione casuale personalizzabile. Gratis fino a 100 dischi; Pro a vita senza abbonamento.', 'pt-br': 'Organize sua coleção de vinis e CDs, importe um CSV do Discogs e redescubra álbuns com um sorteio personalizável. Grátis até 100 discos; Pro vitalício sem assinatura.', 'pt-pt': 'Organize a sua coleção de vinis e CD, importe um CSV do Discogs e redescubra álbuns com uma seleção aleatória personalizável. Grátis até 100 discos; Pro vitalício sem subscrição.', 'fr-ca': 'Cataloguez vos vinyles et CD, importez un CSV Discogs et retrouvez quoi écouter avec Random Pick. Gratuit jusqu’à 100 disques, puis Light ou Pro en achat unique sans abonnement. Découvrez l’app au Canada.', 'en-us': 'Catalog your vinyl records and CDs, import a Discogs CSV and rediscover albums with Random Pick. Free for up to 100 records; Light or Pro, with no subscription. Discover Record Picker in the United States.', 'en-gb': 'Catalogue your vinyl records and CDs, import a Discogs CSV and rediscover albums with Random Pick. Free for up to 100 records; Light or Pro, with no subscription. Discover Record Picker in the United Kingdom.', 'en-au': 'Catalogue your vinyl records and CDs, import a Discogs CSV and rediscover albums with Random Pick. Free for up to 100 records; Light or Pro, with no subscription. Discover Record Picker in Australia.', 'en-ca': 'Catalogue your vinyl records and CDs, import a Discogs CSV and rediscover albums with Random Pick. Free for up to 100 records; Light or Pro, with no subscription. Discover Record Picker in Canada.'}
 COPY.update({locale: (description, COPY[locale][1]) for locale, description in SEARCH_DESCRIPTION_OVERRIDES.items()})
 
+# These homepages use the newer landing-page layout and shorter hero copy.
+MODERN_HOMEPAGE_COPY = {
+    "": (
+        "Catalogue your vinyl and CDs and choose what to play with Random Pick, Mood Pick and Today’s Pick. Free for up to 100 records.",
+        "Record Picker catalogues your vinyl and CDs, then helps you choose what to play from the records you already own.",
+    ),
+    "fr": (
+        "Cataloguez vos vinyles et CD et choisissez quoi écouter avec Random Pick, Mood Pick et Today’s Pick. Gratuit jusqu’à 100 disques.",
+        "Record Picker catalogue vos vinyles et vos CD, puis vous aide à choisir quoi écouter parmi les disques que vous possédez déjà.",
+    ),
+    "en-gb": (
+        "Catalogue your vinyl and CDs on iPhone, iPad and Mac, and rediscover what to play with Record Picker. Free for up to 100 records.",
+        "Record Picker catalogues your vinyl and CDs, then helps you choose what to play from the records you already own.",
+    ),
+}
+COPY.update(MODERN_HOMEPAGE_COPY)
+for locale in ("es-es", "es-mx"):
+    COPY[locale] = (
+        "Cataloga tus vinilos y CD y elige qué escuchar con la selección aleatoria, Mood Pick y el Disco del día en iPhone, iPad, Apple Watch y Mac.",
+        COPY[locale][1],
+    )
+
 RANDOM_TERMS: dict[str, tuple[tuple[str, str], ...]] = {
     "ar": (("عمليات السحب العادلة", "الاختيار العشوائي القابل للتخصيص"), ("اختيار عادل", "اختيار عشوائي قابل للتخصيص")),
     "ca": (("Sorteig equilibrat", "Selecció aleatòria personalitzable"),),
@@ -198,7 +220,7 @@ HOME_RANDOM_BODY: dict[str, str] = {
     "el": "Το Random Pick προτείνει ένα αρχείο από την κατάλληλη συλλογή. Χρησιμοποιήστε τα στοιχεία ελέγχου επιλογής και αποκλεισμού που είναι διαθέσιμα στην έκδοσή σας για να προσαρμόσετε την κλήρωση στη στιγμή.",
     "en-au": "Random Pick proposes a record from the eligible collection. Use the selection and exclusion controls available in your version to adapt the draw to the moment.",
     "en-ca": "Random Pick proposes a record from the eligible collection. Use the selection and exclusion controls available in your version to adapt the draw to the moment.",
-    "en-gb": "Random Pick proposes a record from the eligible collection. Use the selection and exclusion controls available in your version to adapt the draw to the moment.",
+    "en-gb": "A draw from your own records, with your filters and favourites, without repeating the same artists.",
     "en-us": "Random Pick proposes a record from the eligible collection. Use the selection and exclusion controls available in your version to adapt the draw to the moment.",
     "es-es": "Random Pick propone un registro de la colección elegible. Utiliza los controles de selección y exclusión disponibles en tu versión para adaptar el sorteo al momento.",
     "es-mx": "Random Pick propone un registro de la colección elegible. Utiliza los controles de selección y exclusión disponibles en tu versión para adaptar el sorteo al momento.",
@@ -226,8 +248,9 @@ def page_for(locale: str) -> Path:
     return ROOT / locale / "index.html" if locale else ROOT / "index.html"
 
 
-def visible_deck(text: str) -> str:
-    match = re.search(r'<p class="deck">(.*?)</p>', text, flags=re.DOTALL)
+def visible_deck(text: str, modern: bool = False) -> str:
+    class_name = "lead" if modern else "deck"
+    match = re.search(rf'<p class="{class_name}">(.*?)</p>', text, flags=re.DOTALL)
     if not match:
         raise AssertionError("localized homepage has no normalized deck")
     return unescape(re.sub(r"<[^>]+>", "", match.group(1)))
@@ -242,12 +265,17 @@ def update(locale: str, meta: str, deck: str) -> None:
         ("property", "og:description"),
         ("name", "twitter:description"),
     ):
-        text = re.sub(
+        text, count = re.subn(
             rf'(<meta {attr}="{name}" content=")[^"]*(">)',
             rf"\g<1>{encoded_meta}\g<2>",
             text,
             count=1,
         )
+        if locale in MODERN_HOMEPAGE_COPY and not count:
+            text = text.replace('</head>', f'<meta {attr}="{name}" content="{encoded_meta}"></head>', 1)
+    if locale in MODERN_HOMEPAGE_COPY:
+        path.write_text(text, encoding="utf-8")
+        return
     encoded_deck = escape(deck, quote=False)
     if '<p class="deck">' in text:
         text = re.sub(
@@ -298,13 +326,19 @@ def audit() -> None:
         )
         found_value = unescape(found_meta.group(1)) if found_meta else ""
         assert found_meta and (found_value == meta or found_value.startswith(meta + " · ")), locale or "root"
-        assert visible_deck(text) == deck, locale or "root"
+        modern = locale in MODERN_HOMEPAGE_COPY
+        assert visible_deck(text, modern) == deck, locale or "root"
+        if modern:
+            for tag in ('property="og:description"', 'name="twitter:description"'):
+                social = re.search(rf'<meta {tag} content="([^"]+)">', text)
+                assert social and unescape(social.group(1)) == meta, (locale or "root", tag)
         lowered = unescape(text).casefold()
         for phrase in FORBIDDEN:
             assert phrase.casefold() not in lowered, (locale or "root", phrase)
-        for required in ("Mood Pick", "iCloud", "iPhone", "iPad", "Apple Watch"):
-            assert required in deck, (locale or "root", required)
-        assert "Mac" in deck or "Makiem" in deck, locale or "root"
+        if not modern:
+            for required in ("Mood Pick", "iCloud", "iPhone", "iPad", "Apple Watch"):
+                assert required in deck, (locale or "root", required)
+            assert "Mac" in deck or "Makiem" in deck, locale or "root"
     for locale, replacements in RANDOM_TERMS.items():
         combined = "\n".join(
             unescape(path.read_text(encoding="utf-8"))

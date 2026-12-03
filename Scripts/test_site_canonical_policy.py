@@ -29,7 +29,8 @@ class CanonicalPolicyTests(unittest.TestCase):
             self.page('fr', route)
             for locale in ('en-au', 'en-ca', 'en-gb', 'en-us'):
                 path = self.page(locale, route)
-                self.assertEqual(policy.canonical_for(path, self.root), f'{policy.SITE}/{route}/')
+                expected_locale = 'en-gb' if locale == 'en-gb' and route in {'support', 'privacy'} else ''
+                self.assertEqual(policy.canonical_for(path, self.root), policy.public_url(expected_locale, route))
             path = self.page('fr-ca', route)
             self.assertEqual(policy.canonical_for(path, self.root), f'{policy.SITE}/fr/{route}/')
             path = self.page('de', route)
@@ -38,8 +39,8 @@ class CanonicalPolicyTests(unittest.TestCase):
         path = self.page('fr-ca', 'mac-app')
         self.assertEqual(policy.canonical_for(path, self.root), f'{policy.SITE}/fr/mac-app/')
 
-    def test_market_home_and_distinct_mac_pages_remain_separate(self):
-        for route in ('', 'mac-app', 'watch-app'):
+    def test_market_home_and_distinct_uk_pages_remain_separate(self):
+        for route in ('', 'mac-app', 'watch-app', 'readme', 'screenshots'):
             self.page('', route)
             path = self.page('en-gb', route)
             self.assertEqual(policy.canonical_for(path, self.root), policy.public_url('en-gb', route))
@@ -93,8 +94,8 @@ class CanonicalPolicyTests(unittest.TestCase):
 
     def test_structured_page_identity_changes_but_store_offer_does_not(self):
         self.page('', 'privacy')
-        path = self.page('en-gb', 'privacy')
-        url = f'{policy.SITE}/en-gb/privacy/'
+        path = self.page('en-ca', 'privacy')
+        url = f'{policy.SITE}/en-ca/privacy/'
         payload = {'url': url, '@id': url + '#page', 'offers': {'url': 'https://apps.apple.com/gb/app/recordpicker/id6780422305'}}
         path.write_text(path.read_text().replace('</head>', '<script type="application/ld+json">' + json.dumps(payload) + '</script></head>'))
         after = policy.normalize_page(path, self.root)
