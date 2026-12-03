@@ -19,17 +19,24 @@ def insert_notice(source, copy):
     # distributed and Apple Watch stays part of the Apple ecosystem.
     source = source.replace('"operatingSystem":"iOS, iPadOS, macOS, Windows"',
                             '"operatingSystem":"iOS, iPadOS, watchOS, macOS, Windows"')
-    source = source.replace('suite-experience.css?v=20261026-dark-canvas',
-                            'suite-experience.css?v=20261203-apple-focus')
+    windows_link = r'<a\b[^>]*href="https://apps\.microsoft\.com/detail/9N2ZWRL4M3JC[^"]*"[^>]*>.*?</a>'
+    source = re.sub(windows_link, lambda match: '' if 'class="store-microsoftstore"' in match[0]
+                    else match[0], source, flags=re.S)
     pattern = r'(<article\b[^>]*\bid="record-picker"[^>]*>)(.*?)(</article>)'
+
     def card(match):
         body = re.sub(r'<p class="availability ' + MARKER + r'">.*?</p>', '', match[2], flags=re.S)
-        availability = re.search(r'<p class="availability">.*?</p>', body, flags=re.S)
-        if not availability:
-            raise ValueError('Record Picker availability missing')
+        body = re.sub(r'<p class="availability">[^<]*Windows[^<]*</p>', '', body, count=1)
+        body = re.sub(r'(<p class="availability windows-public-version">[^<]*) / Windows · [0-9.]+', r'\1', body)
+        badge = re.search(windows_link, body, flags=re.S)
+        if badge and 'class="store-button store-microsoftstore"' in badge[0]:
+            attributes = badge[0].split('>', 1)[0].replace(' class="store-button store-microsoftstore"', '')
+            body = body[:badge.start()] + body[badge.end():]
+            body += '<p><small>' + attributes + '>Windows 11 (x64 / ARM64) · Microsoft Store</a></small></p>'
         note = '<p class="availability ' + MARKER + '">' + escape(copy) + '</p>'
-        body = body[:availability.end()] + note + body[availability.end():]
+        body = body.replace('<div class="unified-meta">', '<div class="unified-meta">' + note, 1)
         return match[1] + body + match[3]
+
     result, count = re.subn(pattern, card, source, count=1, flags=re.S)
     if count != 1:
         raise ValueError('Record Picker card missing')

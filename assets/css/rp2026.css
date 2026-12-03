@@ -94,7 +94,7 @@ body.rp26{margin:0;background:var(--bg);color:var(--text);line-height:1.55;font-
 @media (max-width:900px){.rp26 .split,.rp26 .split.rev{grid-template-columns:1fr}.rp26 .split.rev .media{order:0}}
 
 /* Platforms */
-.rp26 .plats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.rp26 .plats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .rp26 .plat{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .15s ease,box-shadow .15s ease}
 .rp26 .plat:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
 .rp26 .plat .v{font-size:13px;color:var(--muted)}

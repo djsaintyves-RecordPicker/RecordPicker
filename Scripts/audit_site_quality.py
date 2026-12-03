@@ -247,7 +247,7 @@ def main() -> None:
             if kind == "windows-app/index.html"
             else CURRENT_VERSION
         )
-        footer_label = f"Record Picker · {footer_version}" if kind in {"mac-app/index.html", "windows-app/index.html", "ios-app/index.html", "watch-app/index.html"} else "Record Picker · iOS " + platform_versions["iphone"] + " · Mac " + platform_versions["mac"] + " · Windows " + platform_versions["windows"]
+        footer_label = f"Record Picker · {footer_version}" if kind in {"mac-app/index.html", "windows-app/index.html", "ios-app/index.html", "watch-app/index.html"} else "Record Picker · iOS " + platform_versions["iphone"] + " · Mac " + platform_versions["mac"] + (" · Windows " + platform_versions["windows"] if kind != "index.html" else "")
         if f'<span id="site-footer-version">{footer_label}</span>' not in text:
             errors.append(f"{relative}: current footer version missing")
         if relative in {
@@ -646,8 +646,10 @@ def main() -> None:
             homes += 1
             if re.search(r'class="[^"]*\bplatform-expansion\b[^"]*"', text):
                 errors.append(f"{relative}: paused Android recruitment announcement remains")
-            if text.count('class="future-platform"') != 1 or '<span>Windows</span>' not in text:
-                errors.append(f"{relative}: released Windows or Android development badge missing")
+            if text.count('class="future-platform"') != 1 or '<span>Windows</span>' in text:
+                errors.append(f"{relative}: unexpected platform badges")
+            if 'Windows 11 (x64 / ARM64) · Microsoft Store</a>' not in text:
+                errors.append(f"{relative}: secondary Windows download link missing")
             if 'class="platform-beta-callout"' in text or 'data-beta-recruitment' in text:
                 errors.append(f"{relative}: paused Android recruitment call-to-action remains")
             for forbidden in ("v18-showcase", "release-history", "support-band"):
