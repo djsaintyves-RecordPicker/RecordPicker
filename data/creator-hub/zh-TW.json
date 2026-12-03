@@ -466,5 +466,6 @@
   "Apple Watch workouts now sync after a long pause, even if the workout has remained open for several hours. Rests followed from the Watch are marked complete when they end, while keeping rests between sets separate from rests between exercises.": "Apple Watch 會話現在會在長時間暫停後同步，即使會話已開啟數小時。 透過手錶監控的休息在到期時顯示為已完成，不會混淆組間休息和練習間休息。",
   "New · Snory Teller 1.0.4": "新·Snory Teller 1.0.4",
   "Optimized for iPhone Duo": "專為 iPhone Duo 最佳化",
-  "New · Snory Teller 1.0.5": "新·Snory Teller 1.0.5"
+  "New · Snory Teller 1.0.5": "新·Snory Teller 1.0.5",
+  "New development is dedicated to Apple devices. Record Picker for Windows remains available, and record collection synchronization is maintained.": "新開發專門針對 Apple 設備。 Windows 的 Record Picker 仍然可用，並且保持記錄收集同步。"
 }

@@ -466,5 +466,6 @@
   "Apple Watch workouts now sync after a long pause, even if the workout has remained open for several hours. Rests followed from the Watch are marked complete when they end, while keeping rests between sets separate from rests between exercises.": "Sesje Apple Watch są teraz synchronizowane po długiej przerwie, nawet jeśli sesja była otwarta przez kilka godzin. Odpoczynki monitorowane za pomocą zegarka są wyświetlane jako zakończone po wygaśnięciu, bez mylenia odpoczynku pomiędzy seriami i odpoczynku pomiędzy ćwiczeniami.",
   "New · Snory Teller 1.0.4": "Nowość · Snory Teller 1.0.4",
   "Optimized for iPhone Duo": "Zoptymalizowano dla iPhone Duo",
-  "New · Snory Teller 1.0.5": "Nowość · Snory Teller 1.0.5"
+  "New · Snory Teller 1.0.5": "Nowość · Snory Teller 1.0.5",
+  "New development is dedicated to Apple devices. Record Picker for Windows remains available, and record collection synchronization is maintained.": "Nowe opracowanie dedykowane jest urządzeniom Apple. Record Picker dla Windows pozostaje dostępny i zachowana jest synchronizacja gromadzenia rekordów."
 }

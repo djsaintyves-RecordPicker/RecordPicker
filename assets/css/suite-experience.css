@@ -382,3 +382,7 @@
   box-shadow:none;
  }
 }
+.suite-experience.suite-studio .rp-platform-direction {
+  color: var(--suite-ink);
+  font-size: 14px;
+}
