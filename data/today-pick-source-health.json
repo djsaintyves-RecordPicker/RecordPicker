@@ -3,7 +3,7 @@
   "contributingSources": 7,
   "editorialSourceGatePassed": true,
   "effectiveContributingSources": 7,
-  "generatedAt": "2026-12-06T07:37:24Z",
+  "generatedAt": "2026-12-06T20:33:22Z",
   "reachableSources": 46,
   "requiredContributingSources": 6,
   "sources": {
@@ -14,8 +14,8 @@
       "url": "https://www.attackmagazine.com/feed/"
     },
     "BBC Music": {
-      "downloadedArticles": 19,
-      "resolvedEvents": 2,
+      "downloadedArticles": 21,
+      "resolvedEvents": 1,
       "status": "ok",
       "url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml"
     },
