@@ -163,15 +163,15 @@ COPY.update({locale: (description, COPY[locale][1]) for locale, description in S
 MODERN_HOMEPAGE_COPY = {
     "": (
         "Catalogue your vinyl and CDs and choose what to play with Random Pick, Mood Pick and Today’s Pick. Free for up to 100 records.",
-        "Record Picker catalogues your vinyl and CDs, then helps you choose what to play from the records you already own.",
+        "Record Picker is an app for iPhone, iPad, Mac and Apple Watch that catalogues your vinyl and CDs and helps you choose what to play from the records you already own.",
     ),
     "fr": (
         "Cataloguez vos vinyles et CD et choisissez quoi écouter avec Random Pick, Mood Pick et Today’s Pick. Gratuit jusqu’à 100 disques.",
-        "Record Picker catalogue vos vinyles et vos CD, puis vous aide à choisir quoi écouter parmi les disques que vous possédez déjà.",
+        "Record Picker est une application pour iPhone, iPad, Mac et Apple Watch : elle catalogue vos vinyles et CD et vous aide à choisir quoi écouter parmi les disques que vous possédez déjà.",
     ),
     "en-gb": (
         "Catalogue your vinyl and CDs on iPhone, iPad and Mac, and rediscover what to play with Record Picker. Free for up to 100 records.",
-        "Record Picker catalogues your vinyl and CDs, then helps you choose what to play from the records you already own.",
+        "Record Picker is an app for iPhone, iPad, Mac and Apple Watch that catalogues your vinyl and CDs and helps you choose what to play from the records you already own.",
     ),
 }
 COPY.update(MODERN_HOMEPAGE_COPY)

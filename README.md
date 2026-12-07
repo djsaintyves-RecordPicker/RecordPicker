@@ -2,12 +2,12 @@
 
 Record Picker helps you rediscover your physical music collection and choose the next album to play.
 
-Windows 3.0 is available in the Microsoft Store: https://apps.microsoft.com/detail/9N2ZWRL4M3JC
-Android is waiting for beta testers.
+Record Picker is developed for iPhone, iPad, Mac and Apple Watch. The existing
+Windows version remains available from the Microsoft Store, and collection
+synchronization is maintained; Windows development is paused.
 
-The Android closed beta is recruiting 12 testers worldwide. The beta is
-available in English and French; participants need a compatible Android phone
-or tablet, a Google Account, and 14 consecutive days to test and share feedback.
+The release notes and roadmaps below are historical records and do not describe
+the current development plans.
 
 This repository hosts the public discovery, support, screenshots, privacy, and features pages for Record Picker on GitHub Pages.
 
@@ -39,7 +39,7 @@ Android remains a separate closed beta.
 - Reddit: https://www.reddit.com/user/Record_Picker/
 - Contact: support@recordpicker.app
 
-## Current release
+## Historical release details: 3.0
 
 Record Picker 3.0 is available on iPhone, iPad, Apple Watch, Mac and Windows.
 Microsoft Partner Center confirms submission 6 is live (15 October 2026).
@@ -58,7 +58,7 @@ remain machine drafts pending native-speaker review. Screenshots retain
 their actual capture versions. The yellow Android beta recruitment banner
 is preserved.
 
-## Platform roadmap
+## Historical platform roadmap
 
 - Windows: 3.0 available for Windows 10 x64 and Windows 11 ARM64.
 - Android: closed beta, waiting for testers; ChromeOS validation uses the Android app.
