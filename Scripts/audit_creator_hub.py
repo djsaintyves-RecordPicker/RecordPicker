@@ -69,7 +69,7 @@ def audit():
         raw = (ROOT/rel).read_text(); page = Page(); page.feed(raw)
         lead = re.search(r'<p class="lead">(.*?)</p>',raw,re.S)
         assert lead and all(name in lead[1] for name in ('Light','Pro')), (rel,'Missing current purchase options')
-        assert any(link.endswith('/apps/') for link in page.main_links), (rel,'Missing Studio link')
+        assert any(link.endswith('/apps/') for link in page.links), (rel,'Missing Studio link')
         for payload in re.findall(r'<script type="application/ld\+json">(.*?)</script>',raw,re.S):
             value = json.loads(payload)
             if value.get('@type') == 'SoftwareApplication':

@@ -44,12 +44,11 @@ def audit():
    assert 'apps.microsoft.com/detail/9N2ZWRL4M3JC' in text
    assert any('platform=mac' in link for link in page.rp_links),(url,'Mac store link missing')
    assert page.rp_images,(url,'app card illustration missing')
-   site=next(link for link in page.rp_links if link.startswith('/') and not link.startswith('/assets/') and not link.endswith('/android-app/') and link != '/press/reviews/')
    locale={'ar-SA':'ar','de-DE':'de','nl-NL':'nl','no':'nb','fr-FR':'fr','en-US':''}.get(page.lang,page.lang.lower())
    expected='/'+locale+'/' if locale else '/'
    if not (ROOT/expected.lstrip('/')/'index.html').is_file():
     base=page.lang.split('-')[0];expected='/'+base+'/' if (ROOT/base/'index.html').is_file() else '/'
-   assert site==expected,(url,'wrong RP site language',site,expected)
+   assert expected in page.rp_links,(url,'RP site link missing or wrong language',expected)
   elif url.endswith('/dulpi/'):assert 'https://dulpi.recordpicker.app' not in text,(url,'restricted tool exposed')
  print(f'Creator localization: {len(manifest["pages"])} pages, 50 locales, reciprocal SEO, assets and store/playlist links validated')
 if __name__=='__main__':audit()

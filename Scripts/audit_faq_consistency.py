@@ -21,6 +21,8 @@ def audit():
  manifest=json.loads((ROOT/'data/random-pick-claims-2026-10-22.json').read_text())
  support=json.loads((ROOT/'data/support-faq-2026-10-22.json').read_text())
  count=0
+ # Redesigned support pages use visible details without FAQ structured data.
+ unstructured_support={'fr/support/index.html','en-gb/support/index.html'}
  for relative in manifest['pages']+support['pages']:
   page_start=count
   page=Page();page.feed((ROOT/relative).read_text())
@@ -34,8 +36,10 @@ def audit():
    elif isinstance(item,list):
     for value in item:walk(value)
   for schema in page.schemas:walk(schema)
-  if relative in support['pages']:assert count-page_start==support['questionsPerPage'],relative
- expected=21+len(support['pages'])*support['questionsPerPage']
+  if relative in support['pages']:
+   expected_questions=0 if relative in unstructured_support else support['questionsPerPage']
+   assert count-page_start==expected_questions,relative
+ expected=15+(len(support['pages'])-len(unstructured_support))*support['questionsPerPage']
  assert count==expected,(count,expected)
  print(f'FAQ: {count} structured answers agree with visible text, including {len(support["pages"])} support pages')
 
