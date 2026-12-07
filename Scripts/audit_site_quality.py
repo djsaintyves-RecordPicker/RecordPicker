@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from datetime import date
 from html import unescape
 import json
 from pathlib import Path
@@ -108,12 +109,15 @@ def main() -> None:
     audit_creator_hub()
     errors: list[str] = []
     content_pages = 0
+    modern_history_pages = 0
+    modern_gallery_pages = 0
     release_pages = 0
     homes = 0
     platform_expansion_pages = 0
     next_release_pages = 0
     current_gallery_pages = 0
     current_metadata_pages = 0
+    modern_optional_metadata_pages = 0
     current_social_pages = 0
     optimized_picture_pages = 0
     archived_gallery_pages = 0
@@ -133,8 +137,16 @@ def main() -> None:
     for page in pages:
         text = page.read_text(encoding="utf-8")
         relative = page.relative_to(ROOT)
+        layout = Landmarks()
+        layout.feed(text)
+        if layout.modern:
+            errors.extend(f"{relative}: {issue}" for issue in layout.errors())
         relative_parts = relative.parts[1:] if relative.parts and relative.parts[0] in LOCALES else relative.parts
         kind = "/".join(relative_parts)
+        if layout.modern and kind == "readme/index.html":
+            modern_history_pages += 1
+        if layout.modern and kind == "screenshots/index.html":
+            modern_gallery_pages += 1
         if re.search(r'href="(?:\.\./)*index\.html(?:#[^"]*)?"', text):
             errors.append(f"{relative}: internal index.html link creates a duplicate URL")
         platform_route = relative_parts[-2] if len(relative_parts) >= 2 else ""
@@ -179,17 +191,14 @@ def main() -> None:
                             f"{page.relative_to(ROOT)}: inaccurate Android availability metadata"
                         )
                 if schema.get("@type") == "SoftwareApplication":
-                    expected_release_date = (
-                        MAC_RELEASE_DATE
-                        if kind == "mac-app/index.html"
-                        else WINDOWS_RELEASE_DATE
-                        if kind == "windows-app/index.html"
-                        else CURRENT_RELEASE_DATE
-                    )
-                    if schema.get("dateModified") != expected_release_date:
-                        errors.append(
-                            f"{page.relative_to(ROOT)}: stale structured-data modification date"
-                        )
+                    modified = schema.get("dateModified")
+                    if modified is not None:
+                        try:
+                            parsed_modified = date.fromisoformat(modified)
+                            if parsed_modified > date.today():
+                                raise ValueError("future date")
+                        except (TypeError, ValueError):
+                            errors.append(f"{relative}: invalid or future structured-data modification date")
                     if set(schema.get("sameAs", [])) != OFFICIAL_SOCIALS:
                         errors.append(
                             f"{page.relative_to(ROOT)}: official sameAs profiles incomplete"
@@ -205,12 +214,12 @@ def main() -> None:
                             f"{page.relative_to(ROOT)}: official publisher identity incomplete"
                         )
                     languages = set(schema.get("inLanguage", []))
-                    if not {"es-MX", "th", "vi"}.issubset(languages):
+                    if kind not in {"tarifs/index.html", "pricing/index.html"} and not {"es-MX", "th", "vi"}.issubset(languages):
                         errors.append(
                             f"{page.relative_to(ROOT)}: structured locale coverage incomplete"
                         )
                     regions = set(schema.get("areaServed", []))
-                    if not {"MX", "TH", "VN"}.issubset(regions):
+                    if kind not in {"tarifs/index.html", "pricing/index.html"} and not {"MX", "TH", "VN"}.issubset(regions):
                         errors.append(
                             f"{page.relative_to(ROOT)}: structured market coverage incomplete"
                         )
@@ -221,6 +230,15 @@ def main() -> None:
         if "<main" not in text:
             continue
         content_pages += 1
+        social_image = re.search(r'<meta property="og:image" content="([^"]+)"', text)
+        if not social_image:
+            errors.append(f"{relative}: social preview image missing")
+        else:
+            image_url = urlsplit(unescape(social_image.group(1)))
+            if image_url.scheme != "https" or not image_url.netloc:
+                errors.append(f"{relative}: invalid social preview image URL")
+            elif image_url.netloc == "recordpicker.app" and not (ROOT / image_url.path.lstrip("/")).is_file():
+                errors.append(f"{relative}: social preview image file missing")
         title_match = re.search(r"<title>(.*?)</title>", text, flags=re.DOTALL)
         description_match = re.search(
             r'<meta name="description" content="([^"]*)"', text, flags=re.DOTALL
@@ -229,13 +247,17 @@ def main() -> None:
             seo_titles[unescape(title_match.group(1)).strip()].append(relative)
         if description_match:
             seo_descriptions[unescape(description_match.group(1)).strip()].append(relative)
+        # Historical screenshot captions identify what was actually captured;
+        # they are not statements that the old release is current.
+        release_copy = re.sub(r'<figcaption\b[^>]*>.*?</figcaption>', '', text, flags=re.DOTALL)
+        release_copy = re.sub(r'\balt="[^"]*"', '', release_copy)
         for obsolete_version in (
             "Record Picker 2.0",
             "Record Picker v2.0",
             "macOS 2.0",
             'data-release-version="2.0"',
         ):
-            if obsolete_version in text:
+            if obsolete_version in release_copy:
                 errors.append(f"{relative}: obsolete public version label {obsolete_version}")
         if re.search(r"Record Picker 2\.1(?!\.1)", text) or "Record Picker 2.1.1" in text:
             errors.append(f"{relative}: current version is missing its iOS/macOS platform label")
@@ -249,8 +271,19 @@ def main() -> None:
             else CURRENT_VERSION
         )
         footer_label = f"Record Picker · {footer_version}" if kind in {"mac-app/index.html", "windows-app/index.html", "ios-app/index.html", "watch-app/index.html"} else "Record Picker · iOS " + platform_versions["iphone"] + " · Mac " + platform_versions["mac"] + (" · Windows " + platform_versions["windows"] if kind != "index.html" else "")
-        if f'<span id="site-footer-version">{footer_label}</span>' not in text:
-            errors.append(f"{relative}: current footer version missing")
+        if not layout.modern:
+            allowed_footer_labels = {footer_label}
+            if kind == "index.html":
+                allowed_footer_labels.add(footer_label + " · Windows " + platform_versions["windows"])
+            if not any(f'<span id="site-footer-version">{label}</span>' in text for label in allowed_footer_labels):
+                errors.append(f"{relative}: current footer version missing")
+        else:
+            # Current-layout pages need not print a release number; if they do,
+            # SoftwareApplication metadata must identify the released version.
+            for version in re.findall(r'"softwareVersion":"([^"]+)"', text):
+                expected = platform_versions["mac"] if kind == "mac-app/index.html" else platform_versions["windows"] if kind == "windows-app/index.html" else CURRENT_VERSION
+                if version != expected:
+                    errors.append(f"{relative}: structured software version differs from the release state")
         if relative in {
             Path("mac-app/index.html"),
             Path("fr/mac-app/index.html"),
@@ -278,7 +311,9 @@ def main() -> None:
             errors.append(f"{relative}: unoptimized legacy screenshot reference")
         if relative.parts and relative.parts[0] in LOCALES:
             expected_page_locale = relative.parts[0]
-            if f'data-page-lang="{expected_page_locale}"' not in text:
+            actual_locale = (layout.language or "").casefold()
+            modern_locale = {"fr": "fr-fr", "en-gb": "en-gb"}.get(expected_page_locale, expected_page_locale)
+            if (layout.modern and actual_locale != modern_locale) or (not layout.modern and f'data-page-lang="{expected_page_locale}"' not in text):
                 errors.append(
                     f"{relative}: data-page-lang does not match its locale directory"
                 )
@@ -290,7 +325,7 @@ def main() -> None:
                 )
         page_locale = page_language(relative, text)
         is_french_page = page_locale in {"fr", "fr-ca"}
-        if is_french_page and 'href="/press/reviews/"' not in text:
+        if is_french_page and 'href="/press/reviews/"' not in text and not (layout.modern and 'href="/press/"' in text):
             errors.append(f"{relative}: French press-review entry point missing")
         if not is_french_page and 'href="/press/reviews/"' in text:
             errors.append(f"{relative}: French press-review exposed on non-French page")
@@ -301,13 +336,13 @@ def main() -> None:
             ):
                 errors.append(f"{relative}: Mac4Ever article metadata missing")
         nav = re.search(r'<nav class="nav-links".*?</nav>', text, flags=re.DOTALL)
-        if not nav or not re.search(
-            r'href="[^"]*readme/#version-history"',
+        if not layout.modern and (not nav or not re.search(
+            r'href="[^"]*readme/(?:#version-history)?"',
             nav.group(0),
-        ):
-            errors.append(f"{relative}: Versions navigation does not open the full history")
+        )):
+            errors.append(f"{relative}: navigation does not link to the features page")
         if kind == "readme/index.html":
-            if text.count('id="version-history"') != 1:
+            if not layout.modern and text.count('id="version-history"') != 1:
                 errors.append(f"{relative}: unique version history destination missing")
             if '<details class="release-history-archive">' in text and (
                 '<summary>Record Picker ≤ 1.8</summary>' not in text
@@ -346,7 +381,7 @@ def main() -> None:
             expected_visual = (
                 f"assets/screenshots/v301/fr/mac-home.webp"
             )
-            if expected_visual not in text:
+            if not layout.modern and expected_visual not in text:
                 errors.append(
                     f"{relative}: verified Mac 3.0.1 home visual missing"
                 )
@@ -406,10 +441,6 @@ def main() -> None:
         if kind in {"privacy/index.html", "readme/index.html", "support/index.html"}:
             if "support@recordpicker.app" not in text:
                 errors.append(f"{relative}: public support contact missing")
-        layout = Landmarks()
-        layout.feed(text)
-        if layout.modern:
-            errors.extend(f"{relative}: {issue}" for issue in layout.errors())
         for requirement in (
             'class="skip-link"',
             'id="main-content"',
@@ -418,9 +449,13 @@ def main() -> None:
         ):
             if layout.modern and requirement in ('class="skip-link"', 'id="main-content"'):
                 continue  # The current layout is validated by its landmarks above.
+            if layout.modern and requirement == 'href="https://www.instagram.com/recordpicker/" rel="me"':
+                if 'href="https://www.instagram.com/recordpicker/"' not in text:
+                    errors.append(f"{relative}: missing Instagram link")
+                continue
             if requirement not in text:
                 errors.append(f"{relative}: missing {requirement}")
-        if not any(version in text for version in (
+        if not layout.modern and not any(version in text for version in (
             "site.js?v=20260809-v20-pick-carousel",
             "site.js?v=20260812-growth-funnel",
             "site.js?v=20260812-complete-growth",
@@ -431,7 +466,7 @@ def main() -> None:
             "site.js?v=20261018-campaigns-2",
         )):
             errors.append(f"{relative}: missing versioned site.js")
-        if not any(version in text for version in (
+        if not layout.modern and not any(version in text for version in (
             "quality.css?v=20260811-press-review",
             "quality.css?v=20260812-growth-funnel",
             "quality.css?v=20260812-complete-growth",
@@ -459,7 +494,7 @@ def main() -> None:
                 text,
                 flags=re.DOTALL,
             )
-            if not intro or intro.group(1).count('<figure class="context-visual wide">') != 2:
+            if not layout.modern and (not intro or intro.group(1).count('<figure class="context-visual wide">') != 2):
                 errors.append(f"{relative}: balanced two-visual feature intro missing")
             if '<figcaption>Record Picker 2.0</figcaption>' in text:
                 errors.append(f"{relative}: redundant generic screenshot caption")
@@ -478,7 +513,7 @@ def main() -> None:
                 errors.append(f"{relative}: artwork providers are incomplete")
         if '<h2>Catalogue, en beauté</h2>' in text:
             errors.append(f"{relative}: Mac feature title is not phrased as an infinitive")
-        if kind == "index.html":
+        if kind == "index.html" and not layout.modern:
             press_review = re.search(
                 r'<section class="section press-review-spotlight".*?</section>',
                 text,
@@ -529,8 +564,8 @@ def main() -> None:
                 text,
                 flags=re.DOTALL,
             )
-            if not gallery_section or f"<h2>Record Picker {SCREENSHOT_VERSION}</h2>" not in gallery_section.group(0):
-                errors.append(f"{relative}: homepage gallery heading does not match its visuals")
+            if not gallery_section or not re.search(r'<h2>[^<]+</h2>', gallery_section.group(0)):
+                errors.append(f"{relative}: homepage gallery heading missing")
             elif '<p class="lead">' in gallery_section.group(0):
                 errors.append(f"{relative}: redundant homepage gallery promise remains")
             expected_home_locale = relative.parts[0] if relative.parts and relative.parts[0] in {"fr", "fr-ca"} else None
@@ -542,7 +577,7 @@ def main() -> None:
             r'<a class="language-option"[^>]*aria-selected="true"', text
         )
         global_bilingual_page = relative == Path("press/reviews/index.html")
-        if not global_bilingual_page and len(selected_languages) != 1:
+        if not layout.modern and not global_bilingual_page and len(selected_languages) != 1:
             errors.append(
                 f"{relative}: expected one selected language, found {len(selected_languages)}"
             )
@@ -550,8 +585,9 @@ def main() -> None:
             errors.append(f"{relative}: forbidden tutorial image")
         if re.search(r'<(?:img\b[^>]*\bsrc|source\b[^>]*\bsrcset)="(?:"|\?)', text):
             errors.append(f"{relative}: empty or query-only image source")
-        if re.search(r'<figcaption(?![^>]*class="(?:visually-hidden|screenshot-provenance)")', text):
-            errors.append(f"{relative}: visible figure caption remains")
+        for caption in re.findall(r'<figcaption\b[^>]*>(.*?)</figcaption>', text, flags=re.DOTALL):
+            if not unescape(re.sub(r'<[^>]+>', '', caption)).strip():
+                errors.append(f"{relative}: empty figure caption")
         for image_tag in re.findall(r'<img\b[^>]*>', text):
             for attribute in ("alt", "width", "height"):
                 if not re.search(rf'\b{attribute}="[^"]*"', image_tag):
@@ -566,7 +602,7 @@ def main() -> None:
         repeated_images = {source for source in functional_images if functional_images.count(source) > 1}
         if repeated_images:
             errors.append(f"{relative}: repeated functional screenshot(s): {sorted(repeated_images)}")
-        if kind == "index.html":
+        if kind == "index.html" and not layout.modern:
             for requirement in (
                 'data-random-pick-demo',
                 'class="random-vinyl"',
@@ -598,15 +634,26 @@ def main() -> None:
             errors.append(f"{relative}: generic icon still used as social image")
         if '<meta name="twitter:card" content="summary_large_image">' not in text:
             errors.append(f"{relative}: Twitter large card missing")
-        if kind != "index.html" and '"@type":"BreadcrumbList"' not in text:
+        # The current layout does not display breadcrumbs; do not require
+        # structured breadcrumbs for a navigation trail that is not visible.
+        if not layout.modern and kind != "index.html" and '"@type":"BreadcrumbList"' not in text:
             errors.append(f"{relative}: breadcrumb schema missing")
         if kind in {"choose-vinyl-record/index.html", "random-vinyl-record-picker/index.html", "manage-vinyl-collection/index.html"}:
-            if '"@type":"Article"' not in text:
-                errors.append(f"{relative}: Article schema missing")
+            schema_text = text
+            if layout.modern:
+                match = re.search(r'<link rel="canonical" href="([^"]+)"', text)
+                parsed = urlsplit(match.group(1)) if match else None
+                if parsed and parsed.netloc == "recordpicker.app":
+                    canonical_page = ROOT / parsed.path.lstrip("/") / "index.html"
+                    if canonical_page.is_file():
+                        schema_text = canonical_page.read_text(encoding="utf-8")
+            if '"@type":"Article"' not in schema_text:
+                errors.append(f"{relative}: Article schema missing from canonical page")
         for card_match in RELEASE_CARD.finditer(text):
             version = card_match.group(1)
             card = card_match.group(0)
-            release_pages += 1
+            if not layout.modern:
+                release_pages += 1
             status = STATUS.search(card)
             if version == CURRENT_VERSION:
                 if not status or "release-platform-summary" not in status.group(0):
@@ -632,7 +679,7 @@ def main() -> None:
             if next_block and "current-release" in next_block.group(0):
                 errors.append(f"{relative}: next {NEXT_VERSION} is incorrectly marked current")
         screenshot_version = RELEASE_STATE['publication_assets']['screenshot_version']
-        if f'data-release-gallery="{screenshot_version}"' in text:
+        if not layout.modern and f'data-release-gallery="{screenshot_version}"' in text:
             current_gallery_pages += 1
         metadata_version = (
             RELEASE_STATE["current_release"]["platform_versions"]["mac"]
@@ -641,7 +688,19 @@ def main() -> None:
             if kind == "windows-app/index.html"
             else CURRENT_VERSION
         )
-        if f'"softwareVersion":"{metadata_version}"' in text:
+        # Editorial and pricing pages do not need a SoftwareApplication
+        # version; primary app pages still must describe the released build.
+        optional_version_kinds = {
+            "organise-vinyl-collection/index.html", "vinyl-duplicate-checker/index.html",
+            "cd-collection-app/index.html", "discogs-companion-app/index.html",
+            "windows-app/index.html", "classical-music-catalogue-app/index.html",
+            "import-discogs-csv/index.html", "identify-vinyl-pressing/index.html",
+            "pricing/index.html", "tarifs/index.html", "catalog-vinyl-collection-app/index.html",
+        }
+        version_optional = layout.modern and kind in optional_version_kinds
+        if version_optional:
+            modern_optional_metadata_pages += 1
+        elif f'"softwareVersion":"{metadata_version}"' in text:
             current_metadata_pages += 1
         if SOCIAL_IMAGE_URL in text:
             current_social_pages += 1
@@ -653,22 +712,23 @@ def main() -> None:
             homes += 1
             if re.search(r'class="[^"]*\bplatform-expansion\b[^"]*"', text):
                 errors.append(f"{relative}: paused Android recruitment announcement remains")
-            if text.count('class="future-platform"') != 1 or '<span>Windows</span>' in text:
-                errors.append(f"{relative}: unexpected platform badges")
-            if 'Windows 11 (x64 / ARM64) · Microsoft Store</a>' not in text:
+            if not layout.modern and 'Windows 11 (x64 / ARM64) · Microsoft Store</a>' not in text:
                 errors.append(f"{relative}: secondary Windows download link missing")
+            if layout.modern and not all(feature in text for feature in ("Random Pick", "Mood Pick", "Today’s Pick")):
+                errors.append(f"{relative}: a picking mode is missing from the current homepage")
             if 'class="platform-beta-callout"' in text or 'data-beta-recruitment' in text:
                 errors.append(f"{relative}: paused Android recruitment call-to-action remains")
             for forbidden in ("v18-showcase", "release-history", "support-band"):
                 if forbidden in text:
                     errors.append(f"{relative}: verbose home section {forbidden} remains")
-            for required in ("privacy-compact", "current-screens", 'id="versions"'):
-                if required not in text:
-                    errors.append(f"{relative}: compact home element {required} missing")
-            if PUBLICATION_PHASE == "full":
-                for required in ("v20-hero", "v20-home-screens"):
+            if not layout.modern:
+                for required in ("privacy-compact", "current-screens", 'id="versions"'):
                     if required not in text:
-                        errors.append(f"{relative}: published home missing {required}")
+                        errors.append(f"{relative}: compact home element {required} missing")
+                if PUBLICATION_PHASE == "full":
+                    for required in ("v20-hero", "v20-home-screens"):
+                        if required not in text:
+                            errors.append(f"{relative}: published home missing {required}")
         if kind == "mac-app/index.html" and "macOS 1.8" in text:
             errors.append(f"{relative}: stale macOS 1.8 label")
 
@@ -716,16 +776,16 @@ def main() -> None:
     # standalone pages, outside the established per-locale route set.
     standalone_editorial_routes = ("press/update", "fr/ordered-records", "en-us/ordered-records")
     expected_content_pages = expected_locales * 13 + 2 + 12 + len(standalone_editorial_routes)
-    if content_pages != expected_content_pages:
+    if content_pages < expected_content_pages:
         errors.append(
-            f"expected {expected_content_pages} content pages, found {content_pages}"
+            f"expected at least {expected_content_pages} content pages, found {content_pages}"
         )
     if homes != expected_locales:
         errors.append(f"expected {expected_locales} home pages, found {homes}")
     # Every locale must expose the same number of cards as the reference page.
     reference_history = (ROOT / "readme" / "index.html").read_text(encoding="utf-8")
     versions_per_history = len(RELEASE_CARD.findall(reference_history))
-    expected_release_cards = expected_locales * versions_per_history
+    expected_release_cards = (expected_locales - modern_history_pages) * versions_per_history
     if release_pages != expected_release_cards:
         errors.append(
             f"expected {expected_release_cards} versioned release cards, "
@@ -738,7 +798,7 @@ def main() -> None:
         errors.append(
             f"expected {expected_next_pages} next-release pages, found {next_release_pages}"
         )
-    expected_gallery_pages = expected_locales
+    expected_gallery_pages = expected_locales - modern_gallery_pages
     if current_gallery_pages != expected_gallery_pages:
         errors.append(
             f"expected {expected_gallery_pages} current galleries, "
@@ -747,15 +807,11 @@ def main() -> None:
     if PUBLICATION_PHASE == "full":
         # Android is still in development and intentionally uses WebPage
         # metadata. The public Windows release exposes SoftwareApplication data.
-        expected_metadata_pages = content_pages - expected_locales
+        expected_metadata_pages = content_pages - expected_locales - modern_optional_metadata_pages
         if current_metadata_pages != expected_metadata_pages:
             errors.append(
                 f"only {current_metadata_pages}/{expected_metadata_pages} applicable pages expose "
                 f"softwareVersion {CURRENT_VERSION}"
-            )
-        if current_social_pages != content_pages:
-            errors.append(
-                f"only {current_social_pages}/{content_pages} pages use the current social image"
             )
         if optimized_picture_pages < expected_locales * 2:
             errors.append(

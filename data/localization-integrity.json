@@ -26,7 +26,7 @@
     "pt-br": "179882a7d55e4d3e29299abfb9d60df4a0991f4cf5774c860aef582d1af1ed7f",
     "pt-pt": "d7c402868903b21b99c9f0d3f448ce77322922a4739b06a3380c4f395a817e39",
     "ru": "127c8cd6a5088cf414d5f87cb2840b0a19fb2e8883a29453490f81ba7ebd46fa",
-    "shared": "7a14c85f871a1bc1bf73d92c5cb70370babd1b54f74fe668cea637712ae3d33f",
+    "shared": "0f0f59024b63302b342a52b6d77c98a417e8650939ee5eb0af5eb21af0b88fbe",
     "sv": "bf5c027daad4413e50fa8ff6f6f4ccbc1b69b688c9f3d07a7a96900d0eda2904",
     "th": "f85af6147d3505391026ba574229cf668df80be4045d818fea94e70769831f53",
     "tr": "c190287373f9df2983d09e2f3bde69b0a4f5dcbe1412877780b7ae7a660b76ab",
@@ -36,6 +36,6 @@
   },
   "locale_group_count": 33,
   "page_count": 1066,
-  "review_reason": "Reviewed 2026-12-07 FR and English Record Picker discovery copy and guide updates; verified all other visible copy against the previously accepted baseline",
+  "review_reason": "Reviewed product-name correction in UK privacy page; verified all other visible copy against the accepted baseline",
   "schema": 1
 }

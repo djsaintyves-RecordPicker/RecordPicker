@@ -14,6 +14,8 @@ class Landmarks(HTMLParser):
         self.main_ids = []
         self.skip_targets = []
         self.navigation_labels = []
+        self.language_switches = []
+        self.stylesheets = []
         self.headings = 0
         self.title = False
         self.in_title = False
@@ -29,6 +31,10 @@ class Landmarks(HTMLParser):
             self.main_ids.append(a.get('id'))
         if tag == 'a' and 'skip' in a.get('class', '').split():
             self.skip_targets.append(a.get('href'))
+        if tag == 'a' and a.get('hreflang') and a.get('href'):
+            self.language_switches.append((a['hreflang'], a['href']))
+        if tag == 'link' and a.get('rel') == 'stylesheet':
+            self.stylesheets.append(a.get('href', ''))
         if tag == 'nav':
             self.navigation_labels.append(a.get('aria-label') or a.get('aria-labelledby'))
         if tag == 'h1':
@@ -57,6 +63,10 @@ class Landmarks(HTMLParser):
             problems.append('expected one identified main landmark')
         elif '#' + self.main_ids[0] not in self.skip_targets:
             problems.append('skip link does not target the main landmark')
+        if not self.language_switches:
+            problems.append('missing language switch')
+        if not any(href.startswith('/assets/css/rp2026.css') for href in self.stylesheets):
+            problems.append('missing current layout stylesheet')
         if self.headings != 1:
             problems.append('expected exactly one H1')
         if not self.navigation_labels or not all(self.navigation_labels):
