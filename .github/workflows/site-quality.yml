@@ -27,6 +27,10 @@ jobs:
           node Scripts/test_campaign_links.cjs
           PYTHONPATH=Scripts python3 -m unittest Scripts/test_site_campaign_links.py
           python3 Scripts/site_campaign_links.py
+      - name: Verify current Record Picker landmarks
+        run: |
+          PYTHONPATH=Scripts python3 -m unittest Scripts/test_audit_rp26_accessibility.py
+          python3 Scripts/audit_rp26_accessibility.py
       - name: Validate generated pages
         run: |
           python3 Scripts/site_music_menu.py

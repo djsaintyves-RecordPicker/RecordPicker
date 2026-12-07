@@ -11,6 +11,7 @@ import re
 from urllib.parse import urlsplit
 
 from refine_homepage_descriptions import audit as audit_homepage_descriptions
+from audit_rp26_accessibility import Landmarks
 from refine_remaining_localized_copy import audit as audit_remaining_localized_copy
 
 
@@ -405,12 +406,18 @@ def main() -> None:
         if kind in {"privacy/index.html", "readme/index.html", "support/index.html"}:
             if "support@recordpicker.app" not in text:
                 errors.append(f"{relative}: public support contact missing")
+        layout = Landmarks()
+        layout.feed(text)
+        if layout.modern:
+            errors.extend(f"{relative}: {issue}" for issue in layout.errors())
         for requirement in (
             'class="skip-link"',
             'id="main-content"',
             'href="/press/"',
             'href="https://www.instagram.com/recordpicker/" rel="me"',
         ):
+            if layout.modern and requirement in ('class="skip-link"', 'id="main-content"'):
+                continue  # The current layout is validated by its landmarks above.
             if requirement not in text:
                 errors.append(f"{relative}: missing {requirement}")
         if not any(version in text for version in (
