@@ -117,14 +117,23 @@ def verify_asset(file, info):
 def audit():
     manifest = json.loads(MANIFEST.read_text(encoding='utf-8'))
     expected = manifest['assets']
+    alternates = manifest.get('alternate_assets', {})
+    carousel = 'assets/screenshots/v33/mac/carousel.webp'
+    user_capture = 'assets/screenshots/v33/mac/nia-archives-carousel-user-capture.png'
     errors = []
-    for path, info in expected.items():
+    for path, info in {**expected, **alternates}.items():
         file = ROOT / path
         issue = verify_asset(file, info)
         if issue:
             errors.append(f'{path}: {issue}')
     for relative in PAGES:
-        errors.extend(f'{relative}: {issue}' for issue in verify_page((ROOT / relative).read_text(encoding='utf-8'), expected))
+        page_assets = set(expected)
+        if relative in ('fr/index.html', 'en-gb/index.html'):
+            if user_capture not in alternates:
+                errors.append(f'{relative}: missing user capture in manifest')
+            page_assets.discard(carousel)
+            page_assets.add(user_capture)
+        errors.extend(f'{relative}: {issue}' for issue in verify_page((ROOT / relative).read_text(encoding='utf-8'), page_assets))
     hubs = ('apps/index.html', 'fr/apps/index.html', 'en-gb/apps/index.html')
     for relative in hubs:
         errors.extend(f'{relative}: {issue}' for issue in verify_hub((ROOT / relative).read_text(encoding='utf-8')))
@@ -134,11 +143,11 @@ def audit():
             continue
         if relative in PAGES or relative in hubs:
             continue
-        if any('/' + asset in path.read_text(encoding='utf-8') for asset in expected):
+        if any('/' + asset in path.read_text(encoding='utf-8') for asset in {**expected, **alternates}):
             errors.append(f'{relative}: preview asset appears on an unreviewed page')
     if errors:
         raise SystemExit('\n'.join(errors))
-    print(f'Preview trace: {len(expected)} assets, {len(PAGES)} preview pages and {len(hubs)} studio cards; original capture not verified')
+    print(f'Preview trace: {len(expected) + len(alternates)} assets, {len(PAGES)} preview pages and {len(hubs)} studio cards; exact build of preview captures not independently verified')
 
 
 if __name__ == '__main__':
