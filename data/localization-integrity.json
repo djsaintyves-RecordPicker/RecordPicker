@@ -26,7 +26,7 @@
     "pt-br": "179882a7d55e4d3e29299abfb9d60df4a0991f4cf5774c860aef582d1af1ed7f",
     "pt-pt": "d7c402868903b21b99c9f0d3f448ce77322922a4739b06a3380c4f395a817e39",
     "ru": "127c8cd6a5088cf414d5f87cb2840b0a19fb2e8883a29453490f81ba7ebd46fa",
-    "shared": "10a5e2cbc00e2f23d8962869a0a838f3ec7d344dc0c7177ed51f58a6e1d2549a",
+    "shared": "43a3167f4506f6d7f34a15bba0759b7811a8036202bb0b26fadbb74225d6f7f1",
     "sv": "bf5c027daad4413e50fa8ff6f6f4ccbc1b69b688c9f3d07a7a96900d0eda2904",
     "th": "f85af6147d3505391026ba574229cf668df80be4045d818fea94e70769831f53",
     "tr": "c190287373f9df2983d09e2f3bde69b0a4f5dcbe1412877780b7ae7a660b76ab",
@@ -36,6 +36,6 @@
   },
   "locale_group_count": 33,
   "page_count": 1066,
-  "review_reason": "Reviewed FR and EN Discogs CSV clarification on nine pages against prior accepted copy",
+  "review_reason": "Reviewed French and British English preview of the forthcoming Apple 3.3 update.",
   "schema": 1
 }
