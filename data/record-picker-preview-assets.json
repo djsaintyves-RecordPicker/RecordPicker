@@ -1,6 +1,15 @@
 {
   "description": "Publication trace only; original capture and build have not been independently verified. These assets must be identified as previews and are not release screenshots.",
   "introduced_commit": "d5b489740a93e8d0985d575e0a0b3a42d71e8bd8",
+  "alternate_assets": {
+    "assets/screenshots/v33/mac/nia-archives-carousel-user-capture.png": {
+      "sha256": "e771db79390841f720119a1f5a7282cb34e099ce7374fe8afc0fc8a5de6cbf73",
+      "stage": "preview",
+      "version": "3.3",
+      "capture_verified": false,
+      "source": "Screenshot supplied by the user on 2026-12-08; exact build not independently verified"
+    }
+  },
   "assets": {
     "assets/screenshots/v33/mac/carousel.webp": {
       "sha256": "62541c65e23aee96352a390126a31266d13441142f56d0a3eec4b8e90a586588",
