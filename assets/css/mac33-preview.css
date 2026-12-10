@@ -44,3 +44,21 @@
     grid-template-columns: 1fr;
   }
 }
+
+.mac33-label-example {
+  margin-top: 24px;
+  padding: 20px;
+  border-radius: 12px;
+  background: #fff;
+  color: #242424;
+}
+
+.mac33-label-photos {
+  display: flex;
+  gap: 24px;
+}
+
+.mac33-label-photos figure {
+  width: min(120px, 40%);
+  text-align: center;
+}
