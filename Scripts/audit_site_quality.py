@@ -862,6 +862,10 @@ def main() -> None:
             if '<html lang=' in page.read_text(encoding="utf-8") and 'dir="rtl"' not in page.read_text(encoding="utf-8"):
                 errors.append(f"{page.relative_to(ROOT)}: RTL direction missing")
     manifest = json.loads((ROOT / "data/media-release-manifest.json").read_text())
+    # The preview audit verifies the disclosure and exact images on each page.
+    # Check the checksum here as well before accepting a page-specific preview.
+    from audit_preview_assets import verify_asset
+    previews = json.loads((ROOT / "data/record-picker-preview-assets.json").read_text())
     for page in pages:
         for figure in re.findall(r'<figure\b.*?</figure>', page.read_text(), re.DOTALL):
             source = re.search(r'<img\b[^>]*src="/?(assets/screenshots/v301/[^"]+)"', figure)
@@ -872,6 +876,12 @@ def main() -> None:
                     errors.append(f"{page.relative_to(ROOT)}: screenshot caption differs from verified version {version}")
         for source in re.findall(r'<img\b[^>]*src="([^"]*assets/screenshots/[^"]+)"', page.read_text()):
             asset = source[source.index("assets/screenshots/"):]
+            relative = page.relative_to(ROOT).as_posix()
+            if asset in previews["page_assets"].get(relative, ()):
+                issue = verify_asset(ROOT / asset, previews["assets"][asset])
+                if issue:
+                    errors.append(f"{relative}: {issue} {asset}")
+                continue
             if asset not in manifest["assets"]:
                 errors.append(f"{page.relative_to(ROOT)}: screenshot without verified provenance {asset}")
             elif tuple(map(int, manifest["assets"][asset]["version"].split("."))) < (3, 0):
