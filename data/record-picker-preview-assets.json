@@ -13,6 +13,52 @@
       "stage": "preview",
       "version": "3.3",
       "capture_verified": false
+    },
+    "assets/screenshots/v33/mac/nia-archives-carrousel.png": {
+      "sha256": "f812c579d5aaf4e322ea3cd32b33254eb0e6b990437eb275e0f7243a094dcadf",
+      "stage": "preview",
+      "version": "3.3",
+      "capture_verified": false,
+      "source": "Recadrage du Reel 3.3 fr-FR"
+    },
+    "assets/screenshots/v33/mac/nia-archives-crate.webp": {
+      "sha256": "a75790aa244984dedaa7b8e09b7b9aa4a196f35aef00eb242ab65e889b54a562",
+      "stage": "preview",
+      "version": "3.3",
+      "capture_verified": false,
+      "source": "Capture directe de Record Picker 3.3 macOS en mode clair, recadrée hors barre système"
+    },
+    "assets/screenshots/v33/mac/nia-archives-face-a.webp": {
+      "sha256": "165261b5296b5a8a4d75ab12aa3bcfe91e47d1c40a3f22fd485f1bc967d65298",
+      "stage": "preview",
+      "version": "3.3",
+      "capture_verified": false,
+      "source": "Capture de la fiche du disque dans Record Picker 3.3"
+    },
+    "assets/screenshots/v33/mac/nia-archives-face-b.webp": {
+      "sha256": "770cdc6e4bffae807dac6a3c5933339a74bd9f328616dda169247217124911e9",
+      "stage": "preview",
+      "version": "3.3",
+      "capture_verified": false,
+      "source": "Capture de la fiche du disque dans Record Picker 3.3"
     }
+  },
+  "default_assets": [
+    "assets/screenshots/v33/mac/carousel.webp",
+    "assets/screenshots/v33/mac/crate.webp"
+  ],
+  "page_assets": {
+    "fr/index.html": [
+      "assets/screenshots/v33/mac/nia-archives-carrousel.png",
+      "assets/screenshots/v33/mac/nia-archives-crate.webp",
+      "assets/screenshots/v33/mac/nia-archives-face-a.webp",
+      "assets/screenshots/v33/mac/nia-archives-face-b.webp"
+    ],
+    "en-gb/index.html": [
+      "assets/screenshots/v33/mac/nia-archives-carrousel.png",
+      "assets/screenshots/v33/mac/nia-archives-crate.webp",
+      "assets/screenshots/v33/mac/nia-archives-face-a.webp",
+      "assets/screenshots/v33/mac/nia-archives-face-b.webp"
+    ]
   }
 }

@@ -124,7 +124,8 @@ def audit():
         if issue:
             errors.append(f'{path}: {issue}')
     for relative in PAGES:
-        errors.extend(f'{relative}: {issue}' for issue in verify_page((ROOT / relative).read_text(encoding='utf-8'), expected))
+        page_assets = manifest['page_assets'].get(relative, manifest['default_assets'])
+        errors.extend(f'{relative}: {issue}' for issue in verify_page((ROOT / relative).read_text(encoding='utf-8'), page_assets))
     hubs = ('apps/index.html', 'fr/apps/index.html', 'en-gb/apps/index.html')
     for relative in hubs:
         errors.extend(f'{relative}: {issue}' for issue in verify_hub((ROOT / relative).read_text(encoding='utf-8')))
