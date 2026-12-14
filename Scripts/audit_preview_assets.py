@@ -7,6 +7,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / 'data/record-picker-preview-assets.json'
 PAGES = (
+    'choose-vinyl-record/index.html',
+    'en-us/choose-vinyl-record/index.html',
+    'en-gb/choose-vinyl-record/index.html',
+    'en-au/choose-vinyl-record/index.html',
+    'en-ca/choose-vinyl-record/index.html',
+    'de/choose-vinyl-record/index.html',
+    'fr/choose-vinyl-record/index.html',
+
     'index.html', 'fr/index.html', 'en-gb/index.html',
     'mac-app/index.html', 'fr/mac-app/index.html', 'en-gb/mac-app/index.html',
     'screenshots/index.html', 'fr/screenshots/index.html', 'en-gb/screenshots/index.html',
@@ -59,7 +67,7 @@ def verify_page(markup, expected):
     if set(parser.sources) != set(expected) or len(parser.sources) != len(expected):
         errors.append('preview section does not contain exactly the expected images')
     if len(parser.labels) != 1 or parser.labels[0] not in {
-        'Aperçu de Record Picker 3.3 sur Mac', 'Preview of Record Picker 3.3 for Mac'
+        'Aperçu de Record Picker 3.3 sur Mac', 'Preview of Record Picker 3.3 for Mac', 'Vorschau auf Record Picker 3.3 für Mac'
     }:
         errors.append('preview label missing or ambiguous')
     return errors

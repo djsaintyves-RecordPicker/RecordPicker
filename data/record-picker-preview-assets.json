@@ -59,6 +59,27 @@
       "assets/screenshots/v33/mac/nia-archives-crate.webp",
       "assets/screenshots/v33/mac/nia-archives-face-a.webp",
       "assets/screenshots/v33/mac/nia-archives-face-b.webp"
+    ],
+    "choose-vinyl-record/index.html": [
+      "assets/screenshots/v33/mac/nia-archives-carrousel.webp"
+    ],
+    "en-us/choose-vinyl-record/index.html": [
+      "assets/screenshots/v33/mac/nia-archives-carrousel.webp"
+    ],
+    "en-gb/choose-vinyl-record/index.html": [
+      "assets/screenshots/v33/mac/nia-archives-carrousel.webp"
+    ],
+    "en-au/choose-vinyl-record/index.html": [
+      "assets/screenshots/v33/mac/nia-archives-carrousel.webp"
+    ],
+    "en-ca/choose-vinyl-record/index.html": [
+      "assets/screenshots/v33/mac/nia-archives-carrousel.webp"
+    ],
+    "de/choose-vinyl-record/index.html": [
+      "assets/screenshots/v33/mac/nia-archives-carrousel.webp"
+    ],
+    "fr/choose-vinyl-record/index.html": [
+      "assets/screenshots/v33/mac/nia-archives-carrousel.webp"
     ]
   }
 }
