@@ -80,6 +80,34 @@
     ],
     "fr/choose-vinyl-record/index.html": [
       "assets/screenshots/v33/mac/nia-archives-carrousel.webp"
+    ],
+    "index.html": [
+      "assets/screenshots/v33/mac/carousel.webp",
+      "assets/screenshots/v33/mac/crate.webp"
+    ],
+    "mac-app/index.html": [
+      "assets/screenshots/v33/mac/carousel.webp",
+      "assets/screenshots/v33/mac/crate.webp"
+    ],
+    "fr/mac-app/index.html": [
+      "assets/screenshots/v33/mac/carousel.webp",
+      "assets/screenshots/v33/mac/crate.webp"
+    ],
+    "en-gb/mac-app/index.html": [
+      "assets/screenshots/v33/mac/carousel.webp",
+      "assets/screenshots/v33/mac/crate.webp"
+    ],
+    "screenshots/index.html": [
+      "assets/screenshots/v33/mac/carousel.webp",
+      "assets/screenshots/v33/mac/crate.webp"
+    ],
+    "fr/screenshots/index.html": [
+      "assets/screenshots/v33/mac/carousel.webp",
+      "assets/screenshots/v33/mac/crate.webp"
+    ],
+    "en-gb/screenshots/index.html": [
+      "assets/screenshots/v33/mac/carousel.webp",
+      "assets/screenshots/v33/mac/crate.webp"
     ]
   }
 }

@@ -63,12 +63,16 @@ def main() -> None:
         state = json.loads(
             (target / "data" / "release-state.json").read_text(encoding="utf-8")
         )
-        if state['current_release']['version'] == '3.2.2':
-            versions = state['current_release']['platform_versions']
-            assert versions == {
-                'iphone': '3.2.2', 'ipad': '3.2.2', 'watch': '3.2.2',
-                'mac': '3.2.1', 'windows': '3.2.1',
-            }, versions
+        release = state['current_release']
+        if release['version'] in ('3.2.2', '3.3'):
+            versions = release['platform_versions']
+            apple = release['version']
+            expected = dict.fromkeys(('iphone', 'ipad', 'watch', 'mac'), apple)
+            if apple == '3.2.2':
+                expected['mac'] = '3.2.1'
+            else:
+                assert set(release['required_platforms_for_full_release']) == set(expected)
+            assert versions == {**expected, 'windows': '3.2.1'}, versions
             assert state['publication_phase'] == 'full'
             assert set(state['current_release']['platforms'].values()) == {'available'}
             assert state['publication_assets']['screenshot_version'] == '3.0.1'
@@ -81,6 +85,12 @@ def main() -> None:
                 for route, platform in (('ios-app/index.html', 'iphone'), ('watch-app/index.html', 'watch'),
                                         ('mac-app/index.html', 'mac'), ('windows-app/index.html', 'windows')):
                     page = (root / route).read_text(encoding='utf-8')
+                    if apple == '3.3' and root.name in ('fr', 'en-gb'):
+                        assert 'class="rp26"' in page and '<footer' in page, (root, route)
+                        if platform == 'windows':
+                            assert 'Windows 11 · ' + versions[platform] in page and '9N2ZWRL4M3JC' in page
+                        if 'id="site-footer-version"' not in page:
+                            continue
                     assert 'id="site-footer-version">Record Picker · ' + versions[platform] + '</span>' in page, (root, route)
                 home = (root / 'index.html').read_text(encoding='utf-8')
                 assert 'data-beta-recruitment' not in home and 'beta-campaign' not in home, root
@@ -90,7 +100,7 @@ def main() -> None:
                 for _ in range(2):
                     run('python3', 'Scripts/' + script, cwd=target)
             assert all(p.read_bytes() == content for p, content in before.items()), 'legacy publication changed current pages or state'
-            print('OK: iOS/Watch 3.2.2, Mac/Windows 3.2.1, paused Android recruitment, screenshot provenance and legacy generator safeguards verified')
+            print(f'OK: {versions}, paused Android recruitment, screenshot provenance and legacy generator safeguards verified')
             return
         if state['current_release']['version'] in ('3.1.1', '3.1.2', '3.2', '3.2.1'):
             apple_version = state['current_release']['version']
