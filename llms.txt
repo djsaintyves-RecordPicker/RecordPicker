@@ -1,0 +1,15 @@
+# Record Picker
+
+> Record Picker helps listeners choose a vinyl record or CD they already own, at random, by mood or in connection with music news. The public calendar is a separate, sourced selection of albums. It does not expose personal collections.
+
+## Album anniversaries
+- [Album anniversary calendar](https://recordpicker.app/album-anniversaries/): Today’s anniversaries, the next four days and links to all twelve months.
+- [Album anniversaries RSS](https://recordpicker.app/album-anniversaries/feed.xml): Rolling 14-day feed in English, updated daily on Paris time.
+- [Calendrier des anniversaires d’albums](https://recordpicker.app/fr/anniversaires-albums/): Dates de sortie, artistes et sources pour chaque jour de l’année.
+- [Flux RSS en français](https://recordpicker.app/fr/anniversaires-albums/feed.xml): Les anniversaires des quatorze derniers jours.
+
+## Listening guides
+- [Choosing a record](https://recordpicker.app/record-picker/guides/choose/): Random Pick, Today’s Pick and Mood Pick.
+- [Importing a Discogs collection](https://recordpicker.app/record-picker/guides/import-discogs/): Using Record Picker alongside Discogs.
+- [Quel disque écouter ?](https://recordpicker.app/fr/record-picker/guides/choose/)
+- [Import Discogs](https://recordpicker.app/fr/record-picker/guides/import-discogs/)

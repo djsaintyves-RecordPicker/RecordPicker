@@ -1,0 +1,30 @@
+name: Refresh album anniversaries
+on:
+  schedule:
+    - cron: '13 0,5 * * *'
+      timezone: Europe/Paris
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: album-calendar
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Build and verify both languages
+        run: |
+          python3 Scripts/album_calendar.py
+          python3 Scripts/test_album_calendar.py
+      - name: Publish calendar changes only
+        run: |
+          set -eu
+          git add -- album-anniversaries fr/anniversaires-albums
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "Record Picker Calendar"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -m "Refresh album anniversaries and RSS"
+          git push

@@ -697,7 +697,10 @@ def main() -> None:
             "import-discogs-csv/index.html", "identify-vinyl-pressing/index.html",
             "pricing/index.html", "tarifs/index.html", "catalog-vinyl-collection-app/index.html",
         }
-        version_optional = layout.modern and kind in optional_version_kinds
+        calendar = kind.startswith(("album-anniversaries/", "anniversaires-albums/"))
+        if calendar and ('"@type":"CollectionPage"' not in text or 'type="application/rss+xml"' not in text):
+            errors.append(f"{relative}: calendar schema or RSS discovery missing")
+        version_optional = layout.modern and (kind in optional_version_kinds or calendar)
         if version_optional:
             modern_optional_metadata_pages += 1
         elif f'"softwareVersion":"{metadata_version}"' in text:

@@ -73,6 +73,10 @@ def page_digest(path: Path) -> tuple[str, str] | None:
     text = path.read_text(encoding="utf-8")
     if "<main" not in text:
         return None
+    # The dated feature is checked against its source by test_album_calendar.
+    # Keep the surrounding page and all twelve full months in the copy review.
+    if path in (ROOT / "album-anniversaries/index.html", ROOT / "fr/anniversaires-albums/index.html"):
+        text = re.sub(r"<!-- daily [0-9-]+ -->.*?<!-- end daily -->", "", text, flags=re.S)
     parser = PublicCopyParser()
     parser.feed(text)
     locale_match = PAGE_LOCALE.search(text)
