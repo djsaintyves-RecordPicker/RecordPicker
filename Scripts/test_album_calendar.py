@@ -15,6 +15,24 @@ class CalendarTests(unittest.TestCase):
     def setUpClass(cls):
         cls.items = load()
 
+    def test_nme(self):
+        rows = json.loads((ROOT/'data/nme-2013.json').read_text())
+        self.assertEqual(len(rows),500)
+        self.assertEqual(len({r[3] for r in rows}),500)
+        dates = {r[3]:r[0].isoformat() for group in self.items.values() for r in group}
+        for stamp,artist,title,qid,link in rows:
+            self.assertTrue(artist and title and link.startswith('https://en.wikipedia.org/wiki/'))
+            self.assertEqual(dates.get(qid),stamp if len(stamp)==10 else None)
+        for fr,base in enumerate(PATHS):
+            pages = dict(render(self.items,date(2026,12,15),fr))
+            index = pages[base+'nme-2013/index.html']
+            for stamp,_,_,qid,_ in rows:
+                self.assertIn('id="'+qid+'"',index)
+                if qid in dates:
+                    path = base+stamp[5:7]+'/'
+                    self.assertIn('href="'+path+'#'+qid+'"',index)
+                    self.assertIn('id="'+qid+'"',pages[path+'index.html'])
+
     def test_calendar(self):
         self.assertEqual(len(self.items), 366)
         for fr, base in enumerate(PATHS):

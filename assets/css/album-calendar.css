@@ -45,3 +45,11 @@
 .calendar footer h2{font-size:1.45rem}
 @media(max-width:730px){.calendar nav{grid-template-columns:repeat(3,1fr)}.ca-next{grid-template-columns:1fr 1fr}.ca-day{display:block}.ca-day h2{margin-bottom:1.3rem}.ca-bar,.ca-bar a{gap:7px;font-size:.84rem}.ca-bar a:first-child{font-size:1rem}.ca-title p{font-size:.9rem}.calendar nav a{padding:.55rem .1rem}.ca-disc{top:29%}.ca-next a{padding:.9rem}.ca-date{font-size:1.08rem}.calendar .ca-rss{padding:.5em .7em}}
 @media(max-width:405px){.ca-bar img{display:none}.ca-next{grid-template-columns:1fr}.ca-title>div:first-child{width:100%}.ca-disc{display:none}}
+#album-search{margin:1.3rem 0}
+#album-search input{font:inherit;border:1px solid var(--rule);border-radius:11px;width:100%;padding:.85rem 1rem;background:var(--card);color:inherit;appearance:auto}
+#album-search input::placeholder{color:inherit;opacity:.76}
+#album-search input:focus{outline:2px solid var(--accent)}
+#album-search ul{list-style:none;padding:0;margin:0}
+#album-search li{padding:.75rem 0;border-bottom:1px solid var(--rule)}
+#album-search [role=status]:not(:empty){padding-top:1rem;color:var(--accent)}
+@media(max-width:600px){.ca-tracks li .ca-date:has(a){grid-column:1/-1;align-items:flex-start}}

@@ -13,3 +13,4 @@
 - [Importing a Discogs collection](https://recordpicker.app/record-picker/guides/import-discogs/): Using Record Picker alongside Discogs.
 - [Quel disque écouter ?](https://recordpicker.app/fr/record-picker/guides/choose/)
 - [Import Discogs](https://recordpicker.app/fr/record-picker/guides/import-discogs/)
+- [NME 2013 album index](https://recordpicker.app/album-anniversaries/nme-2013/) and [index français](https://recordpicker.app/fr/anniversaires-albums/nme-2013/) list all 500 selections by artist. Only corroborated exact dates enter the calendar.

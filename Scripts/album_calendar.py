@@ -29,7 +29,7 @@ def load():
         day = date.fromisoformat(release)
         if not (artist and title and re.fullmatch(r'Q[0-9]+', qid) and qid not in ids
                 and urlparse(link).scheme == 'https' and urlparse(link).hostname in
-                {'en.wikipedia.org', 'www.thewho.com', 'www.udiscovermusic.com', 'musicbrainz.org'}):
+                {'fr.wikipedia.org', 'en.wikipedia.org', 'www.thewho.com', 'www.udiscovermusic.com', 'musicbrainz.org'}):
             raise ValueError((qid, title))
         ids.add(qid)
         items[day.month, day.day].append((day, artist, title, qid, link))
@@ -57,13 +57,21 @@ def render(items, now, fr):
         out = []
         for dt, artist, album, key, src in rows:
             extra = f'<b>{age(year-dt.year)}</b>' if year else ''
-            provider = {'en.wikipedia.org':'Wikipedia', 'www.thewho.com':'The Who', 'musicbrainz.org':'MusicBrainz','www.udiscovermusic.com':'uDiscover Music'}[urlparse(src).hostname]
+            provider = {'fr.wikipedia.org':'Wikipédia (FR)', 'en.wikipedia.org':'Wikipedia', 'www.thewho.com':'The Who', 'musicbrainz.org':'MusicBrainz','www.udiscovermusic.com':'uDiscover Music'}[urlparse(src).hostname]
             out.append(f'''<li id="{key}"><div><strong>{esc(album)}</strong><span>{esc(artist)}</span></div>
 <div class="ca-date"><time datetime="{dt}">{dt.year}</time>{extra}</div>
 <div class="ca-sources"><a href="https://www.wikidata.org/wiki/{key}">Wikidata</a> · <a href="{esc(src)}">{provider}</a></div></li>''')
         return '<ul class="ca-tracks">'+''.join(out)+'</ul>'
+    index = json.loads((ROOT/'data/nme-2013.json').read_text())
+    known = {r[3]: r for rows in items.values() for r in rows}
+    index_name = tr('NME’s 500 albums', 'Les 500 albums du NME')
+    index_path = base+'nme-2013/'
     def page(m):
+        special = m == 'nme'
+        if special:
+            m = None
         suffix = f'{m:02}/' if m else ''
+        if special: suffix = 'nme-2013/'
         canonical = SITE + base + suffix
         month = months[m-1] if m else ''
         title = (tr(f'{month} album anniversaries', f'Anniversaires d’albums en {month}') if m else name)+' | Record Picker'
@@ -79,7 +87,32 @@ def render(items, now, fr):
                 nexts.append(dt)
                 if len(nexts)==5: break
         featured = nexts[0]
-        if m:
+        if special:
+            heading = index_name
+            title = heading+' · 2013 | Record Picker'
+            intro = f'<a href="{base}">← {name}</a> · 2013'
+            desc = tr('Explore all 500 albums from NME’s October 2013 selection by artist, with release dates, sources and links to the anniversary calendar.',
+                      'Retrouvez les 500 albums choisis par le NME en octobre 2013, par artiste, avec leurs dates de sortie, les sources et les liens vers le calendrier.')
+            count = sum(k in known for _,_,_,k,_ in index)
+            contents = '<p>'+tr(f'In its 26 October 2013 issue, NME picked 500 albums. Browse them here by artist. The {count} linked dates open the calendar. Short dates indicate that the exact day still needs checking.',
+                                f'Dans son numéro du 26 octobre 2013, le NME a sélectionné 500 albums. Les voici par artiste. Les {count} dates cliquables ouvrent le calendrier. Quand le jour reste à vérifier, nous indiquons le mois ou l’année si possible.')+'</p>'
+            rows = []
+            listing = []
+            for stamp, artist, album, key, src in index:
+                if key in known:
+                    dt, _, _, _, src = known[key]
+                    shown = label(dt.month,dt.day)+(' ' if fr else ', ')+str(dt.year)
+                    shown = f'<a href="{url(dt.month,key)}">{shown}</a>'
+                else:
+                    dt = None
+                    shown = stamp or tr('Unconfirmed','À confirmer')
+                    if len(stamp)==7:
+                        shown = months[int(stamp[-2:])-1]+' '+stamp[:4]
+                listing.append((dt,artist,album,key,src))
+                rows.append(f'''<li id="{key}"><div><strong>{esc(album)}</strong><span>{esc(artist)}</span></div>
+<div class="ca-date">{shown}</div><div class="ca-sources"><a href="https://www.wikidata.org/wiki/{key}">Wikidata</a> · <a href="{esc(src)}">{tr('Source','Source')}</a></div></li>''')
+            contents += '<ul class="ca-tracks">'+''.join(rows)+'</ul>'
+        elif m:
             dates = [(a,d,rows) for (a,d),rows in items.items() if a==m]
             heading = month.capitalize()
             intro = f'<a href="{base}">← {name}</a>'
@@ -102,28 +135,32 @@ def render(items, now, fr):
             contents += '</div>'
             contents = f'<!-- daily {now} -->'+contents+'<!-- end daily -->'
         albums = [{'@type':'ListItem','position':i,'item':{'@type':'MusicAlbum','name':album,
-                   'byArtist':{'@type':'MusicGroup','name':artist},'datePublished':dt.isoformat(),
-                   'url':SITE+url(dt.month,key),'sameAs':'https://www.wikidata.org/wiki/'+key,'citation':src}}
+                   'byArtist':{'@type':'MusicGroup','name':artist},**({'datePublished':dt.isoformat()} if dt else {}),
+                   'url':canonical+'#'+key if special else SITE+url(dt.month,key),'sameAs':'https://www.wikidata.org/wiki/'+key,'citation':src}}
                   for i,(dt,artist,album,key,src) in enumerate(listing,1)]
         schema = {'@context':'https://schema.org','@type':'CollectionPage','name':title,'url':canonical,
                   'inLanguage':lang,'publisher':{'@type':'Organization','name':'Record Picker','url':SITE+'/'},
                   'mainEntity':{'@type':'ItemList','itemListElement':albums}}
         schema_text = json.dumps(schema,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
         links = ''.join(f'<link rel="alternate" hreflang="{code}" href="{SITE+path+suffix}">' for code,path in zip(['en','fr','x-default'],PATHS+[PATHS[0]]))
-        method = tr('We include albums when the release day, month and year on Wikidata match the linked source. Sources can share data. Dates may vary by country and edition. This selection is independent of your library.',
-                    'Nous retenons les albums dont le jour, le mois et l’année de sortie concordent entre Wikidata et la source indiquée. Ces sources peuvent partager des données. Les dates varient parfois selon les pays et les éditions. Cette sélection est indépendante de votre collection.')
+        method = tr('We publish anniversaries when the release day, month and year on Wikidata match the linked source. Sources can share data. Dates may vary by country and edition. This selection is independent of your library.',
+                    'Nous publions les anniversaires dont le jour, le mois et l’année de sortie concordent entre Wikidata et la source indiquée. Ces sources peuvent partager des données. Les dates varient parfois selon les pays et les éditions. Cette sélection est indépendante de votre collection.')
+        search = tr('Search by artist, album or year', 'Rechercher par artiste, album ou année')
         return f'''<!doctype html>
 <html lang="{tr('en','fr-FR')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canonical}">{links}
 <link rel="alternate" type="application/rss+xml" title="{name} · Record Picker" href="{feed}">
 <meta property="og:url" content="{canonical}"><meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{ART}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/brand/icon-512.png"><link rel="stylesheet" href="/assets/css/rp2026.css?v=20261120"><link rel="stylesheet" href="/assets/css/album-calendar.css">
-<script type="application/ld+json">{schema_text}</script></head>
+<script type="application/ld+json">{schema_text}</script>
+<script defer src="/assets/js/album-calendar.js"></script><script defer src="/apps/campaign-links.js?v=20261018"></script></head>
 <body class="rp26 calendar"><a class="skip" href="#main">{tr('Skip to content','Aller au contenu')}</a>
 <header><div class="ca-bar"><a href="{home}"><img width="34" height="34" src="/assets/brand/icon-512.png" alt="">Record Picker</a>
 <a hreflang="{tr('fr','en')}" href="{PATHS[not fr]+suffix}">{tr('Français','English')}</a><a class="ca-rss" href="{feed}">{tr('RSS feed','Flux RSS')} ↗</a></div></header>
 <main id="main"><div class="ca-title"><div><p>{intro}</p><h1>{heading}</h1></div><div class="ca-disc" aria-hidden="true"></div></div>
 <nav aria-label="{tr('Months','Mois')}">{nav}</nav>
+<div role="search" id="album-search" data-base="{base}" hidden><input type="search" aria-label="{search}" placeholder="{search}"><div role="status"></div><ul></ul></div>
+{f'<p><a href="{index_path}">{index_name} · 2013 →</a></p>' if not special else ''}
 {contents}
 <aside><h2>{tr('From the calendar to your shelf','Du calendrier à votre platine')}</h2>
 <p>{tr('Own one of these albums? Find your copy in Record Picker or try Today’s Pick to explore a connection between your records and music news.', 'Vous possédez un de ces albums ? Retrouvez votre exemplaire dans Record Picker ou essayez Disque du jour pour découvrir un lien entre votre collection et l’actualité musicale.')}</p>
@@ -134,6 +171,7 @@ def render(items, now, fr):
 '''
     for m in range(13):
         yield (url(m) if m else base)+'index.html', page(m)
+    yield index_path+'index.html', page('nme')
     rss = ET.Element('rss',version='2.0')
     channel = ET.SubElement(rss,'channel')
     def add(parent,key,val):
