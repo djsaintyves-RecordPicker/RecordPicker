@@ -54,7 +54,7 @@ def main():
                         'contentUrl':'https://recordpicker.app'+ASSETS+slug+'.mp4',
                         'inLanguage':['fr','en'],
                         'transcript':title+' '+' '.join(app['steps'][lang]),
-                        'publisher':{'@type':'Organization','name':'Record Picker Studio','url':'https://recordpicker.app/apps/'}}
+                        'publisher':{'@type':'Organization','name':'Record Picker','url':'https://recordpicker.app/apps/'}}
             text = re.sub(r'<script type="application/ld\+json" id="app-video-data">.*?</script>','',text,flags=re.S)
             script = '<script type="application/ld+json" id="app-video-data">'+json.dumps(metadata,ensure_ascii=False).replace('</','<\\/')+'</script>'
             text = text.replace('</head>',script+'</head>')

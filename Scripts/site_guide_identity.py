@@ -22,8 +22,8 @@ def normalize(raw,kind,locale):
  prefix='' if locale=='en-US' else 'fr/' if locale=='fr-FR' else locale.lower()+'/'
  hub='/'+prefix+'apps/'
  product='/snory-teller/'+locale+'/' if kind=='snory-guide' else physical_destination(locale)
- items=[('Record Picker Studio','https://recordpicker.app'+hub),(brand,'https://recordpicker.app'+product),(label,unescape(canonical))]
- nav='<nav class="project-nav guide-breadcrumbs" aria-label="'+escape(brand,quote=True)+'"><a href="'+hub+'">Record Picker Studio</a><span aria-hidden="true">›</span><a href="'+product+'">'+escape(brand)+'</a><span aria-hidden="true">›</span><span aria-current="page">'+escape(label)+'</span></nav>'
+ items=[('Record Picker','https://recordpicker.app'+hub),(brand,'https://recordpicker.app'+product),(label,unescape(canonical))]
+ nav='<nav class="project-nav guide-breadcrumbs" aria-label="'+escape(brand,quote=True)+'"><a href="'+hub+'">Record Picker</a><span aria-hidden="true">›</span><a href="'+product+'">'+escape(brand)+'</a><span aria-hidden="true">›</span><span aria-current="page">'+escape(label)+'</span></nav>'
  raw=re.sub(r'<nav class="project-nav guide-breadcrumbs".*?</nav>','',raw,flags=re.S)
  raw,count=re.subn(r'(<article class="guide detail-page">)',lambda m:m.group(1)+nav,raw,count=1)
  assert count==1,(kind,locale,'guide article missing')

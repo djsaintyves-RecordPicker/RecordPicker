@@ -69,7 +69,7 @@ def main():
   etree.SubElement(sec,'h3').text=cp['guides'];nav=etree.SubElement(sec,'p')
   for route,label in [('import-discogs',cp['discogs']),('backup',cp['backup'])]:
    a=etree.SubElement(nav,'a',{'href':'/'+prefix(loc)+'record-picker/guides/'+route+'/'});a.text=label;a.tail=' · '
-  a=etree.SubElement(nav,'a',{'href':'/'+prefix(loc)+'apps/'});a.text='Record Picker Studio'
+  a=etree.SubElement(nav,'a',{'href':'/'+prefix(loc)+'apps/'});a.text='Record Picker'
   t.xpath('//main')[0].append(sec)
   script=etree.SubElement(t.xpath('//head')[0],'script',{'type':'application/ld+json','id':'support-faq-schema'})
   script.text=json.dumps({'@context':'https://schema.org','@type':'FAQPage','mainEntity':qs},ensure_ascii=False,separators=(',',':'))

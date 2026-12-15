@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 IMAGES = {
     'features': ('/assets/social/social-home.png?v=20260924-v26', 'Record Picker'),
     'mac-preview': ('/assets/social/mac33-preview.jpg', 'Record Picker 3.3 for Mac'),
-    'hub': ('/assets/brand/rps/icon-512.png', 'Record Picker Studio'),
+    'hub': ('/assets/brand/rps/icon-512.png', 'Record Picker'),
     'dulpi': ('/apps/assets/dulpi-icon.png', 'Dulpi'),
     'music': ('/apps/assets/october-mess-s05e02.webp', 'My Musical Update'),
     's05e01': ('/apps/assets/september-desires-s05e01.webp', 'My Musical Update'),
@@ -49,7 +49,7 @@ def normalize(raw, kind):
     values = {
         'og:type': head.meta.get('og:type', 'website'),
         'og:title': head.title, 'og:description': head.meta['description'],
-        'og:url': head.canonical, 'og:site_name': 'Record Picker Studio',
+        'og:url': head.canonical, 'og:site_name': 'Record Picker',
         'og:image': 'https://recordpicker.app'+image, 'og:image:alt': alt,
         'twitter:card': 'summary_large_image' if kind in {'features', 'mac-preview'} else 'summary', 'twitter:title': head.title,
         'twitter:description': head.meta['description'],

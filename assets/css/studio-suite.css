@@ -1,4 +1,4 @@
-/* Shared Record Picker Studio grammar; each product owns its accent palette. */
+/* Shared Record Picker grammar; each product owns its accent palette. */
 .rps-suite { --suite-paper:#fcfbf8; --suite-surface:#f2f0eb; --suite-ink:#242321; --suite-muted:#62605c; --suite-rule:#dcd8d0; --suite-accent:#b62442; --suite-radius:8px; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; }
 .rps-suite :is(h1,h2,h3) { text-wrap:pretty; }
 .rps-suite :is(button,.button,.cta,.store-cta) { box-shadow:none; }

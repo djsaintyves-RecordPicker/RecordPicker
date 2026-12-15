@@ -79,7 +79,7 @@ def main():
    raw=raw[:match.start()]+card+raw[match.end():]
   studio='/'+prefix(loc)+'apps/'
   if not before.xpath('//div[@class="doc-actions"]/a[@href="'+studio+'"]'):
-   button='<a class="button glass" href="'+studio+'">Record Picker Studio</a>'
+   button='<a class="button glass" href="'+studio+'">Record Picker</a>'
    if '<div class="doc-actions">' in raw:
     raw=re.sub(r'(<div class="doc-actions">.*?)(</div>)',lambda m:m.group(1)+button+m.group(2),raw,count=1,flags=re.S)
    else:

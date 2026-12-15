@@ -1,4 +1,4 @@
-/* Shared progressive enhancement for Record Picker Studio web pages. */
+/* Shared progressive enhancement for Record Picker web pages. */
 (() => {
  const root = document.querySelector('.suite-experience');
  if (!root || !('IntersectionObserver' in window)) return;

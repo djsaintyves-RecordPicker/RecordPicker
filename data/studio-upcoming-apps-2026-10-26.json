@@ -624,7 +624,7 @@
   },
   "translationReview": "French and English authored; other languages machine translated, native review pending.",
   "bundle": {
-    "name": "Suite Record Picker Studio",
+    "name": "Suite Record Picker",
     "entry": 7,
     "status": "under_consideration",
     "apps": [

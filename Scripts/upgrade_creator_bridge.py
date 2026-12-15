@@ -4,16 +4,16 @@ from lxml import html, etree
 
 ROOT = Path(__file__).resolve().parents[1]
 FR = {
-    "eyebrow": "RECORD PICKER STUDIO", "title": "Trois apps, un même studio",
-    "intro": "Record Picker fait partie de Record Picker Studio, avec Snory Teller et My Physical Routine. Découvrez les autres projets, puis revenez à votre collection quand vous en avez envie.",
+    "eyebrow": "RECORD PICKER", "title": "Trois apps, un même studio",
+    "intro": "Record Picker fait partie de Record Picker, avec Snory Teller et My Physical Routine. Découvrez les autres projets, puis revenez à votre collection quand vous en avez envie.",
     "rp_text": "Votre collection de vinyles et CD, pour retrouver quoi écouter.", "rp_action": "Voir Record Picker",
     "snory_text": "Un résumé estimé de vos nuits sur iPhone et Apple Watch.", "snory_action": "Découvrir Snory Teller",
     "routine_text": "Des séances de renforcement guidées, à votre rythme.", "routine_action": "Découvrir My Physical Routine",
     "all": "Explorer toutes les apps du studio",
 }
 EN = {
-    "eyebrow": "RECORD PICKER STUDIO", "title": "Three apps, one studio",
-    "intro": "Record Picker is part of Record Picker Studio, alongside Snory Teller and My Physical Routine. Explore the other projects, then return to your collection whenever you like.",
+    "eyebrow": "RECORD PICKER", "title": "Three apps, one studio",
+    "intro": "Record Picker is part of Record Picker, alongside Snory Teller and My Physical Routine. Explore the other projects, then return to your collection whenever you like.",
     "rp_text": "Your vinyl and CD collection, made to help you choose what to play.", "rp_action": "Explore Record Picker",
     "snory_text": "An estimated night summary on iPhone and Apple Watch.", "snory_action": "Explore Snory Teller",
     "routine_text": "Guided home strength sessions, at your own pace.", "routine_action": "Explore My Physical Routine",
@@ -104,7 +104,7 @@ def main():
             footer = re.search(r'<footer\b.*?</footer>', raw, re.S)
             if not footer: raise ValueError(f'{page}: missing footer')
             if 'href="'+destination+'"' not in footer[0]:
-                content, count = re.subn(r'</nav>', '<a href="'+destination+'">Record Picker Studio</a></nav>', footer[0], count=1)
+                content, count = re.subn(r'</nav>', '<a href="'+destination+'">Record Picker</a></nav>', footer[0], count=1)
                 if count != 1: raise ValueError(f'{page}: missing footer navigation')
                 page.write_text(raw[:footer.start()]+content+raw[footer.end():])
             platform_pages.append(str(page.relative_to(ROOT)))

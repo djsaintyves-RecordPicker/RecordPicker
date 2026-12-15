@@ -108,8 +108,8 @@
 .suite-experience.suite-studio .studio-brand-composition { display:block; position:relative; width:100%; aspect-ratio:1846 / 763; }
 .suite-experience.suite-studio .studio-brand-composition .brand-piece { position:absolute; inset:0; width:100%; height:100%; }
 .suite-experience.suite-studio .brand-piece-symbol { clip-path:inset(0 68% 0 0); }
-.suite-experience.suite-studio .brand-piece-name { clip-path:inset(0 0 45% 32%); }
-.suite-experience.suite-studio .brand-piece-studio { clip-path:inset(55% 0 0 32%); }
+.suite-experience.suite-studio .brand-piece-name { clip-path:inset(0 0 45% 32%); translate:0 22.5%; }
+.suite-experience.suite-studio .brand-piece-studio { display:none; }
 @media(prefers-reduced-motion:no-preference) {
  .suite-experience.suite-studio .intro-arriving .brand-piece { animation:studio-store-arrival 1200ms cubic-bezier(.4,0,.2,1) backwards; }
  .suite-experience.suite-studio .intro-arriving .brand-piece-name { animation-delay:400ms; }

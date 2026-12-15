@@ -23,7 +23,7 @@ for relative in PAGES+GUIDES:
    s=s.replace(figure[0],'',1).replace(hero[0],updated,1)
  if guide and 'rps-studio-brand' not in s:
   prefix='/fr' if fr else ''
-  brand='<a class="rps-studio-brand" href="'+prefix+'/apps/"><img src="/assets/brand/rps/icon-48.png" width="32" height="32" alt=""><span>Record Picker Studio</span></a>'
+  brand='<a class="rps-studio-brand" href="'+prefix+'/apps/"><img src="/assets/brand/rps/icon-48.png" width="32" height="32" alt=""><span>Record Picker</span></a>'
   s=re.sub(r'<header\b[^>]*>',lambda m:m[0]+brand,s,count=1)
  if guide and 'rps-guide-masthead' not in s:
   h=re.search(r'<h1>.*?</h1>',s,re.S);intro=re.search(r'(<section id="(?:discogs|choose)-walkthrough">)(<p>.*?</p>)',s,re.S);assert h and intro,relative

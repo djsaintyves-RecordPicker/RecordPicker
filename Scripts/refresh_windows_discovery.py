@@ -87,7 +87,7 @@ def main():
   settext('//*[contains(@class,"windows-screenshot-section") or contains(@class,"windows-capture-details")]//p[@class="lead"]',cp['capture_note'])
   cta=t.xpath('//div[@class="cta-row"]')[0];studio='/'+prefix(loc)+'apps/'
   if not cta.xpath('./a[@href="'+studio+'"]'):
-   a=etree.SubElement(cta,'a',{'class':'button glass','href':studio});a.text='Record Picker Studio'
+   a=etree.SubElement(cta,'a',{'class':'button glass','href':studio});a.text='Record Picker'
   if not t.xpath('//*[@id="priority-app-guides"]'):
    home=html.fromstring((ROOT/e['page']).read_text());guide=home.get_element_by_id('priority-app-guides');t.xpath('//main')[0].append(guide)
   raw='<!doctype html>'+html.tostring(t,encoding='unicode',method='html');raw=normalize(raw,'features');after=html.fromstring(raw)

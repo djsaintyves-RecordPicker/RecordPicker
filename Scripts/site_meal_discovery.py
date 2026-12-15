@@ -22,9 +22,9 @@ def expected(kind, locale):
  desc = DESCRIPTIONS[kind, locale]
  links = ''.join(f'<link rel="alternate" hreflang="{lang}" href="{SITE}/meal-picker/{kind}-{lang}.html">' for lang in ('fr-FR', 'en-GB'))
  links += f'<link rel="alternate" hreflang="x-default" href="{SITE}/meal-picker/{kind}-en-GB.html">'
- payload = {'@context': 'https://schema.org', '@type': 'WebPage', '@id': url, 'url': url, 'name': title, 'description': desc, 'inLanguage': locale, 'isPartOf': {'@type': 'WebSite', 'name': 'Record Picker Studio', 'url': SITE + ('/fr/apps/' if fr else '/apps/')}}
+ payload = {'@context': 'https://schema.org', '@type': 'WebPage', '@id': url, 'url': url, 'name': title, 'description': desc, 'inLanguage': locale, 'isPartOf': {'@type': 'WebSite', 'name': 'Record Picker', 'url': SITE + ('/fr/apps/' if fr else '/apps/')}}
  tags = f'<meta name="description" content="{escape(desc, quote=True)}"><link rel="canonical" href="{url}">' + links
- for prop, value in [('og:type','website'), ('og:title',title), ('og:description',desc), ('og:url',url), ('og:site_name','Record Picker Studio'), ('og:image',SITE+'/apps/assets/meal-picker-icon.png')]:
+ for prop, value in [('og:type','website'), ('og:title',title), ('og:description',desc), ('og:url',url), ('og:site_name','Record Picker'), ('og:image',SITE+'/apps/assets/meal-picker-icon.png')]:
   tags += f'<meta property="{prop}" content="{escape(value, quote=True)}">'
  tags += '<meta name="twitter:card" content="summary">'
  tags += '<script type="application/ld+json" data-meal-discovery>'+json.dumps(payload, ensure_ascii=False, separators=(',', ':'))+'</script>'
@@ -47,7 +47,7 @@ def main():
   else:
    after = after.replace('</head>', metadata+'</head>', 1)
   studio = '/fr/apps/#meal-picker' if locale == 'fr-FR' else '/apps/#meal-picker'
-  link = f'<a data-meal-studio href="{studio}">Record Picker Studio</a>'
+  link = f'<a data-meal-studio href="{studio}">Record Picker</a>'
   after = re.sub(r'<a data-meal-studio[^>]*>.*?</a>', '', after)
   after = after.replace('</nav>', link+'</nav>', 1)
   if after != before:
