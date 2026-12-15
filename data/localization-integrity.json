@@ -26,7 +26,7 @@
     "pt-br": "e38fc0a7856fe4c08fa73bda5edf5c1459316b0f8b0174db86e7fe9ce53cffb2",
     "pt-pt": "ce8c67a0c6ca57207f834f0e6f7e4f2981f7b8936c7d1322428adee23ade93ac",
     "ru": "8e41ffcb5895c0431edc9e966b6fe65b95c60ba6a6f8a7efc601f4d44d5ac2a4",
-    "shared": "643290fe273363c35e8ed48ccc01a7f6d6c882ddd7d70d5f620473206910b496",
+    "shared": "50d376d82cad4fa1a92729966af5d12e6318fbf51df709fb5205d0101792e9d0",
     "sv": "605be111e485bd5aeeb4b6a44243f1bc7bca7d0fe309349a45dd6f4300e243a3",
     "th": "20fca29bf2f87109ad4d0f002f00ac686bce8463311a525b198c7df3ac78ae14",
     "tr": "0a8fe91353d2253600b373f12652347c4fb668e7aad64988214d82abaa92c610",
@@ -36,6 +36,6 @@
   },
   "locale_group_count": 33,
   "page_count": 1066,
-  "review_reason": "Reviewed Apple 3.3 release labels, FR and UK galleries, Discogs examples and seven vinyl guides, including preview disclosures and removal of outdated iOS notes.",
+  "review_reason": "Reviewed paired FR and EN guides with links to official demos, Discogs examples and selection modes.",
   "schema": 1
 }
