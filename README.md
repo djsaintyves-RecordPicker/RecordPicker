@@ -36,7 +36,6 @@ Android remains a separate closed beta.
 - YouTube: https://www.youtube.com/@recordpicker
 - Facebook: https://www.facebook.com/profile.php?id=61591096987226
 - Instagram: https://www.instagram.com/recordpicker/
-- Reddit: https://www.reddit.com/user/Record_Picker/
 - Contact: support@recordpicker.app
 
 ## Historical release details: 3.0

@@ -26,7 +26,7 @@
     "pt-br": "dc8010eea01847dd9844501c09c19f316174b431d1c5b9f503d73a88cf7e3157",
     "pt-pt": "e3d0f299fb89d24d41cd1f26162e047fb8f3abc420fb3b75a0758b8b05e765a9",
     "ru": "77eaca51fd4bd86f67cc9b460dbaa2f4aefa83d13f9993b579043daa15b8944b",
-    "shared": "1b7c85e3af2ce93f86c481ef94a72f3edddeea2e6a8d8c01e0acdbd48eb62973",
+    "shared": "fb7c1da3f8843c659ce85df22c64377f0a53fe0edde1a77427443b080a324692",
     "sv": "975ba8828204a6cacd9c650c500fa6e672ffac488cb7173003ffe05a27ba1125",
     "th": "e99efff5649bd6513936d352f1adb47e198250cd664862c8e1939deec25b0bb9",
     "tr": "e432199c890a6d2ba7248a7f31199a911075a39e799fa4442a856b0f87636cef",
@@ -36,6 +36,6 @@
   },
   "locale_group_count": 33,
   "page_count": 1094,
-  "review_reason": "Use the Record Picker icon and name on localized app pages, credit Yves Durand, update footer labels and add bilingual listening, Discogs and backup examples.",
+  "review_reason": "Remove the unavailable Reddit profile from localized social navigation, app cards and linked profiles. Other destinations preserved.",
   "schema": 1
 }
