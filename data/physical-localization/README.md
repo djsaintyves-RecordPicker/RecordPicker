@@ -2,7 +2,7 @@
 
 `templates.json` contains authored French/English sources for product, support
 and privacy pages. `manifest.json` inventories 150 pages across the same 50 ASC
-locale variants as the Studio. Other public copy uses cached machine translations;
+locale variants as the apps page. Other public copy uses cached machine translations;
 native-language editorial review remains pending.
 
 Generate offline with `python3 Scripts/localize_physical.py`. Use `--refresh`
@@ -18,8 +18,8 @@ If JavaScript is unavailable, the requested static page stays readable.
 
 URLs used by existing App Store metadata and app binaries remain valid.
 All translations are static, crawlable pages with reciprocal hreflang metadata.
-`physical/sitemap.xml` is advertised in robots.txt. Studio cards and app ecosystem
+`physical/sitemap.xml` is advertised in robots.txt. App cards and app ecosystem
 links point to the appropriate localized product page rather than a guide fallback.
 
 Verify with `node Scripts/test_physical_language_navigation.cjs` and
-`python3 Scripts/audit_physical.py`, alongside the Studio/link/SEO audits.
+`python3 Scripts/audit_physical.py`, alongside the app/link/SEO audits.

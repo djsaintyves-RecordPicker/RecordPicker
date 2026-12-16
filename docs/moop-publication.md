@@ -12,6 +12,6 @@ L'illustration de bobine SVG est originale. Ces pages n'embarquent ni affiche, l
 
 ## Lancement iOS du 29 octobre 2026
 
-L’API publique Apple Lookup pour 6826992764 (boutique France) confirme Moovie Picker 1.0.0, disponible sur iPhone et iPad. La version Mac reste en attente de validation, selon la confirmation d’Yves ; aucun bouton Mac n’est ajouté. Les 50 pages Studio utilisent les 44 traductions de `movieStatus`, sans modifier le statut de Book Picker ou Meal Picker. Le générateur et les templates conservent ces liens après régénération. Les pages MOOP FR/EN, le bouton App Store et l’aperçu social reflètent ce lancement iOS uniquement.
+L’API publique Apple Lookup pour 6826992764 (boutique France) confirme Moovie Picker 1.0.0, disponible sur iPhone et iPad. La version Mac reste en attente de validation, selon la confirmation d’Yves ; aucun bouton Mac n’est ajouté. Les 50 pages Applications utilisent les 44 traductions de `movieStatus`, sans modifier le statut de Book Picker ou Meal Picker. Le générateur et les templates conservent ces liens après régénération. Les pages MOOP FR/EN, le bouton App Store et l’aperçu social reflètent ce lancement iOS uniquement.
 
 Visuel social : `moop/assets/launch-ios-1.0.0.png`, composition AppKit avec l’icône existante, sans affiche de film tierce ni capture d’interface simulée. Facebook, Instagram et TikTok : annonce bilingue FR/EN. YouTube n’est pas utilisé pour une publication d’image.
