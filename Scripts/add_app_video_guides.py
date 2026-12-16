@@ -31,7 +31,7 @@ def main():
             label = 'Vidéo de 12 secondes, textes français et anglais.' if lang == 'fr' else '12-second video with French and English on-screen text.'
             transcript = 'Transcription' if lang == 'fr' else 'Transcript'
             store_label = 'Ouvrir la fiche App Store' if lang == 'fr' else 'Open the App Store page'
-            studio_label = 'Toutes les apps du Studio' if lang == 'fr' else 'All Studio apps'
+            studio_label = 'Toutes mes applications' if lang == 'fr' else 'All apps by Yves Durand'
             studio_url = '/fr/apps/' if lang == 'fr' else '/apps/'
             destinations = campaigns[app['name']]
             actions = f'<p><a href="{escape(destinations["appStore"],quote=True)}">{store_label}</a>'

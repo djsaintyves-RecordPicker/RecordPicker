@@ -16,14 +16,7 @@ def classes(raw,items):
   return tag[:old.start()]+value+tag[old.end():] if old else tag[:-1]+' '+value+'>'
  return re.sub(r'<body\b[^>]*>',update,raw,count=1)
 def brand(raw):
- def transform(m):
-  block=m[0]
-  if 'studio-brand-composition' in block:return block
-  image=re.search(r'<img\b[^>]*src="/assets/brand/rps/logo.webp"[^>]*>',block)
-  if not image:return block
-  pieces='<span class="studio-brand-composition" aria-hidden="true">'+''.join('<img class="brand-piece brand-piece-'+part+'" src="/assets/brand/rps/logo.webp" alt="" width="1846" height="763"'+(' fetchpriority="high"' if part=='symbol' else '')+'>' for part in ['symbol','name','studio'])+'</span>'
-  return '<div class="studio-introduction">'+block.replace(image[0],pieces,1)+'</div>'
- return re.sub(r'<h1 class="studio-brand">.*?</h1>\s*<p class="intro">.*?</p>',transform,raw,count=1,flags=re.S)
+ return re.sub(r'(?<!<div class="studio-introduction">)(<h1 class="studio-brand">.*?</h1>\s*<p class="intro">.*?</p>)',r'<div class="studio-introduction">\1</div>',raw,count=1,flags=re.S)
 changed=[];counts={}
 for p in ROOT.rglob('*.html'):
  if '.git' in p.parts:continue

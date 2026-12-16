@@ -1,7 +1,7 @@
 # Record Picker 3.0.1 - press kit
 
 **Date:** 18 October 2026  
-**Developer:** Yves Durand / Record Picker Studio  
+**Developer:** Yves Durand / Record Picker
 **Press contact:** djsaintyves@mac.com
 
 ## Summary

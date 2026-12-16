@@ -1,4 +1,4 @@
-# Record Picker Studio — charte de suite
+# Record Picker — charte de suite
 
 Référence visuelle — 22 octobre 2026.
 
@@ -12,7 +12,7 @@ Les quatre apps et leurs sites doivent être reconnaissables comme une même sui
 - Meal Picker : British Racing Green #004225, papier chaud et neutres culinaires existants.
 - My Physical Routine : bleu et rose.
 - Snory Teller : ses deux bleus.
-- Record Picker Studio : socle neutre commun ; les accents des quatre apps servent à identifier chaque produit, pas à recolorer toute l’interface en rouge.
+- Record Picker : socle neutre commun ; les accents des quatre apps servent à identifier chaque produit, pas à recolorer toute l’interface en rouge.
 
 Les valeurs existantes des palettes sont conservées ; aucun nouveau bleu ou rose arbitraire. Les couleurs fonctionnelles d’état restent distinctes des couleurs de marque, avec un libellé ou un symbole, jamais la couleur seule.
 
@@ -28,7 +28,7 @@ Les valeurs existantes des palettes sont conservées ; aucun nouveau bleu ou ros
 
 ## Sites et pages produit
 
-Même grille, même typographie et mêmes conventions de boutons, de captures, de pied de page et de liens Studio ↔ app. Chaque page produit utilise sa palette, sans perdre l’identité commune du Studio. Les pages RP restent rouges ; les pages MP vertes, MPR bleues/roses, ST dans leurs deux bleus.
+Même grille, même typographie et mêmes conventions de boutons, de captures, de pied de page et de liens Applications ↔ app. Chaque page produit utilise sa palette, sans perdre l’identité commune du site. Les pages RP restent rouges ; les pages MP vertes, MPR bleues/roses, ST dans leurs deux bleus.
 
 Conserver le contenu utile, les canoniques, hreflang, liens de campagne et événements de mesure. Contrôler les mises en page téléphone/ordinateur, contrastes, navigation clavier et grands caractères. Ne pas uniformiser aveuglément les styles des sous-sites : vérifier leurs parcours et composants avant d’appliquer le socle.
 
@@ -49,7 +49,7 @@ Surfaces de lecture en papier chaud ; texte foncé, contrastes lisibles et large
 
 La version commune utilise `assets/css/suite-experience.css` et `assets/js/suite-experience.js`. Les anciennes feuilles d’essai de l’accueil français ne sont plus chargées. Les cartes restent sans bordure ; les ombres portent vers le bas et la droite, avec un soulèvement de 1 px au survol des cartes et de 0,5 px sur les commandes. Les captures flottent directement au-dessus du fond, sans cadre crème. Snory Teller adapte les ombres à son fond nocturne.
 
-Les boutons apparaissent dans l’ordre de lecture. Les pochettes, captures et commandes rejouent leur entrée après une sortie complète de l’écran. Le symbole RPS, « Record Picker » et « Studio » apparaissent en trois temps dans les accueils localisés du Studio. Le réglage de réduction des mouvements désactive ces animations ; sans JavaScript les contenus restent visibles et les liens fonctionnent. Aucun texte de lecture ou de confidentialité n’est masqué par défaut.
+Les boutons apparaissent dans l’ordre de lecture. Les pochettes, captures et commandes rejouent leur entrée après une sortie complète de l’écran. Les accueils localisés affichent le disque rouge RP et le nom Record Picker. Le réglage de réduction des mouvements désactive ces animations ; sans JavaScript les contenus restent visibles et les liens fonctionnent. Aucun texte de lecture ou de confidentialité n’est masqué par défaut.
 
 Une impulsion tactile de 8 ms est demandée uniquement après une activation tactile réelle et sur les navigateurs compatibles. Safari iOS ne fournit pas cette API ; aucun contournement n’est ajouté. Le script ne transmet aucune donnée et ne modifie pas les destinations des liens.
 
@@ -61,7 +61,7 @@ Les entrées utilisent désormais un fondu de 1,2 à 1,4 seconde, sur 2 px, sans
 
 ## Harmonisation finale de toutes les pages — 22 octobre 2026
 
-Les 1 258 pages de contenu chargent la charte commune : 250 pages Studio, 447 Record Picker, 350 guides, 201 Snory Teller, six My Physical Routine et quatre Meal Picker. Les alias de redirection et fichiers de vérification restent hors présentation. Les blocs produit secondaires, les sections MPR et Meal Picker utilisent également les surfaces sans bordure et le relief discret. Les surfaces claires sont rapprochées du papier (#f8f6f0 sur #f7f5ef) ; Snory conserve sa palette nocturne. Les pages d’assistance Meal Picker gardent une marge intérieure adaptée au mobile. Textes, liens de campagne, canoniques et hreflang sont conservés.
+Les 1 258 pages de contenu chargent la charte commune : 250 pages Applications, 447 Record Picker, 350 guides, 201 Snory Teller, six My Physical Routine et quatre Meal Picker. Les alias de redirection et fichiers de vérification restent hors présentation. Les blocs produit secondaires, les sections MPR et Meal Picker utilisent également les surfaces sans bordure et le relief discret. Les surfaces claires sont rapprochées du papier (#f8f6f0 sur #f7f5ef) ; Snory conserve sa palette nocturne. Les pages d’assistance Meal Picker gardent une marge intérieure adaptée au mobile. Textes, liens de campagne, canoniques et hreflang sont conservés.
 
 Le 23 octobre, vérification du rendu public : suppression des contours restants des blocs Android, aperçu RP/Mac et tirage aléatoire, ainsi que des sections finales des guides. Les séparateurs de lecture et les contours utiles des commandes sont conservés.
 
@@ -71,4 +71,4 @@ Illustrations, 23 octobre : apparition commune en 1,6 s, opacité 0,9 vers 1 et 
 
 ## Fiches produit — règle permanente
 
-Les fiches du Studio partagent une structure : identité (numéro, domaine, icône et nom), accroche, description, visuel explicatif, disponibilité, puis actions. Les liens de découverte utilisent tous `project-detail-link`, la même taille de 18 px, graisse 400 et interligne 1,65. Le lien presse reste secondaire. Les visuels explicatifs ne sont pas présentés comme des captures réelles. Chaque page de découverte reprend les classes et composants de sa famille dans la charte commune, une navigation Studio / découverte / assistance / confidentialité / langue, et une action de téléchargement de 52 px minimum, rayon de 14 px. Conserver les palettes, prix vérifiés et disponibilités propres à chaque app. Toute nouvelle fiche doit suivre cette règle dès sa création.
+Les fiches du site partagent une structure : identité (numéro, domaine, icône et nom), accroche, description, visuel explicatif, disponibilité, puis actions. Les liens de découverte utilisent tous `project-detail-link`, la même taille de 18 px, graisse 400 et interligne 1,65. Le lien presse reste secondaire. Les visuels explicatifs ne sont pas présentés comme des captures réelles. Chaque page de découverte reprend les classes et composants de sa famille dans la charte commune, une navigation Applications / découverte / assistance / confidentialité / langue, et une action de téléchargement de 52 px minimum, rayon de 14 px. Conserver les palettes, prix vérifiés et disponibilités propres à chaque app. Toute nouvelle fiche doit suivre cette règle dès sa création.

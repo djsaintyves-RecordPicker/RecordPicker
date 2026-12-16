@@ -19,5 +19,5 @@ Je vous remercie par avance et reste naturellement disponible si vous souhaitez 
 
 Bien cordialement,
 Yves Durand
-Record Picker Studio
+Record Picker
 https://recordpicker.app/

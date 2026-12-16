@@ -27,20 +27,8 @@ def normalize(source):
     source = re.sub(r'<script[^>]+src="/assets/js/(?:studio-motion-study|suite-experience)\.js[^"]*"[^>]*>\s*</script>', '', source)
     source = source.replace('</head>', CSS + '</head>', 1).replace('</body>', JS + '</body>', 1)
 
-    def intro(match):
-        block = match[0]
-        if 'studio-brand-composition' in block:
-            return block
-        image = re.search(r'<img\b[^>]*src="/assets/brand/rps/logo.webp"[^>]*>', block)
-        if not image:
-            return block
-        pieces = '<span class="studio-brand-composition" aria-hidden="true">' + ''.join(
-            '<img class="brand-piece brand-piece-' + part + '" src="/assets/brand/rps/logo.webp" alt="" width="1846" height="763"' +
-            (' fetchpriority="high"' if part == 'symbol' else '') + '>'
-            for part in ['symbol', 'name', 'studio']) + '</span>'
-        return '<div class="studio-introduction">' + block.replace(image[0], pieces, 1) + '</div>'
-    if 'studio-brand-composition' not in source:
-        source = re.sub(r'<h1 class="studio-brand">.*?</h1>\s*<p class="intro">.*?</p>', intro, source, count=1, flags=re.S)
+    source = re.sub(r'(?<!<div class="studio-introduction">)(<h1 class="studio-brand">.*?</h1>\s*<p class="intro">.*?</p>)',
+                    r'<div class="studio-introduction">\1</div>', source, count=1, flags=re.S)
 
     def card(match):
         node = html.fromstring(match[0])

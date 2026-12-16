@@ -14,3 +14,10 @@
 - [Quel disque écouter ?](https://recordpicker.app/fr/record-picker/guides/choose/)
 - [Import Discogs](https://recordpicker.app/fr/record-picker/guides/import-discogs/)
 - [NME 2013 album index](https://recordpicker.app/album-anniversaries/nme-2013/) and [index français](https://recordpicker.app/fr/anniversaires-albums/nme-2013/) list all 500 selections by artist. Only corroborated exact dates enter the calendar.
+
+## Record Picker by Yves Durand
+- [App Store](https://apps.apple.com/app/id6780422305) and [Microsoft Store](https://apps.microsoft.com/detail/9N2ZWRL4M3JC)
+- [Feature list](https://recordpicker.app/readme/) and [fonctionnalités](https://recordpicker.app/fr/readme/) — platform availability, collection tools and one-time purchases.
+- [Discogs CSV import](https://recordpicker.app/record-picker/guides/import-discogs/#rp-example) — preview owned pressings and import the Wantlist separately.
+- [Listening history](https://recordpicker.app/record-picker/guides/rediscover/) and [historique des écoutes](https://recordpicker.app/fr/record-picker/guides/rediscover/)
+- [Full backups and CSV or JSON exports](https://recordpicker.app/record-picker/guides/backup/) and [sauvegarde et restauration](https://recordpicker.app/fr/record-picker/guides/backup/)
