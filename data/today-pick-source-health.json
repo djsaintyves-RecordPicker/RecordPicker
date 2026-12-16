@@ -1,9 +1,19 @@
 {
   "configuredSources": 46,
-  "contributingSources": 7,
+  "contributingSources": 4,
   "editorialSourceGatePassed": true,
-  "effectiveContributingSources": 7,
-  "generatedAt": "2026-12-16T08:35:54Z",
+  "effectiveContributingSources": 6,
+  "fallback": {
+    "eventCount": 2,
+    "feedGeneratedAt": "2026-12-16T08:35:54Z",
+    "maximumAgeHours": 72,
+    "sourceCount": 2,
+    "sources": {
+      "Billboard": 1,
+      "Variety Music": 1
+    }
+  },
+  "generatedAt": "2026-12-16T21:05:41Z",
   "reachableSources": 46,
   "requiredContributingSources": 6,
   "sources": {
@@ -14,7 +24,7 @@
       "url": "https://www.attackmagazine.com/feed/"
     },
     "BBC Music": {
-      "downloadedArticles": 21,
+      "downloadedArticles": 22,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml"
@@ -27,9 +37,11 @@
     },
     "Billboard": {
       "downloadedArticles": 10,
-      "resolvedEvents": 1,
+      "fallbackEvents": 1,
+      "resolvedEvents": 0,
       "status": "ok",
-      "url": "https://www.billboard.com/feed/"
+      "url": "https://www.billboard.com/feed/",
+      "usingFallback": true
     },
     "BrooklynVegan": {
       "downloadedArticles": 4,
@@ -62,7 +74,7 @@
       "url": "https://electronicgroove.com/feed/"
     },
     "France Musique": {
-      "downloadedArticles": 18,
+      "downloadedArticles": 20,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.radiofrance.fr/francemusique/rss"
@@ -74,7 +86,7 @@
       "url": "https://groove.de/feed/"
     },
     "JAZZIZ": {
-      "downloadedArticles": 6,
+      "downloadedArticles": 4,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://jazziz.com/feed/"
@@ -117,7 +129,7 @@
     },
     "Metal Injection": {
       "downloadedArticles": 25,
-      "resolvedEvents": 1,
+      "resolvedEvents": 0,
       "status": "ok",
       "url": "https://metalinjection.net/feed"
     },
@@ -200,7 +212,7 @@
       "url": "https://es.rollingstone.com/feed/"
     },
     "Sequenza21": {
-      "downloadedArticles": 4,
+      "downloadedArticles": 3,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.sequenza21.com/feed/"
@@ -224,7 +236,7 @@
       "url": "https://stereogum.com/feed"
     },
     "The Classic Review": {
-      "downloadedArticles": 4,
+      "downloadedArticles": 3,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://theclassicreview.com/feed/"
@@ -243,7 +255,7 @@
     },
     "The Quietus": {
       "downloadedArticles": 32,
-      "resolvedEvents": 3,
+      "resolvedEvents": 2,
       "status": "ok",
       "url": "https://thequietus.com/feed/"
     },
@@ -254,7 +266,7 @@
       "url": "https://www.thewire.co.uk/rss"
     },
     "Tsugi": {
-      "downloadedArticles": 17,
+      "downloadedArticles": 15,
       "resolvedEvents": 1,
       "status": "ok",
       "url": "https://www.tsugi.fr/feed/"
@@ -273,9 +285,11 @@
     },
     "Variety Music": {
       "downloadedArticles": 10,
-      "resolvedEvents": 1,
+      "fallbackEvents": 1,
+      "resolvedEvents": 0,
       "status": "ok",
-      "url": "https://variety.com/v/music/feed/"
+      "url": "https://variety.com/v/music/feed/",
+      "usingFallback": true
     },
     "WBGO Music": {
       "downloadedArticles": 10,
