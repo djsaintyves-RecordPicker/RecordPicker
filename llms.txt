@@ -9,10 +9,10 @@
 - [Flux RSS en français](https://recordpicker.app/fr/anniversaires-albums/feed.xml): Les anniversaires des quatorze derniers jours.
 
 ## Listening guides
-- [Today’s Pick and music news](https://recordpicker.app/record-picker/guides/choose/#rp-example) — how a verified event connects to a record or CD you own.
+- [On this day in music: Today’s Pick](https://recordpicker.app/record-picker/guides/choose/#rp-example) — Find album anniversaries from your collection and see how verified music news connects to vinyl records and CDs you own.
 - [Disque du jour et actualité musicale](https://recordpicker.app/fr/record-picker/guides/choose/#rp-example) — un événement vérifié relié à un vinyle ou CD possédé.
 - [Choosing a record](https://recordpicker.app/record-picker/guides/choose/): Random Pick, Today’s Pick and Mood Pick.
-- [Importing a Discogs collection](https://recordpicker.app/record-picker/guides/import-discogs/#discogs-csv) — separate Collection and Wantlist CSV files with a preview before each import.
+- [Import a Discogs Collection and Wantlist by CSV](https://recordpicker.app/record-picker/guides/import-discogs/#discogs-csv) — separate Collection and Wantlist CSV files with a preview before each import.
 - [Quel disque écouter ?](https://recordpicker.app/fr/record-picker/guides/choose/)
 - [Import Discogs](https://recordpicker.app/fr/record-picker/guides/import-discogs/#discogs-csv) — deux fichiers CSV, collection et liste de souhaits, avec aperçu avant validation.
 - [NME 2013 album index](https://recordpicker.app/album-anniversaries/nme-2013/) and [index français](https://recordpicker.app/fr/anniversaires-albums/nme-2013/) list all 500 selections by artist. Only corroborated exact dates enter the calendar.
@@ -20,6 +20,6 @@
 ## Record Picker by Yves Durand
 - [App Store](https://apps.apple.com/app/id6780422305) and [Microsoft Store](https://apps.microsoft.com/detail/9N2ZWRL4M3JC)
 - [Feature list](https://recordpicker.app/readme/) and [fonctionnalités](https://recordpicker.app/fr/readme/) — platform availability, collection tools and one-time purchases.
-- [Discogs CSV import](https://recordpicker.app/record-picker/guides/import-discogs/#rp-example) — preview owned pressings and import the Wantlist separately.
+- [Discogs CSV import](https://recordpicker.app/record-picker/guides/import-discogs/#rp-example) — Check additions, updates and editions in the preview, then save owned records and wishes to separate lists. There is no automatic sync.
 - [Listening history](https://recordpicker.app/record-picker/guides/rediscover/) and [historique des écoutes](https://recordpicker.app/fr/record-picker/guides/rediscover/)
 - [Full backups and CSV or JSON exports](https://recordpicker.app/record-picker/guides/backup/) and [sauvegarde et restauration](https://recordpicker.app/fr/record-picker/guides/backup/)
