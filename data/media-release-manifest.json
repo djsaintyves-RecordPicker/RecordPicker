@@ -511,6 +511,66 @@
       "source_sha256": "607e49aa98f5cfd65cd288b6aeefed7a842247fcf8a92aa9424c2188a82f1a38",
       "width": 1105,
       "height": 2400
+    },
+    "assets/screenshots/v33/en/mac-discogs-collection.png": {
+      "version": "3.3",
+      "platform": "mac",
+      "language": "en-us",
+      "kind": "screenshot",
+      "source": "Record Picker macOS 3.3 build 160 (01a0f42), English SwiftUI demo captured 2026-12-18, CSVImportPreviewView with demo Collection CSV",
+      "source_sha256": "ed9e5d5605992e027c6f1e4bba55aa10ece8c7126f3af8aa90594604b15ab8e6",
+      "width": 1180,
+      "height": 860
+    },
+    "assets/screenshots/v33/en/mac-discogs-collection.webp": {
+      "version": "3.3",
+      "platform": "mac",
+      "language": "en-us",
+      "kind": "screenshot",
+      "source": "Record Picker macOS 3.3 build 160 (01a0f42), English SwiftUI demo captured 2026-12-18, CSVImportPreviewView with demo Collection CSV",
+      "source_sha256": "ed9e5d5605992e027c6f1e4bba55aa10ece8c7126f3af8aa90594604b15ab8e6",
+      "width": 1180,
+      "height": 860
+    },
+    "assets/screenshots/v33/en/mac-todays-pick.png": {
+      "version": "3.3",
+      "platform": "mac",
+      "language": "en-us",
+      "kind": "screenshot",
+      "source": "Record Picker macOS 3.3 build 160 (01a0f42), English SwiftUI demo captured 2026-12-18, TodayPickView detail with simulated 2026-08-05 anniversary",
+      "source_sha256": "9269e129d1647cef58908c37192d44e3db69e834463f932ebee365bc3f48960a",
+      "width": 1300,
+      "height": 884
+    },
+    "assets/screenshots/v33/en/mac-todays-pick.webp": {
+      "version": "3.3",
+      "platform": "mac",
+      "language": "en-us",
+      "kind": "screenshot",
+      "source": "Record Picker macOS 3.3 build 160 (01a0f42), English SwiftUI demo captured 2026-12-18, TodayPickView detail with simulated 2026-08-05 anniversary",
+      "source_sha256": "9269e129d1647cef58908c37192d44e3db69e834463f932ebee365bc3f48960a",
+      "width": 1300,
+      "height": 884
+    },
+    "assets/screenshots/v33/en/mac-discogs-wantlist.png": {
+      "version": "3.3",
+      "platform": "mac",
+      "language": "en-us",
+      "kind": "screenshot",
+      "source": "Record Picker macOS 3.3 build 160 (01a0f42), English SwiftUI demo captured 2026-12-18, CSVImportPreviewView with demo Wantlist CSV",
+      "source_sha256": "cd2213dd778183cb8b946d17ea02685ece3206d20659b3d67def6378c46ca5ca",
+      "width": 1180,
+      "height": 860
+    },
+    "assets/screenshots/v33/en/mac-discogs-wantlist.webp": {
+      "version": "3.3",
+      "platform": "mac",
+      "language": "en-us",
+      "kind": "screenshot",
+      "source": "Record Picker macOS 3.3 build 160 (01a0f42), English SwiftUI demo captured 2026-12-18, CSVImportPreviewView with demo Wantlist CSV",
+      "source_sha256": "cd2213dd778183cb8b946d17ea02685ece3206d20659b3d67def6378c46ca5ca",
+      "width": 1180,
+      "height": 860
     }
   },
   "unavailable": [
