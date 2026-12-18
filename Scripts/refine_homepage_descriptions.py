@@ -175,6 +175,11 @@ MODERN_HOMEPAGE_COPY = {
     ),
 }
 COPY.update(MODERN_HOMEPAGE_COPY)
+for locale in ("", "en-us", "en-gb", "en-ca", "en-au"):
+    COPY[locale] = (
+        "Choose from your vinyl and CD collection by mood, at random or on an album anniversary. Preview Discogs Collection and Wantlist CSV imports in Record Picker.",
+        COPY[locale][1],
+    )
 for locale in ("es-es", "es-mx"):
     COPY[locale] = (
         "Cataloga tus vinilos y CD y elige qué escuchar con la selección aleatoria, Mood Pick y el Disco del día en iPhone, iPad, Apple Watch y Mac.",
