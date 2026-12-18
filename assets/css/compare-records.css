@@ -1,0 +1,45 @@
+/* Record Picker comparison, shared by English and French */
+.compare .top .wrap {justify-content:space-between}
+.compare .intro {display:grid;grid-template-columns: minmax(0, 1fr) 30%;gap:6%;align-items:center;padding:clamp(38px,6vw,80px) 0 34px}
+.compare .intro h1 {font-size:clamp(2.6rem,6.2vw,5.5rem);line-height:1.02;letter-spacing:-.05em;margin:14px 0 24px;text-wrap:balance}
+.compare .deck {font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.45}
+.compare .eyebrow {color:#b0202b;font-size:.81rem;font-weight:750;text-transform:uppercase;letter-spacing:.11em;margin:0 0 12px}
+.compare .by,.compare figcaption,.compare .end {color:var(--muted);font-size:.94rem}
+.compare .disc {display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 25deg,#0000,#fff2 14%,#0000 24%,#0000 52%,#fff2 66%,#0000 78%),repeating-radial-gradient(#121215 0px 2px,#252529 2px 3px);box-shadow:0 14px 26px #0003,inset 0 0 0 7px #141416;transform:rotate(-12deg)}
+.compare .disc span {position:relative;display:grid;align-content:space-evenly;place-items:center;text-align:center;width:37%;aspect-ratio:1;background:#bc2228;color:white;border-radius:50%;font-weight:780;line-height:2.5;letter-spacing:.09em;border:3px solid #dfb572}
+.compare .disc span:after {content:"";position:absolute;inset:46%;border-radius:50%;background:var(--bg)}
+.compare .jump {display:flex;flex-wrap:wrap;gap:12px 30px;padding:20px 0;border-block:1px solid var(--line);font-size:1rem;font-weight:650}
+.compare main a,.compare .end a {text-underline-offset:.2em;text-decoration-thickness:1px}
+.compare main a:hover,.compare .end a:hover {color:#af2028}
+.compare section {padding:clamp(32px,5vw,62px) 0;border-bottom:1px solid var(--line);scroll-margin-top:65px}
+.compare section h2 {max-width:29ch;font-size:clamp(1.85rem,3.8vw,2.9rem);text-wrap:balance}
+.compare section p {max-width:76ch}
+.compare .split,.compare .pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,4vw,48px);align-items:center}
+.compare .pair {align-items:start;margin:28px 0}
+.compare figure {margin:0}
+.compare figure img {width:100%;border:1px solid var(--line);border-radius:14px}
+.compare figcaption {margin:12px 0 0}
+.compare table {width:100%;border-collapse:separate;border-spacing:0;margin:30px 0;background:var(--card);border-radius:16px;overflow:hidden;font-size:1rem;text-align:left;line-height:1.45}
+.compare th,.compare td {vertical-align:top;padding:22px;border-bottom:1px solid var(--line)}
+.compare thead th {color:#fff;background:#222224;font-size:1rem}
+.compare thead th:first-child {width:28%}
+.compare thead th:nth-child(2) {width:34%}
+.compare tbody th {font-size:1.15rem}
+.compare .shops {display:flex;flex-wrap:wrap;gap:7px 14px;margin-top:10px;font-size:.9rem;font-weight:500}
+.compare .note {background:var(--paper);border-left:4px solid var(--red);padding:20px 24px}
+.compare .end {padding-block:32px}
+.compare li {margin-bottom:10px}
+@media (prefers-color-scheme:dark) {.compare .eyebrow,.compare main a:hover,.compare .end a:hover {color:#ff9799}}
+@media(max-width:800px){
+ .compare .intro,.compare .split,.compare .pair {grid-template-columns:1fr}
+ .compare .disc {display:none}
+ .compare .jump {gap:12px 20px}
+ .compare .pair {gap:28px}
+ .compare table,.compare tbody,.compare tbody tr,.compare td,.compare tbody th {display:block}
+ .compare table {background:transparent;overflow:visible}
+ .compare thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .compare tbody tr {background:var(--card);border-radius:14px;margin:18px 0;padding:16px 20px}
+ .compare tbody th,.compare td {padding:12px 0}
+ .compare td:last-child {border:0}
+ .compare td:before {content:attr(data-q);display:block;font-weight:700;margin-bottom:4px}
+}

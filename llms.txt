@@ -2,6 +2,10 @@
 
 > Record Picker helps listeners choose a vinyl record or CD they already own, at random, by mood or in connection with music news. The public calendar is a separate, sourced selection of albums. It does not expose personal collections.
 
+## Comparisons
+- [Vinyl and CD collection apps](https://recordpicker.app/compare-vinyl-collection-apps/) — Music news, album anniversaries, Discogs CSV previews and sync. Published by Record Picker.
+- [Comparatif des applications pour vinyles et CD](https://recordpicker.app/fr/comparatif-applications-vinyles/) — Actualité, anniversaires, import CSV et synchronisation Discogs. Comparatif publié par Record Picker.
+
 ## Album anniversaries
 - [Album anniversary calendar](https://recordpicker.app/album-anniversaries/): Today’s anniversaries, the next four days and links to all twelve months.
 - [Album anniversaries RSS](https://recordpicker.app/album-anniversaries/feed.xml): Rolling 14-day feed in English, updated daily on Paris time.
