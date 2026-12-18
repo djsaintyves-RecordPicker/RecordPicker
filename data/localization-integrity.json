@@ -26,7 +26,7 @@
     "pt-br": "dc8010eea01847dd9844501c09c19f316174b431d1c5b9f503d73a88cf7e3157",
     "pt-pt": "e3d0f299fb89d24d41cd1f26162e047fb8f3abc420fb3b75a0758b8b05e765a9",
     "ru": "77eaca51fd4bd86f67cc9b460dbaa2f4aefa83d13f9993b579043daa15b8944b",
-    "shared": "3128acb391fb03a798f27cf2bf1cb2a2879728efccdb3415a6cceae503798691",
+    "shared": "9f466d5dfb2f58280aa70d14cefe79624e4f55851246f17ff53d5018cbb8720f",
     "sv": "975ba8828204a6cacd9c650c500fa6e672ffac488cb7173003ffe05a27ba1125",
     "th": "e99efff5649bd6513936d352f1adb47e198250cd664862c8e1939deec25b0bb9",
     "tr": "e432199c890a6d2ba7248a7f31199a911075a39e799fa4442a856b0f87636cef",
@@ -36,6 +36,6 @@
   },
   "locale_group_count": 33,
   "page_count": 1094,
-  "review_reason": "Distinct regional English descriptions for Discogs CSV import and anniversary picks, reviewed on 18 December 2026",
+  "review_reason": "Reviewed English native Mac screenshots of the Revolver anniversary, Discogs Collection and Wantlist CSV previews for US, GB, AU and CA.",
   "schema": 1
 }
