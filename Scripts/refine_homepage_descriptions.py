@@ -175,11 +175,15 @@ MODERN_HOMEPAGE_COPY = {
     ),
 }
 COPY.update(MODERN_HOMEPAGE_COPY)
-for locale in ("", "en-us", "en-gb", "en-ca", "en-au"):
-    COPY[locale] = (
-        "Choose from your vinyl and CD collection by mood, at random or on an album anniversary. Preview Discogs Collection and Wantlist CSV imports in Record Picker.",
-        COPY[locale][1],
-    )
+ENGLISH_SEARCH_DESCRIPTIONS = {
+    "": "Choose from your vinyl and CD collection by mood, at random or on an album anniversary. Preview Discogs Collection and Wantlist CSV imports in Record Picker.",
+    "en-gb": "Which record should you play tonight? Match music news to a vinyl record or CD you own, or preview a Discogs CSV import on your iPhone, iPad or Mac.",
+    "en-us": "Catalog vinyl records and CDs with Record Picker. Preview your Discogs CSV files and find albums from your collection released on this day in music history.",
+    "en-ca": "Import your Discogs Collection and Wantlist from separate CSV files. Choose a vinyl record or CD by mood, by chance or on its release anniversary.",
+    "en-au": "Rediscover a record on its anniversary with Today’s Pick. Catalogue vinyl and CDs in Record Picker and preview changes before importing a Discogs CSV."
+}
+for locale, description in ENGLISH_SEARCH_DESCRIPTIONS.items():
+    COPY[locale] = (description, COPY[locale][1])
 for locale in ("es-es", "es-mx"):
     COPY[locale] = (
         "Cataloga tus vinilos y CD y elige qué escuchar con la selección aleatoria, Mood Pick y el Disco del día en iPhone, iPad, Apple Watch y Mac.",
