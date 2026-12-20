@@ -27,16 +27,33 @@ jobs:
         env:
           TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
         run: |
-          python3 site/.github/today-pick/collect_today_pick_feed.py \
-            --output site/data/today-pick-v1.json \
-            --health-output site/data/today-pick-source-health.json \
-            --identity-cache site/.github/today-pick/artist-identities.json \
-            --regional-output-dir site/data/regions \
-            --require-ticketmaster \
-            --minimum-editorial-sources 6 \
-            --fallback-feed site/data/today-pick-v1.json \
-            --fallback-editorial-max-age-hours 72 \
-            --ttl-hours 36
+          collect_feed() {
+            python3 site/.github/today-pick/collect_today_pick_feed.py \
+              --output site/data/today-pick-v1.json \
+              --health-output site/data/today-pick-source-health.json \
+              --identity-cache site/.github/today-pick/artist-identities.json \
+              --regional-output-dir site/data/regions \
+              --require-ticketmaster \
+              --minimum-editorial-sources 6 \
+              --fallback-feed site/data/today-pick-v1.json \
+              --fallback-editorial-max-age-hours 72 \
+              --ttl-hours 36
+          }
+          # Retry only a temporary editorial shortfall, never a validation error.
+          report=$(mktemp)
+          trap 'rm -f "$report"' EXIT
+          if collect_feed 2>"$report"; then
+            cat "$report" >&2
+          else
+            status=$?
+            cat "$report" >&2
+            if [ "$status" -ne 2 ] || ! grep -Eq 'error: only [0-9]+ fresh or recent editorial sources contributed; at least 6 are required$' "$report"; then
+              exit "$status"
+            fi
+            echo "Editorial quorum missing. Retrying once in 120 seconds."
+            sleep 120
+            collect_feed || exit "$?"
+          fi
           python3 - <<'PY'
           import json
           import sys
