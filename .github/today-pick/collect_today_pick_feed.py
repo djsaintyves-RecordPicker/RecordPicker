@@ -267,6 +267,24 @@ def headline_subject_candidates(headline: str) -> list[str]:
         visible,
         flags=re.IGNORECASE,
     )
+    # A French obituary often starts with a nominal credit before a comma.
+    # Return only a candidate. The exact artist resolver remains mandatory.
+    obituary = re.match(
+        r"^la mort (?:de |d[’'])([^,;:?!]{2,80}),\s+",
+        visible, flags=re.IGNORECASE,
+    )
+    if obituary:
+        return [obituary.group(1).strip()]
+    # English plurals such as Stray Kids’ lose the possessive s. Require
+    # the quoted work immediately after the credit, before stripping titles.
+    plural = re.match(
+        r"""^(?:watch:\s*|listen:\s*)?([^,;:?!“”‘’"']{1,79}s)[’']\s+["“‘']""",
+        clean_text(headline), flags=re.IGNORECASE,
+    )
+    if plural:
+        name = plural.group(1).strip()
+        if len(name.split()) <= 8 and normalized(name) not in {"fans", "critics", "artists", "readers", "listeners"}:
+            return [name]
     memorial = re.match(
         r"^(?:rip|in memoriam|remembering)\s*:\s*(.{2,80}?)(?:\s+[–—-]\s+|$)",
         visible,
