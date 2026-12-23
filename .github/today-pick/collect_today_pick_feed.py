@@ -658,6 +658,24 @@ def stable_event_id(prefix: str, *values: str) -> str:
     return f"{prefix}-{digest}"
 
 
+def publisher_subject(source_name: str, headline: str) -> str | None:
+    """Recognize narrow publisher formats. The exact resolver still checks the name."""
+    pattern = {
+        "DJ Mag": r"biography set for 20[0-9]{2} release$",
+        "Stereogum": r"Talks [“\"]",
+        "Musikexpress": r"über [^:]{2,70}: [„\"]",
+    }.get(source_name)
+    if not pattern:
+        return None
+    match = re.match(r"^([^,;:?!“”„\"]{2,80}?) " + pattern, clean_text(headline))
+    if not match:
+        return None
+    candidate = match.group(1).strip()
+    if not 2 <= len(candidate.split()) <= 6 or not candidate[0].isupper():
+        return None
+    return candidate
+
+
 def editorial_events(
     now: datetime,
     sources: Iterable[EditorialSource] = DEFAULT_EDITORIAL_SOURCES,
@@ -692,7 +710,7 @@ def editorial_events(
         if not articles:
             source_health["status"] = "noRecentArticles"
         for article in articles:
-            lead_candidate = (
+            lead_candidate = publisher_subject(source.name, article["title"]) or (
                 leading_identity_candidate(
                     article["title"],
                     allow_plain_identity=source.lead_identity_role == "artist",
