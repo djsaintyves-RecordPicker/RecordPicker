@@ -1,10 +1,10 @@
 {
   "configuredSources": 46,
-  "contributingSources": 7,
+  "contributingSources": 6,
   "editorialSourceGatePassed": true,
-  "effectiveContributingSources": 7,
-  "generatedAt": "2026-12-23T11:51:45Z",
-  "reachableSources": 45,
+  "effectiveContributingSources": 6,
+  "generatedAt": "2026-12-23T13:51:48Z",
+  "reachableSources": 46,
   "requiredContributingSources": 6,
   "sources": {
     "Attack Magazine": {
@@ -51,7 +51,7 @@
     },
     "DJ Mag": {
       "downloadedArticles": 15,
-      "resolvedEvents": 1,
+      "resolvedEvents": 0,
       "status": "ok",
       "url": "https://djmag.com/rss.xml"
     },
@@ -200,10 +200,9 @@
       "url": "https://es.rollingstone.com/feed/"
     },
     "Sequenza21": {
-      "downloadedArticles": 0,
-      "error": "<urlopen error timed out>",
+      "downloadedArticles": 2,
       "resolvedEvents": 0,
-      "status": "failed",
+      "status": "ok",
       "url": "https://www.sequenza21.com/feed/"
     },
     "Slipped Disc": {
