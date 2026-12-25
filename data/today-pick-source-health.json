@@ -3,7 +3,7 @@
   "contributingSources": 7,
   "editorialSourceGatePassed": true,
   "effectiveContributingSources": 7,
-  "generatedAt": "2026-12-24T22:57:42Z",
+  "generatedAt": "2026-12-25T00:36:47Z",
   "reachableSources": 46,
   "requiredContributingSources": 6,
   "sources": {
@@ -248,7 +248,7 @@
       "url": "https://thequietus.com/feed/"
     },
     "The Wire": {
-      "downloadedArticles": 5,
+      "downloadedArticles": 1,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.thewire.co.uk/rss"
