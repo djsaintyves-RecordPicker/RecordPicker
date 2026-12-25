@@ -3,7 +3,7 @@
   "contributingSources": 7,
   "editorialSourceGatePassed": true,
   "effectiveContributingSources": 7,
-  "generatedAt": "2026-12-25T06:29:13Z",
+  "generatedAt": "2026-12-25T12:24:49Z",
   "reachableSources": 45,
   "requiredContributingSources": 6,
   "sources": {
@@ -38,9 +38,9 @@
       "url": "https://www.brooklynvegan.com/feed/"
     },
     "Clash": {
-      "downloadedArticles": 0,
+      "downloadedArticles": 10,
       "resolvedEvents": 0,
-      "status": "noRecentArticles",
+      "status": "ok",
       "url": "https://www.clashmusic.com/feed/"
     },
     "Consequence": {
@@ -86,9 +86,10 @@
       "url": "https://www.jazzmagazine.com/feed/"
     },
     "Jazz Views": {
-      "downloadedArticles": 10,
+      "downloadedArticles": 0,
+      "error": "https://www.jazzviews.net/feed: unexpected HTTP status",
       "resolvedEvents": 0,
-      "status": "ok",
+      "status": "failed",
       "url": "https://www.jazzviews.net/feed"
     },
     "Jazz thing": {
@@ -200,10 +201,9 @@
       "url": "https://es.rollingstone.com/feed/"
     },
     "Sequenza21": {
-      "downloadedArticles": 0,
-      "error": "<urlopen error timed out>",
+      "downloadedArticles": 2,
       "resolvedEvents": 0,
-      "status": "failed",
+      "status": "ok",
       "url": "https://www.sequenza21.com/feed/"
     },
     "Slipped Disc": {
@@ -214,7 +214,7 @@
     },
     "Soompi Music": {
       "downloadedArticles": 40,
-      "resolvedEvents": 2,
+      "resolvedEvents": 1,
       "status": "ok",
       "url": "https://www.soompi.com/category/music/feed"
     },
@@ -225,7 +225,7 @@
       "url": "https://stereogum.com/feed"
     },
     "The Classic Review": {
-      "downloadedArticles": 3,
+      "downloadedArticles": 2,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://theclassicreview.com/feed/"
@@ -243,7 +243,7 @@
       "url": "https://www.thelineofbestfit.com/feed"
     },
     "The Quietus": {
-      "downloadedArticles": 29,
+      "downloadedArticles": 27,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://thequietus.com/feed/"
