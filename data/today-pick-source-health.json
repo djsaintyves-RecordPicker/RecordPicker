@@ -3,8 +3,8 @@
   "contributingSources": 7,
   "editorialSourceGatePassed": true,
   "effectiveContributingSources": 7,
-  "generatedAt": "2026-12-25T00:36:47Z",
-  "reachableSources": 46,
+  "generatedAt": "2026-12-25T06:29:13Z",
+  "reachableSources": 45,
   "requiredContributingSources": 6,
   "sources": {
     "Attack Magazine": {
@@ -200,9 +200,10 @@
       "url": "https://es.rollingstone.com/feed/"
     },
     "Sequenza21": {
-      "downloadedArticles": 2,
+      "downloadedArticles": 0,
+      "error": "<urlopen error timed out>",
       "resolvedEvents": 0,
-      "status": "ok",
+      "status": "failed",
       "url": "https://www.sequenza21.com/feed/"
     },
     "Slipped Disc": {
@@ -230,8 +231,8 @@
       "url": "https://theclassicreview.com/feed/"
     },
     "The Guardian Music": {
-      "downloadedArticles": 21,
-      "resolvedEvents": 3,
+      "downloadedArticles": 20,
+      "resolvedEvents": 2,
       "status": "ok",
       "url": "https://www.theguardian.com/music/rss"
     },
@@ -242,7 +243,7 @@
       "url": "https://www.thelineofbestfit.com/feed"
     },
     "The Quietus": {
-      "downloadedArticles": 30,
+      "downloadedArticles": 29,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://thequietus.com/feed/"
