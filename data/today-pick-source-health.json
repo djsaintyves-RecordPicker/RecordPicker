@@ -3,8 +3,8 @@
   "contributingSources": 7,
   "editorialSourceGatePassed": true,
   "effectiveContributingSources": 7,
-  "generatedAt": "2026-12-26T00:36:35Z",
-  "reachableSources": 46,
+  "generatedAt": "2026-12-26T06:27:04Z",
+  "reachableSources": 45,
   "requiredContributingSources": 6,
   "sources": {
     "Attack Magazine": {
@@ -200,9 +200,10 @@
       "url": "https://es.rollingstone.com/feed/"
     },
     "Sequenza21": {
-      "downloadedArticles": 2,
+      "downloadedArticles": 0,
+      "error": "<urlopen error timed out>",
       "resolvedEvents": 0,
-      "status": "ok",
+      "status": "failed",
       "url": "https://www.sequenza21.com/feed/"
     },
     "Slipped Disc": {
@@ -219,7 +220,7 @@
     },
     "Stereogum": {
       "downloadedArticles": 40,
-      "resolvedEvents": 4,
+      "resolvedEvents": 5,
       "status": "ok",
       "url": "https://stereogum.com/feed"
     },
@@ -242,7 +243,7 @@
       "url": "https://www.thelineofbestfit.com/feed"
     },
     "The Quietus": {
-      "downloadedArticles": 27,
+      "downloadedArticles": 26,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://thequietus.com/feed/"
