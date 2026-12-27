@@ -3,12 +3,12 @@
   "contributingSources": 8,
   "editorialSourceGatePassed": true,
   "effectiveContributingSources": 8,
-  "generatedAt": "2026-12-26T18:20:47Z",
-  "reachableSources": 46,
+  "generatedAt": "2026-12-27T00:39:31Z",
+  "reachableSources": 45,
   "requiredContributingSources": 6,
   "sources": {
     "Attack Magazine": {
-      "downloadedArticles": 7,
+      "downloadedArticles": 6,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.attackmagazine.com/feed/"
@@ -38,9 +38,9 @@
       "url": "https://www.brooklynvegan.com/feed/"
     },
     "Clash": {
-      "downloadedArticles": 0,
+      "downloadedArticles": 10,
       "resolvedEvents": 0,
-      "status": "noRecentArticles",
+      "status": "ok",
       "url": "https://www.clashmusic.com/feed/"
     },
     "Consequence": {
@@ -86,9 +86,10 @@
       "url": "https://www.jazzmagazine.com/feed/"
     },
     "Jazz Views": {
-      "downloadedArticles": 10,
+      "downloadedArticles": 0,
+      "error": "https://www.jazzviews.net/feed: unexpected HTTP status",
       "resolvedEvents": 0,
-      "status": "ok",
+      "status": "failed",
       "url": "https://www.jazzviews.net/feed"
     },
     "Jazz thing": {
