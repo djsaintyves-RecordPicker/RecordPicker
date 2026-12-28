@@ -1,10 +1,10 @@
 {
   "configuredSources": 46,
-  "contributingSources": 7,
+  "contributingSources": 6,
   "editorialSourceGatePassed": true,
-  "effectiveContributingSources": 7,
-  "generatedAt": "2026-12-27T18:21:37Z",
-  "reachableSources": 46,
+  "effectiveContributingSources": 6,
+  "generatedAt": "2026-12-28T00:40:10Z",
+  "reachableSources": 45,
   "requiredContributingSources": 6,
   "sources": {
     "Attack Magazine": {
@@ -27,7 +27,7 @@
     },
     "Billboard": {
       "downloadedArticles": 10,
-      "resolvedEvents": 1,
+      "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.billboard.com/feed/"
     },
@@ -74,9 +74,9 @@
       "url": "https://groove.de/feed/"
     },
     "JAZZIZ": {
-      "downloadedArticles": 2,
+      "downloadedArticles": 0,
       "resolvedEvents": 0,
-      "status": "ok",
+      "status": "noRecentArticles",
       "url": "https://jazziz.com/feed/"
     },
     "Jazz Magazine": {
@@ -98,9 +98,10 @@
       "url": "https://www.jazzthing.de/feed/"
     },
     "Jenesaispop": {
-      "downloadedArticles": 10,
+      "downloadedArticles": 0,
+      "error": "HTTP Error 503: Service Temporarily Unavailable",
       "resolvedEvents": 0,
-      "status": "ok",
+      "status": "failed",
       "url": "https://jenesaispop.com/feed/"
     },
     "Le Monde Musiques": {
@@ -212,7 +213,7 @@
       "url": "https://slippedisc.com/feed/"
     },
     "Soompi Music": {
-      "downloadedArticles": 39,
+      "downloadedArticles": 40,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.soompi.com/category/music/feed"
