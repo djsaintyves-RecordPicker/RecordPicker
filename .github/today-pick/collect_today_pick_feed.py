@@ -428,6 +428,41 @@ def child_text(element: ElementTree.Element, names: Iterable[str]) -> str:
     return ""
 
 
+# Reject only explicitly labelled satire and individually reviewed stories.
+# Keep regular coverage from the same publisher, including on joke holidays.
+EDITORIAL_EXCLUDED_PATHS = {
+    "jenesaispop.com": ("/2026/12/28/535879/",),
+}
+EDITORIAL_SATIRE_LABELS = frozenset({
+    "satire", "satirical", "satira",
+    "inocentada", "inocentadas", "april fool", "april fools",
+    "april fools day", "poisson d avril", "aprilscherz",
+})
+
+
+def excluded_editorial_story(
+    url: str, headline: str = "", labels: Iterable[str] = (),
+) -> bool:
+    parsed = urlparse(url)
+    host = (parsed.hostname or "").lower().removeprefix("www.")
+    # The publisher uses the numeric post ID; ignore the slug and query.
+    if any((parsed.path.rstrip("/") + "/").startswith(prefix)
+           for prefix in EDITORIAL_EXCLUDED_PATHS.get(host, ())):
+        return True
+    if any(normalized(label) in EDITORIAL_SATIRE_LABELS for label in labels):
+        return True
+    # Restrict headline matching to explicit labels, not news about satire.
+    title = clean_text(headline)
+    prefix = re.match(r"^\s*([^:：\[\]()]{1,40})\s*[:：]", title)
+    if prefix and normalized(prefix.group(1)) in EDITORIAL_SATIRE_LABELS:
+        return True
+    for pattern in (r"^\s*[\[(]([^\]\)]+)[\]\)]", r"[\[(]([^\]\)]+)[\]\)]\s*$"):
+        match = re.search(pattern, title)
+        if match and normalized(match.group(1)) in EDITORIAL_SATIRE_LABELS:
+            return True
+    return False
+
+
 def parse_editorial_feed(
     payload: bytes,
     source: EditorialSource,
@@ -476,6 +511,13 @@ def parse_editorial_feed(
         if not title or not published or published < cutoff or published > now + timedelta(minutes=5):
             continue
         if parsed_link.scheme.lower() != "https" or not parsed_link.hostname:
+            continue
+        labels = [
+            clean_text(child.attrib.get("term") or child.text)
+            for child in item
+            if child.tag.rsplit("}", 1)[-1] == "category"
+        ]
+        if excluded_editorial_story(link, title, labels):
             continue
         articles.append(
             {
@@ -828,6 +870,21 @@ def fallback_editorial_events(
         )
         if published_at < cutoff or published_at > now + timedelta(minutes=5):
             continue
+        if excluded_editorial_story(event["sourceURL"], event.get("headline", "")):
+            continue
+        # Do not let a previously published suspect link survive as evidence
+        # for a different primary article. Keep the primary if it is eligible.
+        if event.get("corroboratingSources"):
+            event = dict(event)
+            event["corroboratingSources"] = [
+                source for source in event["corroboratingSources"]
+                if not excluded_editorial_story(source["url"])
+            ]
+            if event["kind"] == "obituary" and len({
+                source_domain(event),
+                *(builder.canonical_domain(source["url"]) for source in event["corroboratingSources"]),
+            }) < 2:
+                continue
         events.append(event)
         counts[source_name] = counts.get(source_name, 0) + 1
     return events, dict(sorted(counts.items())), builder.isoformat(previous_generated_at)
