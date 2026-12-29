@@ -1,9 +1,20 @@
 {
-  "configuredSources": 46,
-  "contributingSources": 6,
+  "configuredSources": 48,
+  "contributingSources": 10,
   "editorialSourceGatePassed": true,
-  "effectiveContributingSources": 6,
-  "generatedAt": "2026-12-28T18:28:19Z",
+  "effectiveContributingSources": 8,
+  "generatedAt": "2026-12-29T19:39:43Z",
+  "primaryEditorialDomains": [
+    "bbc.co.uk",
+    "consequence.net",
+    "lemonde.fr",
+    "pitchfork.com",
+    "rollingstone.com",
+    "rollingstone.fr",
+    "stereogum.com",
+    "themusicuniverse.com",
+    "thequietus.com"
+  ],
   "reachableSources": 46,
   "requiredContributingSources": 6,
   "sources": {
@@ -14,13 +25,13 @@
       "url": "https://www.attackmagazine.com/feed/"
     },
     "BBC Music": {
-      "downloadedArticles": 20,
+      "downloadedArticles": 19,
       "resolvedEvents": 2,
       "status": "ok",
       "url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml"
     },
     "Bandcamp Daily": {
-      "downloadedArticles": 10,
+      "downloadedArticles": 8,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://daily.bandcamp.com/feed"
@@ -32,8 +43,8 @@
       "url": "https://www.billboard.com/feed/"
     },
     "BrooklynVegan": {
-      "downloadedArticles": 3,
-      "resolvedEvents": 1,
+      "downloadedArticles": 1,
+      "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.brooklynvegan.com/feed/"
     },
@@ -45,7 +56,7 @@
     },
     "Consequence": {
       "downloadedArticles": 15,
-      "resolvedEvents": 0,
+      "resolvedEvents": 1,
       "status": "ok",
       "url": "https://consequence.net/category/music/feed/"
     },
@@ -62,7 +73,7 @@
       "url": "https://electronicgroove.com/feed/"
     },
     "France Musique": {
-      "downloadedArticles": 18,
+      "downloadedArticles": 19,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.radiofrance.fr/francemusique/rss"
@@ -80,15 +91,16 @@
       "url": "https://jazziz.com/feed/"
     },
     "Jazz Magazine": {
-      "downloadedArticles": 7,
+      "downloadedArticles": 3,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.jazzmagazine.com/feed/"
     },
     "Jazz Views": {
-      "downloadedArticles": 10,
+      "downloadedArticles": 0,
+      "error": "https://www.jazzviews.net/feed: unexpected HTTP status",
       "resolvedEvents": 0,
-      "status": "ok",
+      "status": "failed",
       "url": "https://www.jazzviews.net/feed"
     },
     "Jazz thing": {
@@ -98,14 +110,14 @@
       "url": "https://www.jazzthing.de/feed/"
     },
     "Jenesaispop": {
-      "downloadedArticles": 10,
-      "resolvedEvents": 1,
+      "downloadedArticles": 9,
+      "resolvedEvents": 0,
       "status": "ok",
       "url": "https://jenesaispop.com/feed/"
     },
     "Le Monde Musiques": {
-      "downloadedArticles": 19,
-      "resolvedEvents": 0,
+      "downloadedArticles": 17,
+      "resolvedEvents": 1,
       "status": "ok",
       "url": "https://www.lemonde.fr/musiques/rss_full.xml"
     },
@@ -165,14 +177,15 @@
     },
     "Pitchfork News": {
       "downloadedArticles": 30,
-      "resolvedEvents": 5,
+      "resolvedEvents": 4,
       "status": "ok",
       "url": "https://pitchfork.com/rss/news/"
     },
     "RFI Musique": {
-      "downloadedArticles": 30,
+      "downloadedArticles": 0,
+      "error": "HTTP Error 403: Forbidden",
       "resolvedEvents": 0,
-      "status": "ok",
+      "status": "failed",
       "url": "https://www.rfi.fr/fr/musique/rss"
     },
     "Rockdelux": {
@@ -180,6 +193,12 @@
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.rockdelux.com/feed"
+    },
+    "Rolling Stone France": {
+      "downloadedArticles": 10,
+      "resolvedEvents": 1,
+      "status": "ok",
+      "url": "https://www.rollingstone.fr/feed/"
     },
     "Rolling Stone Germany": {
       "downloadedArticles": 30,
@@ -189,7 +208,7 @@
     },
     "Rolling Stone Music": {
       "downloadedArticles": 10,
-      "resolvedEvents": 0,
+      "resolvedEvents": 1,
       "status": "ok",
       "url": "https://www.rollingstone.com/music/music-news/feed/"
     },
@@ -212,7 +231,7 @@
       "url": "https://slippedisc.com/feed/"
     },
     "Soompi Music": {
-      "downloadedArticles": 38,
+      "downloadedArticles": 37,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.soompi.com/category/music/feed"
@@ -241,9 +260,15 @@
       "status": "ok",
       "url": "https://www.thelineofbestfit.com/feed"
     },
+    "The Music Universe": {
+      "downloadedArticles": 10,
+      "resolvedEvents": 1,
+      "status": "ok",
+      "url": "https://themusicuniverse.com/feed/"
+    },
     "The Quietus": {
-      "downloadedArticles": 25,
-      "resolvedEvents": 0,
+      "downloadedArticles": 22,
+      "resolvedEvents": 1,
       "status": "ok",
       "url": "https://thequietus.com/feed/"
     },
@@ -254,7 +279,7 @@
       "url": "https://www.thewire.co.uk/rss"
     },
     "Tsugi": {
-      "downloadedArticles": 21,
+      "downloadedArticles": 19,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.tsugi.fr/feed/"
