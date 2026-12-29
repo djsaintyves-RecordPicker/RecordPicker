@@ -102,6 +102,8 @@ class EditorialSatireTests(unittest.TestCase):
             suspect = editorial_event("suspect", SOURCE.name, NOW - timedelta(hours=5))
             suspect.update(sourceURL=SUSPECT, headline=HEADLINE)
             fresh = [editorial_event(f"fresh-{i}", f"Publisher {i}", NOW) for i in range(5)]
+            for i, event in enumerate(fresh):
+                event["sourceURL"] = f"https://publisher{i}.org/music"
             valid = editorial_event("valid", SOURCE.name, NOW - timedelta(hours=4))
             valid["sourceURL"] = GOOD
             def run(prior_events):

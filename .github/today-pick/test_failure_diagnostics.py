@@ -14,7 +14,7 @@ from test_collect_today_pick_feed import NOW, editorial_event
 
 
 class FailedCollectionDiagnosticsTests(unittest.TestCase):
-    def invoke(self, folder, source_count, minimum=6, extra=None):
+    def invoke(self, folder, source_count, minimum=6, extra=None, shared=False):
         argv = ["collector", "--output", str(folder / "feed.json"),
                 "--editorial-output", str(folder / "editorial.json"),
                 "--health-output", str(folder / "health.json"),
@@ -32,7 +32,8 @@ class FailedCollectionDiagnosticsTests(unittest.TestCase):
                 f"Source {index}": {"status": "ok", "resolvedEvents": 1}
                 for index in range(source_count)
             })
-            return {"events": [editorial_event(f"event-{index}", f"Source {index}", NOW)
+            return {"events": [dict(editorial_event(f"event-{index}", f"Source {index}", NOW),
+                                    sourceURL=f"https://publisher{0 if shared else index}.org/{index}")
                                for index in range(source_count)]}, ["A diagnostic warning"]
 
         with patch("sys.argv", argv), patch.dict(os.environ, {"TICKETMASTER_API_KEY": ""}), \
@@ -71,6 +72,14 @@ class FailedCollectionDiagnosticsTests(unittest.TestCase):
             self.assertTrue((folder / "editorial.json").exists())
             health = json.loads((folder / "health.json").read_text())
             self.assertTrue(health["editorialSourceGatePassed"])
+
+    def test_aliases_of_one_domain_cannot_pass(self):
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            code, _, _ = self.invoke(folder, 6, shared=True)
+            self.assertEqual(code, 2)
+            self.assertEqual(json.loads((folder / "health.json").read_text())["effectiveContributingSources"], 1)
+            self.assertFalse((folder / "feed.json").exists())
 
     def test_output_aliases_are_rejected_before_collection(self):
         for option in ["--health-output", "--editorial-output", "--identity-cache"]:

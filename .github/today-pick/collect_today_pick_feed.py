@@ -112,6 +112,8 @@ class EditorialSource:
 
 
 DEFAULT_EDITORIAL_SOURCES = (
+    EditorialSource("Rolling Stone France", "https://www.rollingstone.fr/feed/", 0.68, "subject"),
+    EditorialSource("The Music Universe", "https://themusicuniverse.com/feed/", 0.68, "subject"),
     EditorialSource("BBC Music", "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml", 0.72),
     EditorialSource("The Guardian Music", "https://www.theguardian.com/music/rss", 0.74),
     EditorialSource("NPR Music", "https://feeds.npr.org/1039/rss.xml", 0.75),
@@ -700,6 +702,36 @@ def stable_event_id(prefix: str, *values: str) -> str:
     return f"{prefix}-{digest}"
 
 
+def explicit_subjects(source_name: str, title: str) -> list[str]:
+    title = clean_text(title)
+    name = r"[A-ZÀ-ÖØ-Þ][\w’'.-]*(?: [A-ZÀ-ÖØ-Þ][\w’'.-]*){0,4}"
+    if source_name == "Rolling Stone Music":
+        m = re.fullmatch(rf"({name}) Likens (?:Her|His|Their) Viral Hit ‘[^’]+’ to .+", title)
+        if m:
+            return [m[1]]
+    if source_name == "Consequence":
+        m = re.fullmatch(rf".+ Airport Rejects ({name}) Renaming Despite [0-9,]+ Petition Signatures", title)
+        if m:
+            return [m[1]]
+    if source_name == "The Quietus":
+        m = re.fullmatch(rf"White Rabbit Announce (?:Hotly Anticipated )?({name}) Biography for 20[0-9]{{2}}", title)
+        if m:
+            return [m[1]]
+    if source_name == "Le Monde Musiques":
+        m = re.fullmatch(rf"Depuis la sortie de « [^»]+ », le duo français ({name}) se place en .+", title)
+        if m:
+            return [m[1]]
+    if source_name == "Rolling Stone France":
+        m = re.fullmatch(rf"Pour ({name}), ({name}) est « [^»]+ »", title)
+        if m:
+            return [m[2], m[1]]
+    if source_name == "The Music Universe":
+        m = re.fullmatch(rf"({name}(?:, {name}){{1,3}}) top SoundExchange[’']s 20[0-9]{{2}} year-end chart", title)
+        if m:
+            return m[1].split(", ")
+    return []
+
+
 def publisher_subject(source_name: str, headline: str) -> str | None:
     """Recognize narrow publisher formats. The exact resolver still checks the name."""
     pattern = {
@@ -752,6 +784,9 @@ def editorial_events(
         if not articles:
             source_health["status"] = "noRecentArticles"
         for article in articles:
+            subjects = explicit_subjects(source.name, article["title"])
+            if source.lead_identity_role == "subject" and not subjects:
+                continue
             lead_candidate = publisher_subject(source.name, article["title"]) or (
                 leading_identity_candidate(
                     article["title"],
@@ -763,13 +798,13 @@ def editorial_events(
             try:
                 identities = resolver.resolve(
                     article["title"],
-                    [lead_candidate] if lead_candidate else [],
-                    include_headline_candidates=source.lead_identity_role is None,
+                    subjects or ([lead_candidate] if lead_candidate else []),
+                    include_headline_candidates=not subjects and source.lead_identity_role is None,
                 )
             except Exception as error:
                 warnings.append(f"MusicBrainz resolver: {error}")
                 continue
-            if not identities:
+            if not identities or (subjects and {normalized(x) for x in subjects} != {normalized(x) for x in identities}):
                 continue
             if source.lead_identity_role == "classical":
                 composers = [
@@ -888,6 +923,13 @@ def fallback_editorial_events(
         events.append(event)
         counts[source_name] = counts.get(source_name, 0) + 1
     return events, dict(sorted(counts.items())), builder.isoformat(previous_generated_at)
+
+
+def publisher_key(domain: str) -> str:
+    # Count national editions of the same publication only once.
+    if domain in {"rollingstone.com", "rollingstone.fr", "rollingstone.de", "es.rollingstone.com"}:
+        return "rollingstone.com"
+    return domain
 
 
 def source_domain(event: dict[str, Any]) -> str:
@@ -1664,14 +1706,26 @@ def main() -> int:
         identity_cache.save()
     health_document = editorial_health_document(now, editorial_health)
     required_editorial_sources = max(0, arguments.minimum_editorial_sources)
-    fresh_source_names = {
-        name
-        for name, value in editorial_health.items()
+    # A resolved headline may have disappeared in grouping or deduplication.
+    # Only count retained primary articles from the editorial collection.
+    def retained_publishers(eligible):
+        return {
+            (event["sourceName"], source_domain(event))
+            for event in document["events"]
+            if event.get("sourceKind") == "editorial"
+            and event["sourceName"] in eligible
+        }
+
+    effective_source_names = {
+        name for name, value in editorial_health.items()
         if int(value.get("resolvedEvents", 0)) > 0
     }
-    effective_source_names = set(fresh_source_names)
+    retained = retained_publishers(effective_source_names)
+    fresh_source_names = {name for name, _ in retained}
+    effective_source_names = fresh_source_names.copy()
+    effective_domains = {publisher_key(domain) for _, domain in retained}
     if (
-        len(effective_source_names) < required_editorial_sources
+        min(len(effective_source_names), len(effective_domains)) < required_editorial_sources
         and arguments.fallback_feed is not None
     ):
         try:
@@ -1702,9 +1756,14 @@ def main() -> int:
                 "editorial fallback reused "
                 f"{len(fallback_events)} recent events from {len(fallback_counts)} sources"
             )
-    health_document["effectiveContributingSources"] = len(effective_source_names)
+    retained = retained_publishers(effective_source_names)
+    effective_domains = {domain for _, domain in retained}
+    publishers = {publisher_key(domain) for domain in effective_domains}
+    count = min(len({name for name, _ in retained}), len(publishers))
+    health_document["primaryEditorialDomains"] = sorted(effective_domains)
+    health_document["effectiveContributingSources"] = count
     health_document["requiredContributingSources"] = required_editorial_sources
-    health_document["editorialSourceGatePassed"] = len(effective_source_names) >= required_editorial_sources
+    health_document["editorialSourceGatePassed"] = count >= required_editorial_sources
     # Keep diagnostics even when publication is correctly rejected. This is a
     # separate file; never replace the last usable feed on a failed source gate.
     if arguments.health_output:
@@ -1712,11 +1771,11 @@ def main() -> int:
             arguments.health_output,
             (json.dumps(health_document, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf-8"),
         )
-    if len(effective_source_names) < required_editorial_sources:
+    if count < required_editorial_sources:
         for warning in warnings:
             print(f"WARNING: {warning}", flush=True)
         parser.error(
-            f"only {len(effective_source_names)} fresh or recent editorial sources contributed; "
+            f"only {count} fresh or recent editorial sources contributed; "
             f"at least {required_editorial_sources} are required"
         )
     feed = builder.build_feed(document, now, arguments.ttl_hours)
