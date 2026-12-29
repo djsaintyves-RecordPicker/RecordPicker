@@ -92,7 +92,7 @@
 <image:image><image:loc>https://recordpicker.app/assets/screenshots/v301/fr/mac-random-pick.webp</image:loc></image:image>
 <image:image><image:loc>https://recordpicker.app/assets/screenshots/v301/fr/mac-todays-pick.webp</image:loc></image:image>
 </url>
-<url><loc>https://recordpicker.app/choose-vinyl-record/</loc><lastmod>2026-10-23</lastmod>
+<url><loc>https://recordpicker.app/choose-vinyl-record/</loc><lastmod>2026-12-29</lastmod>
 <image:image><image:loc>https://recordpicker.app/assets/screenshots/v301/fr/mac-random-pick.webp</image:loc></image:image>
 </url>
 <url><loc>https://recordpicker.app/da/android-app/</loc><lastmod>2026-10-23</lastmod>
@@ -312,7 +312,7 @@
 <url><loc>https://recordpicker.app/random-vinyl-record-picker/</loc><lastmod>2026-10-23</lastmod>
 <image:image><image:loc>https://recordpicker.app/assets/screenshots/v301/en-us/iphone-tools.webp</image:loc></image:image>
 </url>
-<url><loc>https://recordpicker.app/readme/</loc><lastmod>2026-10-23</lastmod>
+<url><loc>https://recordpicker.app/readme/</loc><lastmod>2026-12-29</lastmod>
 <image:image><image:loc>https://recordpicker.app/assets/screenshots/v301/en-us/iphone-tools.webp</image:loc></image:image>
 <image:image><image:loc>https://recordpicker.app/assets/screenshots/v301/fr/mac-home.webp</image:loc></image:image>
 <image:image><image:loc>https://recordpicker.app/assets/screenshots/v301/fr/mac-todays-pick.webp</image:loc></image:image>
@@ -461,7 +461,7 @@
 </url>
 <url><loc>https://recordpicker.app/fr/android-app/</loc><lastmod>2026-10-23</lastmod>
 </url>
-<url><loc>https://recordpicker.app/fr/choose-vinyl-record/</loc><lastmod>2026-10-23</lastmod>
+<url><loc>https://recordpicker.app/fr/choose-vinyl-record/</loc><lastmod>2026-12-29</lastmod>
 <image:image><image:loc>https://recordpicker.app/assets/screenshots/v301/fr/mac-random-pick.webp</image:loc></image:image>
 </url>
 <url><loc>https://recordpicker.app/fr/</loc><lastmod>2026-10-23</lastmod>
@@ -484,7 +484,7 @@
 <url><loc>https://recordpicker.app/fr/random-vinyl-record-picker/</loc><lastmod>2026-10-23</lastmod>
 <image:image><image:loc>https://recordpicker.app/assets/screenshots/v301/en-us/iphone-tools.webp</image:loc></image:image>
 </url>
-<url><loc>https://recordpicker.app/fr/readme/</loc><lastmod>2026-10-23</lastmod>
+<url><loc>https://recordpicker.app/fr/readme/</loc><lastmod>2026-12-29</lastmod>
 <image:image><image:loc>https://recordpicker.app/assets/screenshots/v301/fr/mac-home.webp</image:loc></image:image>
 <image:image><image:loc>https://recordpicker.app/assets/screenshots/v301/fr/mac-todays-pick.webp</image:loc></image:image>
 <image:image><image:loc>https://recordpicker.app/assets/screenshots/v301/en-us/iphone-tools.webp</image:loc></image:image>
@@ -1343,7 +1343,7 @@
 <url><loc>https://recordpicker.app/fr/privacy/</loc><lastmod>2026-10-23</lastmod></url>
 <url><loc>https://recordpicker.app/fr/support/</loc><lastmod>2026-10-23</lastmod></url>
 <url><loc>https://recordpicker.app/fr/vinyl-duplicate-checker/</loc><lastmod>2026-10-23</lastmod></url>
-<url><loc>https://recordpicker.app/fr/watch-app/</loc><lastmod>2026-10-23</lastmod></url>
+<url><loc>https://recordpicker.app/fr/watch-app/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://recordpicker.app/fr/windows-app/</loc><lastmod>2026-10-23</lastmod></url>
 <url><loc>https://recordpicker.app/he/privacy/</loc><lastmod>2026-10-23</lastmod></url>
 <url><loc>https://recordpicker.app/he/support/</loc><lastmod>2026-10-23</lastmod></url>
@@ -1418,7 +1418,7 @@
 <url><loc>https://recordpicker.app/vi/support/</loc><lastmod>2026-10-23</lastmod></url>
 <url><loc>https://recordpicker.app/vi/watch-app/</loc><lastmod>2026-10-23</lastmod></url>
 <url><loc>https://recordpicker.app/vi/windows-app/</loc><lastmod>2026-10-23</lastmod></url>
-<url><loc>https://recordpicker.app/watch-app/</loc><lastmod>2026-10-23</lastmod></url>
+<url><loc>https://recordpicker.app/watch-app/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://recordpicker.app/windows-app/</loc><lastmod>2026-10-23</lastmod></url>
 <url><loc>https://recordpicker.app/zh-hans/privacy/</loc><lastmod>2026-10-23</lastmod></url>
 <url><loc>https://recordpicker.app/zh-hans/support/</loc><lastmod>2026-10-23</lastmod></url>
@@ -1632,7 +1632,7 @@
 <url><loc>https://recordpicker.app/record-picker/guides/import-discogs/</loc><lastmod>2026-10-22</lastmod></url>
 <url><loc>https://recordpicker.app/record-picker/guides/backup/</loc><lastmod>2026-10-22</lastmod></url>
 <url><loc>https://recordpicker.app/record-picker/guides/rediscover/</loc><lastmod>2026-10-22</lastmod></url>
-<url><loc>https://recordpicker.app/record-picker/guides/choose/</loc><lastmod>2026-10-22</lastmod></url>
+<url><loc>https://recordpicker.app/record-picker/guides/choose/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://recordpicker.app/snory-teller-guide/</loc><lastmod>2026-10-22</lastmod></url>
 <url><loc>https://recordpicker.app/physical-routine-guide/</loc><lastmod>2026-10-22</lastmod></url>
 <url><loc>https://recordpicker.app/es-es/apps/my-musical-update/s05e01/</loc><lastmod>2026-10-22</lastmod></url>
@@ -1677,7 +1677,7 @@
 <url><loc>https://recordpicker.app/fr/record-picker/guides/import-discogs/</loc><lastmod>2026-10-22</lastmod></url>
 <url><loc>https://recordpicker.app/fr/record-picker/guides/backup/</loc><lastmod>2026-10-22</lastmod></url>
 <url><loc>https://recordpicker.app/fr/record-picker/guides/rediscover/</loc><lastmod>2026-10-22</lastmod></url>
-<url><loc>https://recordpicker.app/fr/record-picker/guides/choose/</loc><lastmod>2026-10-22</lastmod></url>
+<url><loc>https://recordpicker.app/fr/record-picker/guides/choose/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://recordpicker.app/fr/snory-teller-guide/</loc><lastmod>2026-10-22</lastmod></url>
 <url><loc>https://recordpicker.app/fr/physical-routine-guide/</loc><lastmod>2026-10-22</lastmod></url>
 <url><loc>https://recordpicker.app/gu-in/apps/my-musical-update/s05e01/</loc><lastmod>2026-10-22</lastmod></url>
