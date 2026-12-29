@@ -1,7 +1,7 @@
 /* Anonymous campaign attribution: no analytics request or user identifier. */
 (function () {
   "use strict";
-  var apps = { "6780422305": "RP", "6820177689": "ST", "6820104318": "MPR" };
+  var apps = { "6780422305": "RP", "6820177689": "ST", "6820104318": "MPR", "6823270770": "MP" };
   var aliases = { ig: "instagram", instagram: "instagram", tt: "tiktok", tiktok: "tiktok", website: "website", facebook: "facebook", youtube: "youtube", threads: "threads" };
   var storageKey = "recordpicker-acquisition-source";
 
