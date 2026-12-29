@@ -8,7 +8,7 @@
     "en-au": "a046f68098e51ae036247b4218227bfdb6413210bbe5d09cd5ec4ab67560b401",
     "en-ca": "0a8390b85126a42a01713dc91db6b3b977341ff8fe627c5630e41e2944f7b954",
     "en-gb": "34d0c8d0a99d71877a7eca399c1e3189214d2418742e698d03e46258958d0607",
-    "en-us": "cd0b7d9a1c75bd9ede6f40da87d245a8c4bc5c32003b9dd5608280cb78ef5899",
+    "en-us": "7da0f7969b2c13eb3f83e07c51ce768ccf22275e0581c80d886800a4262f752c",
     "es-es": "1ff311d64704eedbdbb3c16a0cc9477b1570ce21d5743e7fec75b7b56e445088",
     "es-mx": "a053f70d7f3c36b5ac32cdb67f5f5e13a5257497d50c1cb35b8ddfa0e1f0db8e",
     "fi": "447f252ddfdec5916fef976ac211f33d8858285be732a311630783ea8a5b04ac",
@@ -26,7 +26,7 @@
     "pt-br": "dc8010eea01847dd9844501c09c19f316174b431d1c5b9f503d73a88cf7e3157",
     "pt-pt": "e3d0f299fb89d24d41cd1f26162e047fb8f3abc420fb3b75a0758b8b05e765a9",
     "ru": "77eaca51fd4bd86f67cc9b460dbaa2f4aefa83d13f9993b579043daa15b8944b",
-    "shared": "c81c02a2414e09b5109a598ce3de84940429c0d18e711f4106569a2a767c0707",
+    "shared": "3b42991afbb9dfd44f5bd5bcb65104eb12eacd38f15cfa3fff5b7103624fb3ef",
     "sv": "975ba8828204a6cacd9c650c500fa6e672ffac488cb7173003ffe05a27ba1125",
     "th": "e99efff5649bd6513936d352f1adb47e198250cd664862c8e1939deec25b0bb9",
     "tr": "e432199c890a6d2ba7248a7f31199a911075a39e799fa4442a856b0f87636cef",
@@ -36,6 +36,6 @@
   },
   "locale_group_count": 33,
   "page_count": 1096,
-  "review_reason": "Bilingual article clarifies hypothetical tour and demo of the album anniversary and two Discogs CSV previews.",
+  "review_reason": "Reviewed French and English listening guides, Apple Watch and manual updates for Record Picker, 2026-12-29",
   "schema": 1
 }

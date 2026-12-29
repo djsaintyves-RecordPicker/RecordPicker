@@ -66,7 +66,7 @@ def main():
   if after != before:
    if args.write: path.write_text(after)
    else: errors.append(rel)
- sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE}/meal-picker/{kind}-{locale}.html</loc></url>\n' for kind, locale in list(DESCRIPTIONS) + [('about','fr-FR'),('about','en-GB')])+'</urlset>\n'
+ sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+f'<url><loc>{SITE}/meal-picker/</loc></url>\n'+''.join(f'<url><loc>{SITE}/meal-picker/{kind}-{locale}.html</loc></url>\n' for kind, locale in list(DESCRIPTIONS) + [('about','fr-FR'),('about','en-GB')])+'</urlset>\n'
  target = ROOT/'sitemap-meal-picker.xml'
  if not target.exists() or target.read_text() != sitemap:
   if args.write: target.write_text(sitemap)
