@@ -1,16 +1,15 @@
 {
   "configuredSources": 48,
-  "contributingSources": 10,
+  "contributingSources": 9,
   "editorialSourceGatePassed": true,
   "effectiveContributingSources": 8,
-  "generatedAt": "2026-12-30T06:32:13Z",
+  "generatedAt": "2026-12-30T08:13:38Z",
   "primaryEditorialDomains": [
     "bbc.co.uk",
     "consequence.net",
     "lemonde.fr",
     "pitchfork.com",
     "rollingstone.com",
-    "rollingstone.fr",
     "stereogum.com",
     "themusicuniverse.com",
     "thequietus.com"
@@ -25,7 +24,7 @@
       "url": "https://www.attackmagazine.com/feed/"
     },
     "BBC Music": {
-      "downloadedArticles": 19,
+      "downloadedArticles": 26,
       "resolvedEvents": 2,
       "status": "ok",
       "url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml"
@@ -49,9 +48,9 @@
       "url": "https://www.brooklynvegan.com/feed/"
     },
     "Clash": {
-      "downloadedArticles": 0,
+      "downloadedArticles": 10,
       "resolvedEvents": 0,
-      "status": "noRecentArticles",
+      "status": "ok",
       "url": "https://www.clashmusic.com/feed/"
     },
     "Consequence": {
@@ -91,7 +90,7 @@
       "url": "https://jazziz.com/feed/"
     },
     "Jazz Magazine": {
-      "downloadedArticles": 3,
+      "downloadedArticles": 4,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.jazzmagazine.com/feed/"
@@ -194,7 +193,7 @@
     },
     "Rolling Stone France": {
       "downloadedArticles": 10,
-      "resolvedEvents": 1,
+      "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.rollingstone.fr/feed/"
     },
@@ -265,7 +264,7 @@
       "url": "https://themusicuniverse.com/feed/"
     },
     "The Quietus": {
-      "downloadedArticles": 21,
+      "downloadedArticles": 20,
       "resolvedEvents": 1,
       "status": "ok",
       "url": "https://thequietus.com/feed/"
