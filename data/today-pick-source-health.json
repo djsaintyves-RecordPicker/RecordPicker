@@ -1,17 +1,16 @@
 {
   "configuredSources": 48,
-  "contributingSources": 9,
+  "contributingSources": 8,
   "editorialSourceGatePassed": true,
-  "effectiveContributingSources": 8,
-  "generatedAt": "2026-12-30T12:25:47Z",
+  "effectiveContributingSources": 7,
+  "generatedAt": "2026-12-30T18:22:42Z",
   "primaryEditorialDomains": [
     "bbc.co.uk",
-    "consequence.net",
+    "billboard.com",
     "lemonde.fr",
     "pitchfork.com",
     "rollingstone.com",
     "stereogum.com",
-    "themusicuniverse.com",
     "thequietus.com"
   ],
   "reachableSources": 48,
@@ -25,19 +24,19 @@
     },
     "BBC Music": {
       "downloadedArticles": 26,
-      "resolvedEvents": 2,
+      "resolvedEvents": 1,
       "status": "ok",
       "url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml"
     },
     "Bandcamp Daily": {
-      "downloadedArticles": 8,
+      "downloadedArticles": 6,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://daily.bandcamp.com/feed"
     },
     "Billboard": {
       "downloadedArticles": 10,
-      "resolvedEvents": 0,
+      "resolvedEvents": 1,
       "status": "ok",
       "url": "https://www.billboard.com/feed/"
     },
@@ -55,7 +54,7 @@
     },
     "Consequence": {
       "downloadedArticles": 15,
-      "resolvedEvents": 1,
+      "resolvedEvents": 0,
       "status": "ok",
       "url": "https://consequence.net/category/music/feed/"
     },
@@ -72,7 +71,7 @@
       "url": "https://electronicgroove.com/feed/"
     },
     "France Musique": {
-      "downloadedArticles": 17,
+      "downloadedArticles": 18,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.radiofrance.fr/francemusique/rss"
@@ -114,7 +113,7 @@
       "url": "https://jenesaispop.com/feed/"
     },
     "Le Monde Musiques": {
-      "downloadedArticles": 17,
+      "downloadedArticles": 16,
       "resolvedEvents": 1,
       "status": "ok",
       "url": "https://www.lemonde.fr/musiques/rss_full.xml"
@@ -174,8 +173,8 @@
       "url": "https://operawire.com/feed/"
     },
     "Pitchfork News": {
-      "downloadedArticles": 29,
-      "resolvedEvents": 3,
+      "downloadedArticles": 26,
+      "resolvedEvents": 2,
       "status": "ok",
       "url": "https://pitchfork.com/rss/news/"
     },
@@ -246,7 +245,7 @@
       "url": "https://theclassicreview.com/feed/"
     },
     "The Guardian Music": {
-      "downloadedArticles": 17,
+      "downloadedArticles": 16,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.theguardian.com/music/rss"
@@ -259,7 +258,7 @@
     },
     "The Music Universe": {
       "downloadedArticles": 10,
-      "resolvedEvents": 1,
+      "resolvedEvents": 0,
       "status": "ok",
       "url": "https://themusicuniverse.com/feed/"
     },
@@ -276,7 +275,7 @@
       "url": "https://www.thewire.co.uk/rss"
     },
     "Tsugi": {
-      "downloadedArticles": 19,
+      "downloadedArticles": 18,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.tsugi.fr/feed/"
