@@ -8,8 +8,11 @@ import re
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_PREFIXES = {'6780422305': 'RP', '6820177689': 'ST', '6820104318': 'MPR'}
+APP_PREFIXES = {'6780422305': 'RP', '6820177689': 'ST', '6820104318': 'MPR', '6823270770': 'MP'}
 SCRIPT = '<script defer src="/apps/campaign-links.js?v=20261018"></script>'
+MEAL_SCRIPT = SCRIPT.replace('20261018', '20261229mp')
+CAMPAIGN_TAG = re.compile(
+    r'''<script\b[^>]*?\ssrc=["']/apps/campaign-links\.js(?:\?[^"']*)?["'][^>]*>\s*</script>''', re.I)
 ANCHOR = re.compile(r'<a\b[^>]*>', re.I)
 HREF = re.compile(r'\bhref=("[^"]*"|\x27[^\x27]*\x27)', re.I)
 
@@ -18,15 +21,23 @@ def decorate(href: str) -> str:
     url = urlsplit(href)
     if url.scheme != 'https':
         return href
-    query = dict(parse_qsl(url.query, keep_blank_values=True))
+    pairs = parse_qsl(url.query, keep_blank_values=True)
     match = re.search(r'/id(\d+)(?:/|$)', url.path)
     prefix = APP_PREFIXES.get(match[1]) if match else None
     if url.hostname == 'apps.apple.com' and prefix:
-        query.update(pt='129016722', ct=prefix + '_Website', mt='8')
+        tracking = dict(pt='129016722', ct=prefix + '_Website', mt='8')
     elif url.hostname == 'apps.microsoft.com' and re.search(r'/9N2ZWRL4M3JC/?$', url.path, re.I):
-        query['cid'] = 'RP_Website'
+        tracking = dict(cid='RP_Website')
     else:
         return href
+    query = []
+    remaining = tracking.copy()
+    for key, value in pairs:
+        if key not in tracking:
+            query.append((key, value))
+        elif key in remaining:
+            query.append((key, remaining.pop(key)))
+    query.extend(remaining.items())
     return urlunsplit(url._replace(query=urlencode(query)))
 
 
@@ -53,13 +64,18 @@ def normalize(text: str) -> str:
     text = text.replace('site.js?v=20261018-campaigns"', 'site.js?v=20261018-campaigns-2"')
     # Independent support/product subsites keep static website attribution.
     # A local visual enhancement alone must not add the campaign runtime.
-    text = text.replace(SCRIPT, '')
+    text = CAMPAIGN_TAG.sub('', text)
     executable = re.sub(r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>.*?</script>', '', text, flags=re.I | re.S)
     executable = re.sub(r'''<script\b[^>]*src=["']/assets/js/suite-experience\.js(?:\?[^"']*)?["'][^>]*>\s*</script>''', '', executable, flags=re.I | re.S)
     # Language-only MPR routing does not require the campaign runtime.
     executable = re.sub(r'''<script\b[^>]*src=["']/physical/locale\.js(?:\?[^"']*)?["'][^>]*>\s*</script>''', '', executable, flags=re.I | re.S)
-    if re.search(r'<script\b', executable, re.I):
-        text = text.replace('</head>', SCRIPT + '</head>', 1)
+    # Meal Picker product pages also need attribution without other executable scripts.
+    meal_product = re.search(
+        r'''<link\b[^>]*rel=["']canonical["'][^>]*href=["']https://recordpicker\.app/meal-picker/(?:index\.html|(?:about|support)-[^/"']+\.html)?["']''',
+        text, re.I)
+    if meal_product or re.search(r'<script\b', executable, re.I):
+        script = MEAL_SCRIPT if 'id6823270770' in text else SCRIPT
+        text = text.replace('</head>', script + '</head>', 1)
     market = market_token(text)
     if market:
         text = text.replace('ct=RP_Website', f'ct=RP_Website_{market}')
@@ -95,7 +111,7 @@ def main():
     errors = audit()
     if errors:
         raise SystemExit('\n'.join(errors))
-    print(f'OK: campaign links for three Apple apps and Record Picker Windows; {changed} pages updated.')
+    print(f'OK: campaign links for four Apple apps and Record Picker Windows; {changed} pages updated.')
 
 
 if __name__ == '__main__':

@@ -21,6 +21,12 @@ function run(search = '', {storage = new Map(), referrer = '', blocked = false, 
   return {links, api: window.recordPickerCampaigns};
 }
 function token(result, index = 0) { return new URL(result.links[index].href).searchParams.get(index === 3 ? 'cid' : 'ct'); }
+for (const [source, expected] of [['', 'MP_Website'], ['ig', 'MP_Instagram'], ['tt', 'MP_TikTok']]) {
+  const meal = new URL(run('?utm_source=' + source).api.decorate('https://apps.apple.com/app/meal-picker/id6823270770?platform=mac#details'));
+  assert.equal(meal.searchParams.get('ct'), expected);
+  assert.equal(meal.searchParams.get('platform'), 'mac');
+  assert.equal(meal.hash, '#details');
+}
 const website = run();
 assert.equal(token(website), 'RP_Website');
 assert.equal(token(website, 1), 'ST_Website');
@@ -62,4 +68,4 @@ for (const query of ['?utm_source=ig', '?utm_source=tiktok&lang=fr']) {
   });
   assert.equal(destination, '/fr/' + query + '#record-picker');
 }
-console.log('OK: website/Instagram/TikTok, three apps, Windows, navigation, blocked storage and destination parameters.');
+console.log('OK: website/Instagram/TikTok, four apps, Windows, navigation, blocked storage and destination parameters.');

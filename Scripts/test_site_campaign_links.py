@@ -47,6 +47,24 @@ class CampaignLinksTests(unittest.TestCase):
         self.assertNotIn('/apps/campaign-links.js', result)
         self.assertEqual(result, normalize(result))
 
+    def test_meal_product_deduplicates_runtime_and_preserves_static_privacy(self):
+        page = ('<html><head><link rel="canonical" href="https://recordpicker.app/meal-picker/">'
+                '<script defer src="/apps/campaign-links.js?v=20261229mp"></script>'
+                '<script src="/apps/campaign-links.js?v=20261018" defer></script>'
+                '</head><body><a href="https://apps.apple.com/app/id6823270770">Meal</a></body></html>')
+        result = normalize(page)
+        self.assertEqual(result.count('/apps/campaign-links.js'), 1)
+        self.assertIn('v=20261229mp', result)
+        self.assertIn('ct=MP_Website', result)
+        self.assertEqual(result, normalize(result))
+        privacy = normalize(page.replace('meal-picker/', 'meal-picker/privacy-fr-FR.html'))
+        self.assertNotIn('/apps/campaign-links.js', privacy)
+        self.assertIn('ct=MP_Website', privacy)
+
+    def test_repeated_non_campaign_parameters_survive(self):
+        href = 'https://apps.apple.com/app/id6823270770?x=1&x=2&empty=&ct=old&ct=stale#details'
+        self.assertEqual(decorate(href), href.split('&ct=')[0] + '&ct=MP_Website&pt=129016722&mt=8#details')
+
     def test_routine_and_windows(self):
         self.assertIn('ct=MPR_Website', decorate('https://apps.apple.com/app/id6820104318'))
         self.assertIn('cid=RP_Website', decorate('https://apps.microsoft.com/detail/9N2ZWRL4M3JC'))
