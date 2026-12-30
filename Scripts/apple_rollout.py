@@ -71,7 +71,7 @@ def book_notes(raw):
 
 def book_notice(content, anchor, locale, platforms, card=False):
     tag='details' if card else 'p'
-    content=re.sub(f'<{tag} data-bp11="">.*?</{tag}>', '',content,flags=re.S)
+    content=re.sub(f'<{tag} data-bp11=""(?: id="import-11")?>.*?</{tag}>', '',content,flags=re.S)
     label='<bdi dir="ltr">Book Picker 1.1 · '+platforms+'</bdi>'
     line=html.escape(book_notes(os.environ['BOOK_PICKER_11_COPY'])[locale])
     notice=('<details data-bp11=""><summary>'+label+'</summary><p>'+line+'</p></details>' if card
@@ -118,7 +118,7 @@ def meal(platforms):
     status='Meal Picker 1.1 · '+platforms
     for p in pages:
         s=p.read_text()
-        s,n=re.subn(r'(<p data-meal-catalogue="1.1"><strong>).*?</strong>',lambda m:m[1]+'<bdi dir="ltr">'+status+'</bdi></strong>',s)
+        s,n=re.subn(r'(<p data-meal-catalogue="1\.1"(?: id="included")?><strong>).*?</strong>',lambda m:m[1]+'<bdi dir="ltr">'+status+'</bdi></strong>',s)
         require(n==(2 if p.name=='index.html' else 1),str(p))
         if platforms=='iPhone · iPad · Mac':
             s=s.replace('Dans la version 1.0.3, ajoutez vos propres plats pour lancer un tirage. Les deux farces fournies sont des préparations de base exclues des tirages.', 'Ajoutez vos propres plats aux recettes fournies. Les deux farces sont des préparations de base exclues des tirages.')
@@ -137,6 +137,7 @@ def book(platforms):
         require(n==1,str(p))
         locale={'fr':'fr-FR','en':'en-GB'}.get(p.parent.name,p.stem.removeprefix('about-'))
         s=book_notice(s,'</h1>',locale,platforms)
+        s=s.replace('<p data-bp11="">','<p data-bp11="" id="import-11">')
         if platforms=='iPhone · iPad · Mac':
             s=s.replace('"softwareVersion": "1.0.0"','"softwareVersion": "1.1"')
             require('"softwareVersion": "1.1"' in s,str(p))

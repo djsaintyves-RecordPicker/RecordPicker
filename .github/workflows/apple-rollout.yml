@@ -39,6 +39,7 @@ jobs:
           python3 Scripts/site_localization_integrity.py
           python3 Scripts/site_campaign_links.py
           python3 Scripts/site_meal_discovery.py
+          python3 Scripts/check_picker_guides.py
           python3 Scripts/audit_internal_site_links.py
           python3 Scripts/site_canonical_policy.py
           python3 Scripts/audit_preview_assets.py
