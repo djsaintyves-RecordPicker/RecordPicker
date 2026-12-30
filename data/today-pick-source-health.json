@@ -3,7 +3,7 @@
   "contributingSources": 10,
   "editorialSourceGatePassed": true,
   "effectiveContributingSources": 8,
-  "generatedAt": "2026-12-30T00:37:21Z",
+  "generatedAt": "2026-12-30T06:32:13Z",
   "primaryEditorialDomains": [
     "bbc.co.uk",
     "consequence.net",
@@ -229,7 +229,7 @@
       "url": "https://slippedisc.com/feed/"
     },
     "Soompi Music": {
-      "downloadedArticles": 36,
+      "downloadedArticles": 38,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.soompi.com/category/music/feed"
@@ -265,7 +265,7 @@
       "url": "https://themusicuniverse.com/feed/"
     },
     "The Quietus": {
-      "downloadedArticles": 22,
+      "downloadedArticles": 21,
       "resolvedEvents": 1,
       "status": "ok",
       "url": "https://thequietus.com/feed/"
