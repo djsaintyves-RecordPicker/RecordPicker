@@ -1235,6 +1235,36 @@ def wikimedia_identity(event_text: Any) -> str | None:
     return identity
 
 
+def reviewed_birthday_picks(now: datetime) -> list[dict[str, Any]]:
+    """One-day album picks. The timestamp dates our selection, not the museum page."""
+    born = date(1946, 12, 30)
+    picked = datetime(2026, 12, 30, 8, 12, 47, tzinfo=timezone.utc)
+    if now.date() != picked.date() or now < picked:
+        return []
+    age = now.year - born.year
+    return [{
+        "id": stable_event_id("birthday", "Patti Smith", now.date().isoformat()),
+        "kind": "birthday",
+        "artists": ["Patti Smith"],
+        "albumTitles": ["Horses"],
+        "headline": f"Patti Smith turns {age} today. Revisit Horses, her 1975 debut.",
+        "headlineLocalizations": {
+            "fr": f"Patti Smith a {age} ans aujourd’hui. Réécoutez Horses, son premier album, paru en 1975.",
+            "de": f"Patti Smith wird heute {age}. Zeit für Horses, ihr Debütalbum von 1975.",
+            "es": f"Patti Smith cumple {age} años hoy. Vuelve a escuchar Horses, su primer álbum, de 1975.",
+            "it": f"Oggi Patti Smith compie {age} anni. Riascolta Horses, il suo album di debutto del 1975.",
+            "pt": f"Patti Smith faz {age} anos hoje. Volte a ouvir Horses, o seu álbum de estreia de 1975.",
+            "ja": f"今日はパティ・スミスの{age}歳の誕生日。1975年のデビューアルバム『Horses』をもう一度。",
+        },
+        "sourceKind": "structuredDatabase",
+        "sourceName": "Whitney Museum of American Art",
+        "sourceURL": "https://whitney.org/artists/4437",
+        "publishedAt": builder.isoformat(picked),
+        "eventDate": builder.isoformat(picked.replace(hour=12, minute=0, second=0)),
+        "importance": 0.95,
+    }]
+
+
 def wikimedia_on_this_day_events(
     now: datetime,
     resolver: MusicBrainzArtistResolver | None = None,
@@ -1612,6 +1642,7 @@ def collect(
         events.extend(collected)
         warnings.extend(messages)
     if include_wikimedia:
+        events.extend(reviewed_birthday_picks(now))
         collected, messages = wikimedia_on_this_day_events(now, resolver=resolver)
         events.extend(collected)
         warnings.extend(messages)
