@@ -64,7 +64,7 @@ def main() -> None:
             (target / "data" / "release-state.json").read_text(encoding="utf-8")
         )
         release = state['current_release']
-        if release['version'] in ('3.2.2', '3.3'):
+        if release['version'] in ('3.2.2', '3.3', '3.5'):
             versions = release['platform_versions']
             apple = release['version']
             expected = dict.fromkeys(('iphone', 'ipad', 'watch', 'mac'), apple)
@@ -85,7 +85,7 @@ def main() -> None:
                 for route, platform in (('ios-app/index.html', 'iphone'), ('watch-app/index.html', 'watch'),
                                         ('mac-app/index.html', 'mac'), ('windows-app/index.html', 'windows')):
                     page = (root / route).read_text(encoding='utf-8')
-                    if apple == '3.3' and root.name in ('fr', 'en-gb'):
+                    if apple in ('3.3','3.5') and root.name in ('fr', 'en-gb'):
                         assert 'class="rp26"' in page and '<footer' in page, (root, route)
                         if platform == 'windows':
                             assert 'Windows 11 · ' + versions[platform] in page and '9N2ZWRL4M3JC' in page

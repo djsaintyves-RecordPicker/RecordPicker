@@ -8,3 +8,4 @@ Sitemap: https://recordpicker.app/sitemap-videos.xml
 Sitemap: https://recordpicker.app/sitemap-meal-picker.xml
 
 Sitemap: https://recordpicker.app/physical/sitemap.xml
+Sitemap: https://recordpicker.app/sitemap-book-picker.xml

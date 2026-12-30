@@ -1,0 +1,224 @@
+"""Publish only the three configured Apple releases. No ASC key or unpublished metadata."""
+import concurrent.futures, datetime, html, json, os, re, subprocess, sys
+from pathlib import Path
+from urllib.request import Request, urlopen
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+APPS = {
+    'record-picker': ('6780422305', 'Yves-Durand.RecordPicker', '3.5'),
+    'meal-picker': ('6823270770', 'app.mealpicker.prototype', '1.1'),
+    'book-picker': ('6826948524', 'app.bookpicker.ios', '1.1'),
+}
+PLATFORMS = ('iPhone', 'Mac')
+COPY = json.loads((ROOT/'data/apple-launch-copy.json').read_text())
+STATE = ROOT/'data/apple-rollout.json'
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+def url(app, platform):
+    return 'https://apps.apple.com/fr/app/id' + APPS[app][0] + ('?platform=mac' if platform=='Mac' else '')
+
+def parse(raw, app, platform):
+    identifier, bundle, target = APPS[app]
+    src = re.search(r'<script[^>]*id="serialized-server-data"[^>]*>(.*?)</script>', raw, re.S)
+    require(src, 'Apple product data missing')
+    page = json.loads(src[1])['data'][0]
+    intent, data = page['intent'], page['data']
+    offer = data['lockup']['offerDisplayProperties']
+    require(intent['storefront']=='fr' and intent['id']==identifier and offer['adamId']==identifier
+            and offer['bundleId']==bundle and not data.get('isIncomplete'), 'Store or app mismatch')
+    active = [p['action']['title'] for p in data['webNavigation']['platforms'] if p.get('isActive')]
+    require(active==[platform] and ('mac' if platform=='Mac' else 'phone') in data['appPlatforms'], 'Platform mismatch')
+    require(offer['titles']['standard'] in ('Obtenir','Ouvrir','Get','Open'), 'No live download offer')
+    latest = data['shelfMapping'].get('mostRecentVersion')
+    if not latest and app=='book-picker':
+        return None  # The initial 1.0.0 listing has no update history.
+    label = latest['items'][0]['primarySubtitle']
+    version = re.fullmatch(r'Version\s+([0-9]+\.[0-9]+(?:\.[0-9]+)?)', label)
+    require(version, 'Unrecognised current release')
+    return version[1]
+
+def fetch(app, platform):
+    req = Request(url(app,platform), headers={'User-Agent':'Mozilla/5.0 (compatible; PickerSiteReleaseCheck/1.0)','Accept-Language':'fr-FR'})
+    with urlopen(req, timeout=35) as response:
+        require(response.status==200 and urlsplit(response.url).hostname=='apps.apple.com','Apple response')
+        return parse(response.read().decode(),app,platform)
+
+def write(path, content):
+    if path.read_text()!=content:
+        path.write_text(content)
+
+def dump(path, value):
+    path.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n')
+
+def card_path(locale):
+    return ROOT / {'fr-FR':'fr','en-US':''}.get(locale,locale.lower()) / 'apps/index.html'
+
+def update_cards(app, platforms):
+    require(len(COPY)==50, 'Unexpected catalogue')
+    target=APPS[app][2]
+    full=platforms=='iPhone · iPad · Mac'
+    for locale, line in COPY.items():
+        path=card_path(locale)
+        raw=path.read_text()
+        match=re.search(r'<article[^>]*id="'+app+r'".*?</article>',raw,re.S)
+        require(match, str(path))
+        block=match[0]
+        badge='<p data-apple-live="'+app+'">'+target+' · '+platforms+'</p>'
+        block=re.sub(r'<p data-apple-live="[^"]+">.*?</p>', '',block)
+        if app=='record-picker' and full:
+            block,count=re.subn(r'<details[^>]*data-rp-ios-update="[^"]+".*?</details>',
+                '<details class="project-update" data-rp-ios-update="3.5"><summary>3.5 · iPhone / iPad / Mac</summary><p class="release-note"><strong>Record Picker 3.5</strong> · '+html.escape(line)+'</p></details>',block,flags=re.S)
+            require(count==1,'RP card '+locale)
+            block=re.sub(r'(<p class="availability windows-public-version">).*?</p>',r'\g<1>iOS · 3.5 / Mac · 3.5</p>',block)
+        elif app=='book-picker' and full:
+            block=block.replace('data-book-release>1.0.0','data-book-release>1.1')
+        else:
+            block=block.replace('<div class="unified-meta">','<div class="unified-meta">'+badge,1)
+        require(target in block and (full or badge in block), 'Missing card version '+locale)
+        write(path,raw[:match.start()]+block+raw[match.end():])
+
+def meal(platforms):
+    pages=sorted((ROOT/'meal-picker').glob('*.html'))
+    require(len(pages)==51,'Meal Picker page coverage')
+    status='Meal Picker 1.1 · '+platforms
+    for p in pages:
+        s=p.read_text()
+        s,n=re.subn(r'(<p data-meal-catalogue="1.1"><strong>).*?</strong>',lambda m:m[1]+'<bdi dir="ltr">'+status+'</bdi></strong>',s)
+        require(n==(2 if p.name=='index.html' else 1),str(p))
+        if platforms=='iPhone · iPad · Mac':
+            s=s.replace('Dans la version 1.0.3, ajoutez vos propres plats pour lancer un tirage. Les deux farces fournies sont des préparations de base exclues des tirages.', 'Ajoutez vos propres plats aux recettes fournies. Les deux farces sont des préparations de base exclues des tirages.')
+            s=s.replace('In version 1.0.3, add your own dishes before spinning the wheel. The two included stuffing recipes are components and do not enter the draw.', 'Add your own dishes to the included recipes. The two stuffing recipes are components and do not enter the draw.')
+            s=s.replace('<p>La version 1.0.3 inclut deux recettes de farce originales d’Yves et leurs traductions.</p>','')
+            s=s.replace('<p>Version 1.0.3 includes two original stuffing recipes by Yves and their translations.</p>','')
+            require('1.0.3' not in s,str(p))
+        write(p,s)
+
+def book(platforms):
+    pages=sorted((ROOT/'book-picker').glob('about-*.html'))+[ROOT/'book-picker'/lang/'index.html' for lang in ['fr','en']]
+    require(len(pages)==46,'Book Picker page coverage')
+    for p in pages:
+        s=p.read_text()
+        s,n=re.subn('BOOK PICKER · [^<]+','BOOK PICKER · 1.1 · '+platforms,s)
+        require(n==1,str(p))
+        if platforms=='iPhone · iPad · Mac':
+            s=s.replace('"softwareVersion": "1.0.0"','"softwareVersion": "1.1"')
+            require('"softwareVersion": "1.1"' in s,str(p))
+        write(p,s)
+
+def record(platforms):
+    full=platforms=='iPhone · iPad · Mac'
+    # Keep historical screenshots, their captions, and the Windows release unchanged.
+    language_paths={'fr':'fr-FR','nb':'no','ar':'ar-SA','de':'de-DE','nl':'nl-NL'}
+    language_paths.update({k.lower():k for k in COPY})
+    for p in ROOT.rglob('index.html'):
+        if '.git' in p.parts:continue
+        s=p.read_text()
+        if 'rp35announce' in s:
+            fr='lang="fr' in s[:350]
+            label=('Disponible' if fr else 'Available')+' · Record Picker 3.5'
+            s=re.sub(r'(<a class="rp35announce" href="#rp35">).*?</a>',lambda m:m[1]+label+' <span>· '+platforms+' ↓</span></a>',s)
+            s=re.sub(r'<p class="rp35tag">.*?</p>','<p class="rp35tag">'+label+'</p>',s)
+            s=re.sub(r'<p class="rp35date">.*?</p>','<p class="rp35date">'+platforms+'</p>',s)
+        if full and '3.3' in s:
+            locale=language_paths.get(p.relative_to(ROOT).parts[0], 'en-US')
+            note=html.escape(COPY[locale])
+            s=re.sub(r'<p class="release-32-summary">[^<]*3\.3[^<]*</p>', lambda m:'<p class="release-32-summary">Record Picker 3.5 · '+note+'</p>',s)
+            s=s.replace('"softwareVersion":"3.3"','"softwareVersion":"3.5"').replace('data-release-version="3.3"','data-release-version="3.5"')
+            s=re.sub(r'<(?:span id="site-footer-version"|span class="v"|p class="(?:kicker|release-platform-summary)"|h2 id="release33-title")>[^<]*</(?:span|p|h2)>',lambda m:m[0].replace('3.3','3.5'),s)
+        write(p,s)
+    if not full:return
+    for l,note in COPY.items():
+        p=card_path(l).parent.parent/'record-picker/guides/index.html'
+        s=p.read_text()
+        require('<h1' in s,str(p))
+        if 'data-live-rp35' not in s:
+            s=s.replace('</h1>','</h1><p data-live-rp35><strong>Record Picker 3.5</strong> · '+html.escape(note)+'</p>',1)
+        write(p,s)
+    path=ROOT/'data/release-state.json'
+    state=json.loads(path.read_text())
+    for name in ('current_release','next_release'):
+        section=state[name]
+        require(section['version'] in ('3.3','3.5'),'Unexpected RP release state')
+        section['version']='3.5'
+        for key in ['iphone','ipad','watch','mac']:section['platform_versions'][key]='3.5'
+    if '3.3' not in state['historical_releases']:state['historical_releases'].insert(0,'3.3')
+    v=state['verified_public_versions']
+    v['checked_at']=datetime.date.today().isoformat()
+    v['record_picker'].update(ios='3.5',mac='3.5')
+    for oskey in ('ios','mac'):v[oskey+'_note']='Apple France public product page confirmed 3.5.'
+    dump(path,state)
+
+def apply(app, live):
+    platforms=' · '.join(v for v,k in [('iPhone','iPhone'),('iPad','iPhone'),('Mac','Mac')] if k in live)
+    require(platforms,'Empty release')
+    update_cards(app,platforms)
+    {'record-picker':record,'meal-picker':meal,'book-picker':book}[app](platforms)
+
+def new_platforms(app, previous, results):
+    # A missing response cannot revoke an already published platform.
+    confirmed=set(previous)
+    for platform,value in results.items():
+        if value and re.fullmatch(re.escape(APPS[app][2])+r'(?:\.\d+)?',value):
+            confirmed.add(platform)
+    return [p for p in PLATFORMS if p in confirmed]
+
+def refresh_dates():
+    paths=subprocess.check_output(['git','diff','--name-only','HEAD'],text=True,cwd=ROOT).splitlines()
+    urls={'https://recordpicker.app/'+f.removesuffix('index.html') for f in paths if f.endswith('.html')}
+    today=datetime.date.today().isoformat()
+    for name in ['sitemap.xml','sitemap-media.xml','sitemap-meal-picker.xml']:
+        p=ROOT/name
+        text=re.sub(r'(<loc>([^<]+)</loc>)(?:\s*<lastmod>[^<]+</lastmod>)?',
+                    lambda m:m[1]+'<lastmod>'+today+'</lastmod>' if m[2] in urls and name!='sitemap-meal-picker.xml' else m[0],p.read_text())
+        write(p,text)
+
+def emit(key,value):
+    print(key,value)
+    if os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'],'a') as f:print(key+'='+value,file=f)
+
+def main():
+    before=json.loads(STATE.read_text()) if STATE.exists() else {}
+    after=dict(before)
+    pending=[(app,p) for app in APPS for p in PLATFORMS if p not in before.get(app,[])]
+    responses={app:{} for app in APPS}
+    errors=[]
+    with concurrent.futures.ThreadPoolExecutor(3) as pool:
+        jobs={(app,p):pool.submit(fetch,app,p) for app,p in pending}
+        for (app,p),job in jobs.items():
+            try:
+                responses[app][p]=job.result()
+                print(app,p,responses[app][p] or 'initial listing without update history',url(app,p))
+            except Exception as e:
+                errors.append((app,p))
+                print('::warning::',app,p,type(e).__name__,str(e)[:120])
+    for app in APPS:
+        previous=before.get(app,[])
+        live=new_platforms(app,previous,responses[app])
+        if live!=previous:
+            apply(app,live)
+            after[app]=live
+    changed=after!=before
+    if changed:
+        refresh_dates()
+        dump(STATE,after)
+    # A later scheduled run can recover a cancelled deployment, even after a successful push.
+    publish=changed
+    if not changed and after:
+        try:
+            with urlopen('https://recordpicker.app/data/apple-rollout.json',timeout=25) as r:
+                public=json.load(r)
+            publish=public!=after
+        except Exception as e:
+            if getattr(e,'code',None)==404:publish=True
+            else:raise
+    emit('changed',str(changed).lower())
+    emit('publish',str(publish).lower())
+    if pending and len(errors)==len(pending):
+        raise SystemExit('All remaining Apple checks failed. No unverified release was announced.')
+
+if __name__=='__main__':main()
