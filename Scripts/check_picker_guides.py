@@ -64,7 +64,7 @@ def check():
                     for term in {'backup':['JSON'],'catalogue':['ISBN','CSV','BookBuddy'],'devices':['Apple Watch','iCloud']}.get(key,[]):
                         assert term in block, (path,key,term)
             if app=='meal-picker':
-                assert raw.count('id="included"')==1 and 'data-meal-catalogue="1.1"' in raw, path
+                assert raw.count('id="included"')==1 and 'data-meal-catalogue="1.2"' in raw, path
             elif 'BOOK PICKER · 1.1' in raw:
                 assert raw.count('id="import-11"')==1 and 'data-bp11' in raw, path
             else:

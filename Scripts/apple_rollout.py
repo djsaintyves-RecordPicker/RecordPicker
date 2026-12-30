@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 APPS = {
     'record-picker': ('6780422305', 'Yves-Durand.RecordPicker', '3.5'),
-    'meal-picker': ('6823270770', 'app.mealpicker.prototype', '1.1'),
+    'meal-picker': ('6823270770', 'app.mealpicker.prototype', '1.2'),
     'book-picker': ('6826948524', 'app.bookpicker.ios', '1.1'),
 }
 PLATFORMS = ('iPhone', 'Mac')
@@ -115,13 +115,26 @@ def update_cards(app, platforms):
         require(target in block and (full or badge in block), 'Missing card version '+locale)
         write(path,raw[:match.start()]+block+raw[match.end():])
 
+def meal_notes():
+    notes=json.loads(os.environ['MEAL12_COPY'])
+    require(isinstance(notes,dict) and set(notes)==set(COPY) and len(notes)==50,'Meal Picker locales')
+    for locale,line in notes.items():
+        require(isinstance(line,str) and all(t in line for t in ('30','15','Instagram','\n\n'))
+                and '<' not in line and len(line)>90,'Meal Picker copy '+locale)
+    return notes
+
 def meal(platforms):
     pages=sorted((ROOT/'meal-picker').glob('*.html'))
     require(len(pages)==51,'Meal Picker page coverage')
-    status='Meal Picker 1.1 · '+platforms
+    notes=meal_notes()
+    status='Meal Picker 1.2 · '+platforms
     for p in pages:
         s=p.read_text()
-        s,n=re.subn(r'(<p data-meal-catalogue="1\.1"(?: id="included")?><strong>).*?</strong>',lambda m:m[1]+'<bdi dir="ltr">'+status+'</bdi></strong>',s)
+        def render(match):
+            locale=p.stem.split('-',1)[1] if p.name!='index.html' else ('fr-FR' if 'recettes' in match[0] else 'en-GB')
+            copy=html.escape(notes[locale]).replace('\n\n','<br><br>')
+            return match[1]+'<strong><bdi dir="ltr">'+status+'</bdi></strong><br>'+copy+'</p>'
+        s,n=re.subn(r'(<p data-meal-catalogue="1\.2"(?: id="included")?>).*?</p>',render,s)
         require(n==(2 if p.name=='index.html' else 1),str(p))
         if platforms=='iPhone · iPad · Mac':
             s=s.replace('Dans la version 1.0.3, ajoutez vos propres plats pour lancer un tirage. Les deux farces fournies sont des préparations de base exclues des tirages.', 'Ajoutez vos propres plats aux recettes fournies. Les deux farces sont des préparations de base exclues des tirages.')
@@ -228,34 +241,36 @@ def new_platforms(app, previous, results):
             confirmed.add(platform)
     return [p for p in PLATFORMS if p in confirmed]
 
-def verified_11(app, results, raw):
+def verified_release(app, results, raw):
     """Use only the release attested by DEV. Apple groups iPad with iPhone."""
+    target=APPS[app][2]
+    count=24 if app=='meal-picker' else 20
     try:
         data=json.loads(raw)
         require(isinstance(data,dict) and data.get('app')==app and data.get('schema')==1,'Wrong approval')
         devices=data.get('devices')
         require(isinstance(devices,dict),'Missing devices')
     except (TypeError,ValueError):
-        print('::warning::',app,'1.1 DEV file unavailable')
+        print('::warning::',app,target,'DEV file unavailable')
         return {}
     accepted={}
     for platform,group in [('iPhone',('iPhone','iPad')),('Mac',('Mac',))]:
         builds=set()
         for device in group:
             d=devices.get(device)
-            if not isinstance(d,dict) or d.get('version')!='1.1' or d.get('reviewed')!=list(range(1,21)):
+            if not isinstance(d,dict) or d.get('version')!=target or d.get('reviewed')!=list(range(1,count+1)):
                 break
             if not isinstance(d.get('build'),str) or not re.fullmatch(r'[0-9]+(?:[.][0-9]+)*',d['build']):
                 break
             builds.add(d['build'])
         else:
             if len(builds)==1:
-                print(app,platform,'DEV ready 20/20')
-                if results.get(platform) in ('1.1','1.1.0'):
+                print(app,platform,'DEV ready',count)
+                if results.get(platform) in (target,target+'.0'):
                     accepted[platform]=results[platform]
                 continue
         print(app,platform,'DEV pending')
-        if results.get(platform) in ('1.1','1.1.0'):
+        if results.get(platform) in (target,target+'.0'):
             print('::warning::',app,platform,'Apple live, waiting for DEV review')
     return accepted
 
@@ -318,11 +333,18 @@ def main():
             continue
         if app=='book-picker' and not ready:
             continue
+        if app=='meal-picker' and before.get(app)!=list(PLATFORMS):
+            try:
+                meal_notes()
+                print('Meal Picker 1.2 notes verified for 50 locales')
+            except (KeyError,ValueError,TypeError):
+                print('::warning::Meal Picker 1.2 notes unavailable. Only Meal Picker is paused.')
+                continue
         previous=before.get(app,[])
         results=responses[app]
         if app in ('meal-picker','book-picker'):
-            key='MEAL11_DEV' if app=='meal-picker' else 'BOOK11_DEV'
-            results=verified_11(app,results,os.environ.get(key))
+            key='MEAL12_DEV' if app=='meal-picker' else 'BOOK11_DEV'
+            results=verified_release(app,results,os.environ.get(key))
         live=new_platforms(app,previous,results)
         if live!=previous:
             apply(app,live)

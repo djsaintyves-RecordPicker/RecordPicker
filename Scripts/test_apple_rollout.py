@@ -84,22 +84,24 @@ class DeviceReviews(TestCase):
         output=redirect_stdout(StringIO())
         output.__enter__()
         self.addCleanup(output.__exit__,None,None,None)
-        from apple_rollout import verified_11
+        from apple_rollout import verified_release
         for key in ('meal-picker','book-picker'):
+            version=APPS[key][2]
+            count=24 if key=='meal-picker' else 20
             devices={}
-            def verify(phone='1.1', mac='1.1'):
-                return verified_11(key,{'iPhone':phone,'Mac':mac},json.dumps(
+            def verify(phone=version, mac=version):
+                return verified_release(key,{'iPhone':phone,'Mac':mac},json.dumps(
                     dict(app=key,schema=1,devices=devices)))
-            approved=dict(version='1.1',build='12',reviewed=list(range(1,21)))
-            self.assertEqual(verified_11(key,{},None),{})
+            approved=dict(version=version,build='12',reviewed=list(range(1,count+1)))
+            self.assertEqual(verified_release(key,{},None),{})
             self.assertEqual(verify(),{})
             devices['iPhone']=approved
             devices['iPad']=dict(approved,build='13')
             devices['Mac']=dict(approved,reviewed=list(range(1,20)))
             self.assertEqual(verify(),{})
             devices['Mac']=dict(approved,build='15')
-            self.assertEqual(verify(),{'Mac':'1.1'})
+            self.assertEqual(verify(),{'Mac':version})
             devices['iPad']=approved
-            self.assertEqual(verify('1.0','1.2'),{})
-            self.assertEqual(verify('1.1',None),{'iPhone':'1.1'})
-            self.assertEqual(verify(),{'iPhone':'1.1','Mac':'1.1'})
+            self.assertEqual(verify('1.0','1.3'),{})
+            self.assertEqual(verify(version,None),{'iPhone':version})
+            self.assertEqual(verify(),{'iPhone':version,'Mac':version})

@@ -28,7 +28,8 @@ jobs:
       - name: Check public French listings for iPhone and Mac
         id: apple
         env:
-          MEAL11_DEV: ${{ secrets.MEAL11_DEV }}
+          MEAL12_DEV: ${{ secrets.MEAL12_DEV }}
+          MEAL12_COPY: ${{ secrets.MEAL12_COPY }}
           BOOK11_DEV: ${{ secrets.BOOK11_DEV }}
           RP36_GUIDES: ${{ secrets.RP36_GUIDES }}
           RP35_GUIDE: ${{ secrets.RP35_GUIDE }}
