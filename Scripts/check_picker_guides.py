@@ -29,8 +29,12 @@ def check_record(locales):
     assert len(paths)==50
     state=ROOT/'data/apple-rollout.json'
     live=json.loads(state.read_text()).get('record-picker',[]) if state.exists() else []
+    live36=json.loads(state.read_text()).get('record-picker-3.6',{}) if state.exists() else {}
     for path in paths:
         raw=path.read_text()
+        assert raw.count('id="rp-36"')==int(bool(live36)),path
+        ids=re.findall(r'data-rp36-use="([0-9]+)"',raw)
+        assert sorted(ids)==sorted(live36),path
         assert raw.count('id="rp-guide"')==1 and raw.count('data-rp-plans')==1,path
         for key,ids in RP_GROUPS.items():
             group=re.search(r'<details id="rp-'+key+r'" data-uses="([0-9 ]+)"[^>]*>(.*?)</details>',raw,re.S)

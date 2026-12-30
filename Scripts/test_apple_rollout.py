@@ -45,3 +45,34 @@ class BookRelease(TestCase):
                     self.assertEqual(page.count('data-bp11'),1)
                     self.assertIn('1.1 · '+platforms,page)
                     self.assertIn('text &amp;',page)
+
+class Record36Tests(TestCase):
+    def test_build_approval_and_publication_are_independent(self):
+        import record_36 as rp
+        import base64, gzip
+        from apple_rollout import COPY
+        notes={l:['Example copy number '+k for k in rp.IDS] for l in COPY}
+        data={'version':'3.6','app':'6780422305','notes':notes,'approved':{}}
+        encode=lambda:base64.b64encode(gzip.compress(json.dumps(data).encode())).decode()
+        raw='<div id="rp-35">existing</div><div id="rp-guide"></div>'
+        live={'iPhone':'3.6','Mac':'3.5'}
+        self.assertEqual(rp.confirmed(rp.unpack(encode(),COPY),{},live),{})
+        approval={'tier':'Pro','version':'3.6','build':'999'}
+        data['approved']={'25':{'iPhone':approval,'Mac':approval},'30':{'Mac':approval}}
+        pack=rp.unpack(encode(),COPY)
+        for version in ('3.5','3.60','3.6.1',None):
+            self.assertFalse(rp.confirmed(pack,{},dict(iPhone=version)))
+        first=rp.confirmed(pack,{},live)
+        self.assertEqual(first,{'25':{'iPhone':'Pro'}})
+        page=rp.render(raw,notes['fr-FR'],first)
+        self.assertNotIn('iPad',page)
+        self.assertNotIn('Mac',page)
+        self.assertNotIn('number 30',page)
+        both=rp.confirmed(pack,first,{'Mac':'3.6'})
+        self.assertEqual(both['25'],{'iPhone':'Pro','Mac':'Pro'})
+        full=rp.render(page,notes['fr-FR'],both)
+        self.assertEqual(full,rp.render(full,notes['fr-FR'],both))
+        self.assertIn('existing',full)
+        self.assertEqual(full.count('data-rp36-use'),2)
+        del notes['fr-FR']
+        with self.assertRaises(ValueError):rp.unpack(encode(),COPY)

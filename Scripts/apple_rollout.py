@@ -1,5 +1,6 @@
 """Publish only the three configured Apple releases. No ASC key or unpublished metadata."""
 from functools import lru_cache
+import record_36
 import concurrent.futures, datetime, html, json, os, re, subprocess, sys
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -40,6 +41,8 @@ def parse(raw, app, platform):
     label = latest['items'][0]['primarySubtitle']
     version = re.fullmatch(r'Version\s+([0-9]+\.[0-9]+(?:\.[0-9]+)?)', label)
     require(version, 'Unrecognised current release')
+    if app=='record-picker' and platform=='iPhone' and record_36.VERSION.fullmatch(version[1]):
+        require('pad' in data['appPlatforms'], 'Check iPad support for this release')
     return version[1]
 
 def fetch(app, platform):
@@ -259,7 +262,15 @@ def main():
         except (KeyError,ValueError,TypeError):
             ready=False
             print("::warning::Book Picker notes missing or invalid. Only Book Picker is paused.")
-    pending=[(app,p) for app in APPS for p in PLATFORMS if p not in before.get(app,[])]
+    pack36=None
+    try:
+        pack36=record_36.unpack(os.environ['RP36_GUIDES'],COPY)
+        count=sum(len(x) for x in pack36['approved'].values())
+        print('Record Picker 3.6: 50 locales verified, DEV approvals',count,'/18')
+    except (KeyError,ValueError,TypeError,OSError,EOFError):
+        print('::warning::Invalid Record Picker 3.6 package. Only 3.6 notes are paused.')
+    pending=[(app,p) for app in APPS for p in PLATFORMS if p not in before.get(app,[]) or
+             (app=='record-picker' and pack36 is not None)]
     responses={app:{} for app in APPS}
     errors=[]
     with concurrent.futures.ThreadPoolExecutor(3) as pool:
@@ -281,6 +292,16 @@ def main():
         if live!=previous:
             apply(app,live)
             after[app]=live
+    if pack36 is not None:
+        previous=before.get(record_36.KEY,{})
+        live=record_36.confirmed(pack36,previous,responses['record-picker'])
+        if live!=previous:
+            paths={l:card_path(l).parent.parent/'record-picker/guides/index.html' for l in COPY}
+            for path,content in record_36.prepare(pack36,live,paths).items():
+                write(path,content)
+            after[record_36.KEY]=live
+        if any(record_36.VERSION.fullmatch(v or '') for v in responses['record-picker'].values()) and not live:
+            print('::warning::3.6 is public but no matching DEV approval is available.')
     changed=after!=before
     if changed:
         refresh_dates()
