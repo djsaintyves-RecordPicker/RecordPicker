@@ -69,13 +69,20 @@ def update_cards(app, platforms):
         block=match[0]
         badge='<p data-apple-live="'+app+'">'+target+' · '+platforms+'</p>'
         block=re.sub(r'<p data-apple-live="[^"]+">.*?</p>', '',block)
+        if app=='book-picker' and not full:
+            other='Mac' if 'iPhone' in platforms else 'iPhone · iPad'
+            block=re.sub(r'<p data-book-release>.*?</p>',f'<p data-book-release>1.0.0 · {other}</p>',block)
+        if app=='record-picker' and not full:
+            ios='3.5' if 'iPhone' in platforms else '3.3'
+            mac='3.5' if 'Mac' in platforms else '3.3'
+            block=block.replace('iOS · 3.3 / Mac · 3.3',f'iOS · {ios} / Mac · {mac}')
         if app=='record-picker' and full:
             block,count=re.subn(r'<details[^>]*data-rp-ios-update="[^"]+".*?</details>',
                 '<details class="project-update" data-rp-ios-update="3.5"><summary>3.5 · iPhone / iPad / Mac</summary><p class="release-note"><strong>Record Picker 3.5</strong> · '+html.escape(line)+'</p></details>',block,flags=re.S)
             require(count==1,'RP card '+locale)
             block=re.sub(r'(<p class="availability windows-public-version">).*?</p>',r'\g<1>iOS · 3.5 / Mac · 3.5</p>',block)
         elif app=='book-picker' and full:
-            block=block.replace('data-book-release>1.0.0','data-book-release>1.1')
+            block=re.sub(r'<p data-book-release>.*?</p>', '<p data-book-release>1.1 · iPhone · iPad · Mac · App Store</p>',block)
         else:
             block=block.replace('<div class="unified-meta">','<div class="unified-meta">'+badge,1)
         require(target in block and (full or badge in block), 'Missing card version '+locale)
