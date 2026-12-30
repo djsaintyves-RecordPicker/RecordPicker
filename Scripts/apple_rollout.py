@@ -41,7 +41,7 @@ def parse(raw, app, platform):
     label = latest['items'][0]['primarySubtitle']
     version = re.fullmatch(r'Version\s+([0-9]+\.[0-9]+(?:\.[0-9]+)?)', label)
     require(version, 'Unrecognised current release')
-    if app=='record-picker' and platform=='iPhone' and record_36.VERSION.fullmatch(version[1]):
+    if platform=='iPhone' and (app!='record-picker' or record_36.VERSION.fullmatch(version[1])):
         require('pad' in data['appPlatforms'], 'Check iPad support for this release')
     return version[1]
 
@@ -228,6 +228,37 @@ def new_platforms(app, previous, results):
             confirmed.add(platform)
     return [p for p in PLATFORMS if p in confirmed]
 
+def verified_11(app, results, raw):
+    """Use only the release attested by DEV. Apple groups iPad with iPhone."""
+    try:
+        data=json.loads(raw)
+        require(isinstance(data,dict) and data.get('app')==app and data.get('schema')==1,'Wrong approval')
+        devices=data.get('devices')
+        require(isinstance(devices,dict),'Missing devices')
+    except (TypeError,ValueError):
+        print('::warning::',app,'1.1 DEV file unavailable')
+        return {}
+    accepted={}
+    for platform,group in [('iPhone',('iPhone','iPad')),('Mac',('Mac',))]:
+        builds=set()
+        for device in group:
+            d=devices.get(device)
+            if not isinstance(d,dict) or d.get('version')!='1.1' or d.get('reviewed')!=list(range(1,21)):
+                break
+            if not isinstance(d.get('build'),str) or not re.fullmatch(r'[0-9]+(?:[.][0-9]+)*',d['build']):
+                break
+            builds.add(d['build'])
+        else:
+            if len(builds)==1:
+                print(app,platform,'DEV ready 20/20')
+                if results.get(platform) in ('1.1','1.1.0'):
+                    accepted[platform]=results[platform]
+                continue
+        print(app,platform,'DEV pending')
+        if results.get(platform) in ('1.1','1.1.0'):
+            print('::warning::',app,platform,'Apple live, waiting for DEV review')
+    return accepted
+
 def refresh_dates():
     paths=subprocess.check_output(['git','diff','--name-only','HEAD'],text=True,cwd=ROOT).splitlines()
     urls={'https://recordpicker.app/'+f.removesuffix('index.html') for f in paths if f.endswith('.html')}
@@ -288,7 +319,11 @@ def main():
         if app=='book-picker' and not ready:
             continue
         previous=before.get(app,[])
-        live=new_platforms(app,previous,responses[app])
+        results=responses[app]
+        if app in ('meal-picker','book-picker'):
+            key='MEAL11_DEV' if app=='meal-picker' else 'BOOK11_DEV'
+            results=verified_11(app,results,os.environ.get(key))
+        live=new_platforms(app,previous,results)
         if live!=previous:
             apply(app,live)
             after[app]=live

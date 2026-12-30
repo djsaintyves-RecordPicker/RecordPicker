@@ -6,7 +6,7 @@ class ReleaseTests(TestCase):
     def listing(self, key, platform, version, offer='Obtenir'):
         identifier,bundle,_=APPS[key]
         payload={'intent':{'storefront':'fr','id':identifier},'data':{
-          'appPlatforms':['phone','mac'],
+          'appPlatforms':['phone','pad','mac'],
           'webNavigation':{'platforms':[{'isActive':True,'action':{'title':platform}}]},
           'lockup':{'offerDisplayProperties':{'adamId':identifier,'bundleId':bundle,'titles':{'standard':offer}}},
           'shelfMapping':{'mostRecentVersion':{'items':[{'primarySubtitle':'Version '+version}]}}}}
@@ -76,3 +76,30 @@ class Record36Tests(TestCase):
         self.assertEqual(full.count('data-rp36-use'),2)
         del notes['fr-FR']
         with self.assertRaises(ValueError):rp.unpack(encode(),COPY)
+
+class DeviceReviews(TestCase):
+    def test_separate_releases(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        output=redirect_stdout(StringIO())
+        output.__enter__()
+        self.addCleanup(output.__exit__,None,None,None)
+        from apple_rollout import verified_11
+        for key in ('meal-picker','book-picker'):
+            devices={}
+            def verify(phone='1.1', mac='1.1'):
+                return verified_11(key,{'iPhone':phone,'Mac':mac},json.dumps(
+                    dict(app=key,schema=1,devices=devices)))
+            approved=dict(version='1.1',build='12',reviewed=list(range(1,21)))
+            self.assertEqual(verified_11(key,{},None),{})
+            self.assertEqual(verify(),{})
+            devices['iPhone']=approved
+            devices['iPad']=dict(approved,build='13')
+            devices['Mac']=dict(approved,reviewed=list(range(1,20)))
+            self.assertEqual(verify(),{})
+            devices['Mac']=dict(approved,build='15')
+            self.assertEqual(verify(),{'Mac':'1.1'})
+            devices['iPad']=approved
+            self.assertEqual(verify('1.0','1.2'),{})
+            self.assertEqual(verify('1.1',None),{'iPhone':'1.1'})
+            self.assertEqual(verify(),{'iPhone':'1.1','Mac':'1.1'})
