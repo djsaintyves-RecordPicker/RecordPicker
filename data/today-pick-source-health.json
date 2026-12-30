@@ -3,7 +3,7 @@
   "contributingSources": 10,
   "editorialSourceGatePassed": true,
   "effectiveContributingSources": 8,
-  "generatedAt": "2026-12-29T19:39:43Z",
+  "generatedAt": "2026-12-30T00:37:21Z",
   "primaryEditorialDomains": [
     "bbc.co.uk",
     "consequence.net",
@@ -15,7 +15,7 @@
     "themusicuniverse.com",
     "thequietus.com"
   ],
-  "reachableSources": 46,
+  "reachableSources": 48,
   "requiredContributingSources": 6,
   "sources": {
     "Attack Magazine": {
@@ -97,10 +97,9 @@
       "url": "https://www.jazzmagazine.com/feed/"
     },
     "Jazz Views": {
-      "downloadedArticles": 0,
-      "error": "https://www.jazzviews.net/feed: unexpected HTTP status",
+      "downloadedArticles": 8,
       "resolvedEvents": 0,
-      "status": "failed",
+      "status": "ok",
       "url": "https://www.jazzviews.net/feed"
     },
     "Jazz thing": {
@@ -182,10 +181,9 @@
       "url": "https://pitchfork.com/rss/news/"
     },
     "RFI Musique": {
-      "downloadedArticles": 0,
-      "error": "HTTP Error 403: Forbidden",
+      "downloadedArticles": 30,
       "resolvedEvents": 0,
-      "status": "failed",
+      "status": "ok",
       "url": "https://www.rfi.fr/fr/musique/rss"
     },
     "Rockdelux": {
@@ -231,7 +229,7 @@
       "url": "https://slippedisc.com/feed/"
     },
     "Soompi Music": {
-      "downloadedArticles": 37,
+      "downloadedArticles": 36,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.soompi.com/category/music/feed"
@@ -279,7 +277,7 @@
       "url": "https://www.thewire.co.uk/rss"
     },
     "Tsugi": {
-      "downloadedArticles": 19,
+      "downloadedArticles": 20,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.tsugi.fr/feed/"
