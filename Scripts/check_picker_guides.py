@@ -18,9 +18,33 @@ def route(app, locale):
         locale = {'fr':'fr-FR','en':'en-GB'}[lang]
     return ROOT/app/f'about-{locale}.html'
 
+RP_GROUPS={'picks':[1,2,3], 'journey':[4,5], 'pressing':[6,7,8], 'discogs':[9,10,11],
+           'catalogue':[12,13], 'listen':[14,17,19], 'backup':[15,16,18], 'access':[20]}
+
+def record_guide(locale):
+    return ROOT / {'fr-FR':'fr','en-US':''}.get(locale,locale.lower()) / 'record-picker/guides/index.html'
+
+def check_record(locales):
+    paths={record_guide(l) for l in locales}
+    assert len(paths)==50
+    state=ROOT/'data/apple-rollout.json'
+    live=json.loads(state.read_text()).get('record-picker',[]) if state.exists() else []
+    for path in paths:
+        raw=path.read_text()
+        assert raw.count('id="rp-guide"')==1 and raw.count('data-rp-plans')==1,path
+        for key,ids in RP_GROUPS.items():
+            group=re.search(r'<details id="rp-'+key+r'" data-uses="([0-9 ]+)"[^>]*>(.*?)</details>',raw,re.S)
+            assert group and list(map(int,group[1].split()))==ids and len(group[2])>65,(path,key)
+        assert raw.count('id="rp-35"')==int(bool(live)), path
+        if live:
+            for ids in ['21','22','23 24']:
+                assert raw.count('data-rp-use="'+ids+'"')==1,path
+    print('Record Picker 50 guides verified')
+
 def check():
     locales = json.loads((ROOT/'data/apple-launch-copy.json').read_text())
     assert len(locales)==50
+    check_record(locales)
     for app, groups in GROUPS.items():
         paths = {route(app,loc) for loc in locales}
         assert len(paths)==46

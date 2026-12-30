@@ -143,6 +143,37 @@ def book(platforms):
             require('"softwareVersion": "1.1"' in s,str(p))
         write(p,s)
 
+@lru_cache(maxsize=1)
+def record_copy(raw):
+    import base64, gzip
+    notes=json.loads(gzip.decompress(base64.b64decode(raw.strip(),validate=True)))
+    require(isinstance(notes,dict) and set(notes)==set(COPY) and len(notes)==50,'Record Picker locales')
+    for locale,parts in notes.items():
+        require(isinstance(parts,list) and len(parts)==5 and all(isinstance(s,str) and s.strip() and '<' not in s for s in parts)
+                and 'Discogs' in parts[0] and 'Pro' in parts[2], 'Record Picker copy '+locale)
+    return notes
+
+def record_guides(platforms):
+    full=platforms=='iPhone · iPad · Mac'
+    for locale,parts in record_copy(os.environ['RP35_GUIDE']).items():
+        path=card_path(locale).parent.parent/'record-picker/guides/index.html'
+        s=path.read_text()
+        anchor='<div id="rp-guide"'
+        require(s.count(anchor)==1,'Guide '+locale)
+        lines=[html.escape(x) for x in parts]
+        heading='<h2><bdi dir="ltr">Record Picker 3.5 · '+platforms+'</bdi></h2>'
+        notice='<div id="rp-35" data-live-rp35>'+heading
+        for key,text in zip(['21','22','23 24'],lines[:3]):
+            notice+='<p data-rp-use="'+key+'">'+text+'</p>'
+        notice+='</div>'
+        s=re.sub(r'<div id="rp-35" data-live-rp35>.*?</div>', '',s,flags=re.S)
+        s=s.replace(anchor,notice+anchor)
+        if full:
+            plans='<p data-rp-plans><strong>Free</strong> · '+lines[3]+'<br><strong>Pro</strong> · '+lines[4]+'</p>'
+            s,n=re.subn(r'<p data-rp-plans>.*?</p>',lambda _:plans,s,flags=re.S)
+            require(n==1,'Plans '+locale)
+        write(path,s)
+
 def record(platforms):
     full=platforms=='iPhone · iPad · Mac'
     # Keep historical screenshots, their captions, and the Windows release unchanged.
@@ -164,14 +195,8 @@ def record(platforms):
             s=s.replace('"softwareVersion":"3.3"','"softwareVersion":"3.5"').replace('data-release-version="3.3"','data-release-version="3.5"')
             s=re.sub(r'<(?:span id="site-footer-version"|span class="v"|p class="(?:kicker|release-platform-summary)"|h2 id="release33-title")>[^<]*</(?:span|p|h2)>',lambda m:m[0].replace('3.3','3.5'),s)
         write(p,s)
+    record_guides(platforms)
     if not full:return
-    for l,note in COPY.items():
-        p=card_path(l).parent.parent/'record-picker/guides/index.html'
-        s=p.read_text()
-        require('<h1' in s,str(p))
-        if 'data-live-rp35' not in s:
-            s=s.replace('</h1>','</h1><p data-live-rp35><strong>Record Picker 3.5</strong> · '+html.escape(note)+'</p>',1)
-        write(p,s)
     path=ROOT/'data/release-state.json'
     state=json.loads(path.read_text())
     for name in ('current_release','next_release'):
@@ -218,6 +243,14 @@ def emit(key,value):
 def main():
     before=json.loads(STATE.read_text()) if STATE.exists() else {}
     after=dict(before)
+    record_ready=True
+    if before.get('record-picker')!=list(PLATFORMS):
+        try:
+            record_copy(os.environ['RP35_GUIDE'])
+            print("Record Picker notes verified for 50 locales")
+        except (KeyError,ValueError,TypeError,OSError,EOFError):
+            record_ready=False
+            print("::warning::Record Picker notes missing or invalid. Only Record Picker is paused.")
     ready=True
     if before.get('book-picker')!=list(PLATFORMS):
         try:
@@ -239,6 +272,8 @@ def main():
                 errors.append((app,p))
                 print('::warning::',app,p,type(e).__name__,str(e)[:120])
     for app in APPS:
+        if app=='record-picker' and not record_ready:
+            continue
         if app=='book-picker' and not ready:
             continue
         previous=before.get(app,[])

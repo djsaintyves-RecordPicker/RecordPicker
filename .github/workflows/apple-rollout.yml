@@ -28,6 +28,7 @@ jobs:
       - name: Check public French listings for iPhone and Mac
         id: apple
         env:
+          RP35_GUIDE: ${{ secrets.RP35_GUIDE }}
           BOOK_PICKER_11_COPY: ${{ secrets.BOOK_PICKER_11_COPY }}
         run: |
           PYTHONPATH=Scripts python3 -m unittest Scripts/test_apple_rollout.py
