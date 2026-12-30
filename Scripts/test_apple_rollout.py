@@ -27,3 +27,21 @@ class ReleaseTests(TestCase):
         for raw,key,platform in [(listing,'book-picker','Mac'),(listing,'meal-picker','iPhone'),
                  ('','meal-picker','Mac'),(listing.replace('Obtenir','Précommander'),'meal-picker','Mac')]:
             with self.assertRaises(ValueError):parse(raw,key,platform)
+
+class BookRelease(TestCase):
+    def test_book_copy_and_staged_publication(self):
+        from apple_rollout import COPY, book_notes, book_notice
+        from unittest.mock import patch
+        notes={locale:'JSON CSV ISBN '+('text & ' * 18) for locale in COPY}
+        with self.assertRaises(ValueError):
+            book_notes(json.dumps(dict(notes, **{'fr-CA':'different '+notes['fr-FR']})))
+        with self.assertRaises(ValueError):
+            book_notes(json.dumps({}))
+        with patch.dict('os.environ',{'BOOK_PICKER_11_COPY':json.dumps(notes)}):
+            for card in (False,True):
+                page='head'
+                for platforms in ('Mac','iPhone · iPad · Mac','iPhone · iPad · Mac'):
+                    page=book_notice(page,'head','fr-FR',platforms,card)
+                    self.assertEqual(page.count('data-bp11'),1)
+                    self.assertIn('1.1 · '+platforms,page)
+                    self.assertIn('text &amp;',page)

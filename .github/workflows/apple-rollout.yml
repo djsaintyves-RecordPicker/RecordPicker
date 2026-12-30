@@ -27,6 +27,8 @@ jobs:
           ref: main
       - name: Check public French listings for iPhone and Mac
         id: apple
+        env:
+          BOOK_PICKER_11_COPY: ${{ secrets.BOOK_PICKER_11_COPY }}
         run: |
           PYTHONPATH=Scripts python3 -m unittest Scripts/test_apple_rollout.py
           python3 Scripts/apple_rollout.py

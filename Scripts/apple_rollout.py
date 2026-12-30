@@ -1,4 +1,5 @@
 """Publish only the three configured Apple releases. No ASC key or unpublished metadata."""
+from functools import lru_cache
 import concurrent.futures, datetime, html, json, os, re, subprocess, sys
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -57,6 +58,27 @@ def dump(path, value):
 def card_path(locale):
     return ROOT / {'fr-FR':'fr','en-US':''}.get(locale,locale.lower()) / 'apps/index.html'
 
+@lru_cache(maxsize=1)
+def book_notes(raw):
+    notes=json.loads(raw)
+    require(isinstance(notes,dict) and set(notes)==set(COPY) and len(notes)==50,'Book Picker locales')
+    for locale,line in notes.items():
+        require(isinstance(line,str) and all(t in line for t in ('JSON','CSV','ISBN'))
+                and '<' not in line and len(line)>90,'Book Picker copy '+locale)
+        if locale.startswith(('fr-','en-')):
+            require(line==notes['fr-FR' if locale.startswith('fr-') else 'en-GB'],'Shared Book Picker page '+locale)
+    return notes
+
+def book_notice(content, anchor, locale, platforms, card=False):
+    tag='details' if card else 'p'
+    content=re.sub(f'<{tag} data-bp11="">.*?</{tag}>', '',content,flags=re.S)
+    label='<bdi dir="ltr">Book Picker 1.1 · '+platforms+'</bdi>'
+    line=html.escape(book_notes(os.environ['BOOK_PICKER_11_COPY'])[locale])
+    notice=('<details data-bp11=""><summary>'+label+'</summary><p>'+line+'</p></details>' if card
+            else '<p data-bp11=""><strong>'+label+'</strong><br>'+line+'</p>')
+    require(content.count(anchor)==1,'Book Picker placement '+locale)
+    return content.replace(anchor,anchor+notice,1)
+
 def update_cards(app, platforms):
     require(len(COPY)==50, 'Unexpected catalogue')
     target=APPS[app][2]
@@ -85,6 +107,8 @@ def update_cards(app, platforms):
             block=re.sub(r'<p data-book-release>.*?</p>', '<p data-book-release>1.1 · iPhone · iPad · Mac · App Store</p>',block)
         else:
             block=block.replace('<div class="unified-meta">','<div class="unified-meta">'+badge,1)
+        if app=='book-picker':
+            block=book_notice(block,'<div class="unified-meta">',locale,platforms,True)
         require(target in block and (full or badge in block), 'Missing card version '+locale)
         write(path,raw[:match.start()]+block+raw[match.end():])
 
@@ -111,6 +135,8 @@ def book(platforms):
         s=p.read_text()
         s,n=re.subn('BOOK PICKER · [^<]+','BOOK PICKER · 1.1 · '+platforms,s)
         require(n==1,str(p))
+        locale={'fr':'fr-FR','en':'en-GB'}.get(p.parent.name,p.stem.removeprefix('about-'))
+        s=book_notice(s,'</h1>',locale,platforms)
         if platforms=='iPhone · iPad · Mac':
             s=s.replace('"softwareVersion": "1.0.0"','"softwareVersion": "1.1"')
             require('"softwareVersion": "1.1"' in s,str(p))
@@ -177,7 +203,7 @@ def refresh_dates():
     paths=subprocess.check_output(['git','diff','--name-only','HEAD'],text=True,cwd=ROOT).splitlines()
     urls={'https://recordpicker.app/'+f.removesuffix('index.html') for f in paths if f.endswith('.html')}
     today=datetime.date.today().isoformat()
-    for name in ['sitemap.xml','sitemap-media.xml','sitemap-meal-picker.xml']:
+    for name in ['sitemap.xml','sitemap-media.xml','sitemap-book-picker.xml','sitemap-meal-picker.xml']:
         p=ROOT/name
         text=re.sub(r'(<loc>([^<]+)</loc>)(?:\s*<lastmod>[^<]+</lastmod>)?',
                     lambda m:m[1]+'<lastmod>'+today+'</lastmod>' if m[2] in urls and name!='sitemap-meal-picker.xml' else m[0],p.read_text())
@@ -191,6 +217,14 @@ def emit(key,value):
 def main():
     before=json.loads(STATE.read_text()) if STATE.exists() else {}
     after=dict(before)
+    ready=True
+    if before.get('book-picker')!=list(PLATFORMS):
+        try:
+            book_notes(os.environ['BOOK_PICKER_11_COPY'])
+            print("Book Picker notes verified for 50 locales")
+        except (KeyError,ValueError,TypeError):
+            ready=False
+            print("::warning::Book Picker notes missing or invalid. Only Book Picker is paused.")
     pending=[(app,p) for app in APPS for p in PLATFORMS if p not in before.get(app,[])]
     responses={app:{} for app in APPS}
     errors=[]
@@ -204,6 +238,8 @@ def main():
                 errors.append((app,p))
                 print('::warning::',app,p,type(e).__name__,str(e)[:120])
     for app in APPS:
+        if app=='book-picker' and not ready:
+            continue
         previous=before.get(app,[])
         live=new_platforms(app,previous,responses[app])
         if live!=previous:
