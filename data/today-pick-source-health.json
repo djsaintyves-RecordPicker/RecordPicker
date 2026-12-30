@@ -3,7 +3,7 @@
   "contributingSources": 9,
   "editorialSourceGatePassed": true,
   "effectiveContributingSources": 8,
-  "generatedAt": "2026-12-30T08:13:38Z",
+  "generatedAt": "2026-12-30T12:25:47Z",
   "primaryEditorialDomains": [
     "bbc.co.uk",
     "consequence.net",
@@ -18,7 +18,7 @@
   "requiredContributingSources": 6,
   "sources": {
     "Attack Magazine": {
-      "downloadedArticles": 7,
+      "downloadedArticles": 6,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.attackmagazine.com/feed/"
@@ -48,9 +48,9 @@
       "url": "https://www.brooklynvegan.com/feed/"
     },
     "Clash": {
-      "downloadedArticles": 10,
+      "downloadedArticles": 0,
       "resolvedEvents": 0,
-      "status": "ok",
+      "status": "noRecentArticles",
       "url": "https://www.clashmusic.com/feed/"
     },
     "Consequence": {
@@ -72,7 +72,7 @@
       "url": "https://electronicgroove.com/feed/"
     },
     "France Musique": {
-      "downloadedArticles": 19,
+      "downloadedArticles": 17,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.radiofrance.fr/francemusique/rss"
@@ -90,7 +90,7 @@
       "url": "https://jazziz.com/feed/"
     },
     "Jazz Magazine": {
-      "downloadedArticles": 4,
+      "downloadedArticles": 3,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.jazzmagazine.com/feed/"
@@ -108,7 +108,7 @@
       "url": "https://www.jazzthing.de/feed/"
     },
     "Jenesaispop": {
-      "downloadedArticles": 9,
+      "downloadedArticles": 10,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://jenesaispop.com/feed/"
@@ -174,8 +174,8 @@
       "url": "https://operawire.com/feed/"
     },
     "Pitchfork News": {
-      "downloadedArticles": 30,
-      "resolvedEvents": 4,
+      "downloadedArticles": 29,
+      "resolvedEvents": 3,
       "status": "ok",
       "url": "https://pitchfork.com/rss/news/"
     },
@@ -264,7 +264,7 @@
       "url": "https://themusicuniverse.com/feed/"
     },
     "The Quietus": {
-      "downloadedArticles": 20,
+      "downloadedArticles": 19,
       "resolvedEvents": 1,
       "status": "ok",
       "url": "https://thequietus.com/feed/"
@@ -276,7 +276,7 @@
       "url": "https://www.thewire.co.uk/rss"
     },
     "Tsugi": {
-      "downloadedArticles": 20,
+      "downloadedArticles": 19,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.tsugi.fr/feed/"
