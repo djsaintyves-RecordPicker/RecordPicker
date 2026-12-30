@@ -26,7 +26,7 @@
     "pt-br": "dc8010eea01847dd9844501c09c19f316174b431d1c5b9f503d73a88cf7e3157",
     "pt-pt": "e3d0f299fb89d24d41cd1f26162e047fb8f3abc420fb3b75a0758b8b05e765a9",
     "ru": "77eaca51fd4bd86f67cc9b460dbaa2f4aefa83d13f9993b579043daa15b8944b",
-    "shared": "be27fc32af75dc7cff239c79df559b0249c9143057ba5ec3acf6910916225a20",
+    "shared": "9b565620ceb25ec6d23d87e8bac3438e193da877dafe6da93811eec213e08db1",
     "sv": "975ba8828204a6cacd9c650c500fa6e672ffac488cb7173003ffe05a27ba1125",
     "th": "e99efff5649bd6513936d352f1adb47e198250cd664862c8e1939deec25b0bb9",
     "tr": "e432199c890a6d2ba7248a7f31199a911075a39e799fa4442a856b0f87636cef",
@@ -36,6 +36,6 @@
   },
   "locale_group_count": 33,
   "page_count": 1096,
-  "review_reason": "Reviewed French and English homepages for music news, label photos, iCloud, Apple Watch and streaming. Preserved 3.5 preview.",
+  "review_reason": "Add localized Record Picker support and direct contact in 18 existing guides for Apple customers",
   "schema": 1
 }
