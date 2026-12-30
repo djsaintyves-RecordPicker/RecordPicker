@@ -92,16 +92,44 @@ class DeviceReviews(TestCase):
             def verify(phone=version, mac=version):
                 return verified_release(key,{'iPhone':phone,'Mac':mac},json.dumps(
                     dict(app=key,schema=1,devices=devices)))
-            approved=dict(version=version,build='12',reviewed=list(range(1,count+1)))
+            approved=dict(version=version,build='335',reviewed=list(range(1,count+1)))
             self.assertEqual(verified_release(key,{},None),{})
             self.assertEqual(verify(),{})
             devices['iPhone']=approved
             devices['iPad']=dict(approved,build='13')
             devices['Mac']=dict(approved,reviewed=list(range(1,20)))
             self.assertEqual(verify(),{})
-            devices['Mac']=dict(approved,build='15')
+            devices['Mac']=approved
             self.assertEqual(verify(),{'Mac':version})
             devices['iPad']=approved
             self.assertEqual(verify('1.0','1.3'),{})
             self.assertEqual(verify(version,None),{'iPhone':version})
             self.assertEqual(verify(),{'iPhone':version,'Mac':version})
+
+    def test_catalogue_and_import_are_independent(self):
+        import apple_rollout as ar
+        from unittest.mock import patch
+        from contextlib import redirect_stdout
+        from io import StringIO
+        app='meal-picker'
+        notes={l:s+'\n\nInstagram '+'test '*25 for l,s in ar.MEAL_CATALOGUE.items()}
+        devices={}
+        approved=dict(version='1.2',build='335',reviewed=list(range(1,25)))
+        state={}
+        with patch.object(ar,'apply') as render, redirect_stdout(StringIO()):
+            def step(phone,mac):
+                env=dict(MEAL12_COPY=json.dumps(notes),MEAL12_DEV=json.dumps(dict(app=app,schema=1,devices=devices)))
+                with patch.dict(ar.os.environ,env):
+                    ar.rollout_meal(dict(state),state,dict(iPhone=phone,Mac=mac))
+            step('1.1','1.3')
+            render.assert_not_called()
+            step('1.2','1.0.3')
+            render.assert_called_once_with(app,['iPhone'],[])
+            devices.update(iPhone=approved,iPad=approved,Mac=dict(approved,build='334'))
+            step('1.2','1.2')
+            render.assert_called_with(app,['iPhone','Mac'],['iPhone'])
+            devices['Mac']=approved
+            step(None,'1.2')
+            render.assert_called_with(app,['iPhone','Mac'],['iPhone','Mac'])
+            step('1.2','1.2')
+            self.assertEqual(render.call_count,3)

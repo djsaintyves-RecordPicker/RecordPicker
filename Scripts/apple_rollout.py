@@ -115,24 +115,37 @@ def update_cards(app, platforms):
         require(target in block and (full or badge in block), 'Missing card version '+locale)
         write(path,raw[:match.start()]+block+raw[match.end():])
 
+MEAL_IMPORT='meal-picker-import-1.2'
+MEAL_CATALOGUE=json.loads((ROOT/'data/meal-12-catalogue.json').read_text())
+
 def meal_notes():
     notes=json.loads(os.environ['MEAL12_COPY'])
     require(isinstance(notes,dict) and set(notes)==set(COPY) and len(notes)==50,'Meal Picker locales')
     for locale,line in notes.items():
         require(isinstance(line,str) and all(t in line for t in ('30','15','Instagram','\n\n'))
-                and '<' not in line and len(line)>90,'Meal Picker copy '+locale)
+                and line.split('\n\n')[0]==MEAL_CATALOGUE[locale] and '<' not in line and len(line)>90,'Meal Picker copy '+locale)
     return notes
 
-def meal(platforms):
+def meal(platforms, imports=''):
     pages=sorted((ROOT/'meal-picker').glob('*.html'))
     require(len(pages)==51,'Meal Picker page coverage')
-    notes=meal_notes()
+    require(set(MEAL_CATALOGUE)==set(COPY) and len(COPY)==50,'Meal Picker catalogue')
+    notes=meal_notes() if imports else {}
+    # When the private copy is unavailable, preserve only previously published text.
     status='Meal Picker 1.2 · '+platforms
     for p in pages:
         s=p.read_text()
+        locales=iter(['fr-FR','en-GB'] if p.name=='index.html' else [p.stem.split('-',1)[1]])
         def render(match):
-            locale=p.stem.split('-',1)[1] if p.name!='index.html' else ('fr-FR' if 'recettes' in match[0] else 'en-GB')
-            copy=html.escape(notes[locale]).replace('\n\n','<br><br>')
+            locale=next(locales)
+            copy=html.escape(MEAL_CATALOGUE[locale])
+            if imports is None:
+                marker='<br><br><bdi data-meal-import '
+                if marker in match[0]:
+                    copy+=marker+match[0].split(marker,1)[1][:-4]
+            elif imports:
+                copy+='<br><br><bdi data-meal-import dir="ltr">'+imports+'</bdi><br>'
+                copy+=html.escape(notes[locale].split('\n\n',1)[1])
             return match[1]+'<strong><bdi dir="ltr">'+status+'</bdi></strong><br>'+copy+'</p>'
         s,n=re.subn(r'(<p data-meal-catalogue="1\.2"(?: id="included")?>).*?</p>',render,s)
         require(n==(2 if p.name=='index.html' else 1),str(p))
@@ -227,11 +240,43 @@ def record(platforms):
     for oskey in ('ios','mac'):v[oskey+'_note']='Apple France public product page confirmed 3.5.'
     dump(path,state)
 
-def apply(app, live):
-    platforms=' · '.join(v for v,k in [('iPhone','iPhone'),('iPad','iPhone'),('Mac','Mac')] if k in live)
+def platform_names(live):
+    return ' · '.join(v for v,k in [('iPhone','iPhone'),('iPad','iPhone'),('Mac','Mac')] if k in live)
+
+def apply(app, live, imports=()):
+    platforms=platform_names(live)
     require(platforms,'Empty release')
     update_cards(app,platforms)
-    {'record-picker':record,'meal-picker':meal,'book-picker':book}[app](platforms)
+    if app=='meal-picker':
+        require(set(imports or ())<=set(live),'Import without release')
+        meal(platforms, None if imports is None else platform_names(imports))
+    else:
+        {'record-picker':record,'book-picker':book}[app](platforms)
+
+def rollout_meal(before,after,results):
+    app='meal-picker'
+    prior=before.get(app,[])
+    previous=before.get(MEAL_IMPORT,[])
+    public={p:v for p,v in results.items() if v in ('1.2','1.2.0')}
+    live=new_platforms(app,prior,public)
+    imports=previous
+    try:
+        meal_notes()
+        print('Meal Picker 1.2 notes verified for 50 locales')
+    except (KeyError,ValueError,TypeError):
+        print('::warning::Meal Picker import notes unavailable')
+        if live!=prior:
+            apply(app,live,None)
+            after[app]=live
+        return
+    else:
+        reviewed=verified_release(app,public,os.environ.get('MEAL12_DEV'))
+        imports=new_platforms(app,previous,reviewed)
+    if live!=prior or imports!=previous:
+        apply(app,live,imports)
+        after[app]=live
+        if imports:
+            after[MEAL_IMPORT]=imports
 
 def new_platforms(app, previous, results):
     # A missing response cannot revoke an already published platform.
@@ -262,6 +307,8 @@ def verified_release(app, results, raw):
                 break
             if not isinstance(d.get('build'),str) or not re.fullmatch(r'[0-9]+(?:[.][0-9]+)*',d['build']):
                 break
+            if app=='meal-picker' and d['build']!='335':
+                break
             builds.add(d['build'])
         else:
             if len(builds)==1:
@@ -271,7 +318,8 @@ def verified_release(app, results, raw):
                 continue
         print(app,platform,'DEV pending')
         if results.get(platform) in (target,target+'.0'):
-            print('::warning::',app,platform,'Apple live, waiting for DEV review')
+            print('::warning::',app,platform,'Apple live, waiting for DEV review of',
+                  'import instructions' if app=='meal-picker' else 'release notes')
     return accepted
 
 def refresh_dates():
@@ -316,6 +364,7 @@ def main():
     except (KeyError,ValueError,TypeError,OSError,EOFError):
         print('::warning::Invalid Record Picker 3.6 package. Only 3.6 notes are paused.')
     pending=[(app,p) for app in APPS for p in PLATFORMS if p not in before.get(app,[]) or
+             (app=='meal-picker' and p not in before.get(MEAL_IMPORT,[])) or
              (app=='record-picker' and pack36 is not None)]
     responses={app:{} for app in APPS}
     errors=[]
@@ -333,18 +382,13 @@ def main():
             continue
         if app=='book-picker' and not ready:
             continue
-        if app=='meal-picker' and before.get(app)!=list(PLATFORMS):
-            try:
-                meal_notes()
-                print('Meal Picker 1.2 notes verified for 50 locales')
-            except (KeyError,ValueError,TypeError):
-                print('::warning::Meal Picker 1.2 notes unavailable. Only Meal Picker is paused.')
-                continue
+        if app=='meal-picker':
+            rollout_meal(before,after,responses[app])
+            continue
         previous=before.get(app,[])
         results=responses[app]
-        if app in ('meal-picker','book-picker'):
-            key='MEAL12_DEV' if app=='meal-picker' else 'BOOK11_DEV'
-            results=verified_release(app,results,os.environ.get(key))
+        if app=='book-picker':
+            results=verified_release(app,results,os.environ.get('BOOK11_DEV'))
         live=new_platforms(app,previous,results)
         if live!=previous:
             apply(app,live)
