@@ -13,7 +13,7 @@
     "es-mx": "a053f70d7f3c36b5ac32cdb67f5f5e13a5257497d50c1cb35b8ddfa0e1f0db8e",
     "fi": "447f252ddfdec5916fef976ac211f33d8858285be732a311630783ea8a5b04ac",
     "fr": "ba3143e07121e37acbbc76d329ee21a3e14a53be0aab8f3b75599a9df6fb655e",
-    "fr-ca": "2a6db9e8c48bf708408cb48be59c8b34a25c0e1a3aab5d8e1c953d4f8dd56c43",
+    "fr-ca": "8b056957959fbc1cf6d5a07ec417ba6049c09f3f78c107feeee4fa414834a20b",
     "he": "7aa973967da89e4352c9d5ff233dc5a660b0050dfdcd4df14fd2d51f69d2f374",
     "hi": "59a147b873c0ac4895cfe65de4686133515f809e427a8faea1a799db6b92d9c8",
     "id": "692a56387c42c21c6869da6cab8fcf7e9caf3b7e4931b84f719842e26528c5b0",
@@ -26,7 +26,7 @@
     "pt-br": "dc8010eea01847dd9844501c09c19f316174b431d1c5b9f503d73a88cf7e3157",
     "pt-pt": "e3d0f299fb89d24d41cd1f26162e047fb8f3abc420fb3b75a0758b8b05e765a9",
     "ru": "77eaca51fd4bd86f67cc9b460dbaa2f4aefa83d13f9993b579043daa15b8944b",
-    "shared": "1c90fed8cc9fb159eab5836f4366a79374af94b2d7ed4e13c01694303a6012d0",
+    "shared": "78d3f2e336900ce0ac29d74b86407de64fc71b617b8c915d1083267460445944",
     "sv": "975ba8828204a6cacd9c650c500fa6e672ffac488cb7173003ffe05a27ba1125",
     "th": "e99efff5649bd6513936d352f1adb47e198250cd664862c8e1939deec25b0bb9",
     "tr": "e432199c890a6d2ba7248a7f31199a911075a39e799fa4442a856b0f87636cef",
@@ -36,6 +36,6 @@
   },
   "locale_group_count": 33,
   "page_count": 1096,
-  "review_reason": "Meal Picker localized recipe selection and direct help, 50 App Store localizations",
+  "review_reason": "Reviewed 50 locales per app and aligned record selection labels to app localization contract",
   "schema": 1
 }
