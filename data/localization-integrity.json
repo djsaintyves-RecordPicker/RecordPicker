@@ -26,7 +26,7 @@
     "pt-br": "dc8010eea01847dd9844501c09c19f316174b431d1c5b9f503d73a88cf7e3157",
     "pt-pt": "e3d0f299fb89d24d41cd1f26162e047fb8f3abc420fb3b75a0758b8b05e765a9",
     "ru": "77eaca51fd4bd86f67cc9b460dbaa2f4aefa83d13f9993b579043daa15b8944b",
-    "shared": "ce9cc1145899aaa6ae366920f1c3bb9426bd1ad915acbc71d892b56cf2c83ae8",
+    "shared": "1c90fed8cc9fb159eab5836f4366a79374af94b2d7ed4e13c01694303a6012d0",
     "sv": "975ba8828204a6cacd9c650c500fa6e672ffac488cb7173003ffe05a27ba1125",
     "th": "e99efff5649bd6513936d352f1adb47e198250cd664862c8e1939deec25b0bb9",
     "tr": "e432199c890a6d2ba7248a7f31199a911075a39e799fa4442a856b0f87636cef",
@@ -36,6 +36,6 @@
   },
   "locale_group_count": 33,
   "page_count": 1096,
-  "review_reason": "18 localized listening questions, Discogs and Mood Pick links, guide support links, Apple fallback navigation",
+  "review_reason": "Meal Picker localized recipe selection and direct help, 50 App Store localizations",
   "schema": 1
 }

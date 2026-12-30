@@ -67,6 +67,18 @@ def main():
    if args.write: path.write_text(after)
    else: errors.append(rel)
  sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+f'<url><loc>{SITE}/meal-picker/</loc></url>\n'+''.join(f'<url><loc>{SITE}/meal-picker/{kind}-{locale}.html</loc></url>\n' for kind, locale in list(DESCRIPTIONS) + [('about','fr-FR'),('about','en-GB')])+'</urlset>\n'
+ guides = sorted((ROOT/'meal-picker').glob('about-*.html'))
+ if len(guides) != 46: errors.append('Expected 46 Meal Picker language guides for 50 ASC locales')
+ for guide in guides:
+  text = guide.read_text()
+  languages = dict(re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', text))
+  locale = guide.stem[6:]
+  if len(languages) != 51 or languages.get(locale) != SITE+'/meal-picker/'+guide.name:
+   errors.append('Language navigation '+guide.name)
+  if locale not in ('fr-FR','en-GB'):
+   if not all(token in text for token in ('id="support"', 'mailto:support@recordpicker.app', 'id6823270770', 'ct=MP_Website')):
+    errors.append('Missing help or store link '+guide.name)
+   sitemap = sitemap.replace('</urlset>', f'<url><loc>{SITE}/meal-picker/{guide.name}</loc></url>\n</urlset>')
  target = ROOT/'sitemap-meal-picker.xml'
  if not target.exists() or target.read_text() != sitemap:
   if args.write: target.write_text(sitemap)
@@ -76,6 +88,6 @@ def main():
   if args.write: robots.write_text(before.rstrip()+'\n'+line+'\n')
   else: errors.append('robots.txt')
  if errors: raise SystemExit('Meal Picker discovery metadata differs: '+', '.join(errors))
- print('OK: four bilingual Meal Picker help pages, canonical/language metadata and sitemap.')
+ print('OK: 46 Meal Picker guides and four bilingual help pages, canonical/language metadata and sitemap.')
 
 if __name__ == '__main__': main()
