@@ -1,9 +1,19 @@
 {
   "configuredSources": 48,
-  "contributingSources": 8,
+  "contributingSources": 6,
   "editorialSourceGatePassed": true,
   "effectiveContributingSources": 7,
-  "generatedAt": "2026-12-30T18:22:42Z",
+  "fallback": {
+    "eventCount": 2,
+    "feedGeneratedAt": "2026-12-30T18:22:42Z",
+    "maximumAgeHours": 72,
+    "sourceCount": 2,
+    "sources": {
+      "Billboard": 1,
+      "Rolling Stone Music": 1
+    }
+  },
+  "generatedAt": "2026-12-31T00:36:08Z",
   "primaryEditorialDomains": [
     "bbc.co.uk",
     "billboard.com",
@@ -23,7 +33,7 @@
       "url": "https://www.attackmagazine.com/feed/"
     },
     "BBC Music": {
-      "downloadedArticles": 26,
+      "downloadedArticles": 28,
       "resolvedEvents": 1,
       "status": "ok",
       "url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml"
@@ -36,9 +46,11 @@
     },
     "Billboard": {
       "downloadedArticles": 10,
-      "resolvedEvents": 1,
+      "fallbackEvents": 1,
+      "resolvedEvents": 0,
       "status": "ok",
-      "url": "https://www.billboard.com/feed/"
+      "url": "https://www.billboard.com/feed/",
+      "usingFallback": true
     },
     "BrooklynVegan": {
       "downloadedArticles": 1,
@@ -204,9 +216,11 @@
     },
     "Rolling Stone Music": {
       "downloadedArticles": 10,
-      "resolvedEvents": 1,
+      "fallbackEvents": 1,
+      "resolvedEvents": 0,
       "status": "ok",
-      "url": "https://www.rollingstone.com/music/music-news/feed/"
+      "url": "https://www.rollingstone.com/music/music-news/feed/",
+      "usingFallback": true
     },
     "Rolling Stone en Español": {
       "downloadedArticles": 12,
@@ -227,7 +241,7 @@
       "url": "https://slippedisc.com/feed/"
     },
     "Soompi Music": {
-      "downloadedArticles": 38,
+      "downloadedArticles": 40,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.soompi.com/category/music/feed"
@@ -269,9 +283,9 @@
       "url": "https://thequietus.com/feed/"
     },
     "The Wire": {
-      "downloadedArticles": 1,
+      "downloadedArticles": 0,
       "resolvedEvents": 0,
-      "status": "ok",
+      "status": "noRecentArticles",
       "url": "https://www.thewire.co.uk/rss"
     },
     "Tsugi": {
