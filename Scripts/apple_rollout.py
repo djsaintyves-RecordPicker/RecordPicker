@@ -182,6 +182,60 @@ def record_copy(raw):
                 and 'Discogs' in parts[0] and 'Pro' in parts[2], 'Record Picker copy '+locale)
     return notes
 
+# Localized Side A label from Record Picker 3.5 (181).
+RP35_SIDE_A={
+    "ar-SA": "الجانب A",
+    "bn-BD": "পাশ A",
+    "ca": "Cara A",
+    "cs": "Strana A",
+    "da": "Side A",
+    "de-DE": "Seite A",
+    "el": "Πλευρά Α",
+    "en-AU": "Side A",
+    "en-CA": "Side A",
+    "en-GB": "Side A",
+    "en-US": "Side A",
+    "es-ES": "Cara A",
+    "es-MX": "Cara A",
+    "fi": "A-puoli",
+    "fr-CA": "Face A",
+    "fr-FR": "Face A",
+    "gu-IN": "બાજુ A",
+    "he": "צד א׳",
+    "hi": "साइड A",
+    "hr": "Strana A",
+    "hu": "A oldal",
+    "id": "Sisi A",
+    "it": "Lato A",
+    "ja": "A面",
+    "kn-IN": "ಸೈಡ್ A",
+    "ko": "A면",
+    "ml-IN": "വശം A",
+    "mr-IN": "बाजू A",
+    "ms": "Sisi A",
+    "nl-NL": "Kant A",
+    "no": "Side A",
+    "or-IN": "ପାର୍ଶ୍ୱ A",
+    "pa-IN": "ਸਾਈਡ A",
+    "pl": "Strona A",
+    "pt-BR": "Lado A",
+    "pt-PT": "Lado A",
+    "ro": "Fața A",
+    "ru": "Сторона A",
+    "sk": "Strana A",
+    "sl-SI": "Stran A",
+    "sv": "Sida A",
+    "ta-IN": "வட்டு பக்கம் A",
+    "te-IN": "వైపు A",
+    "th": "ด้าน A",
+    "tr": "A Yüzü",
+    "uk": "Сторона A",
+    "ur-PK": "سائیڈ A",
+    "vi": "Mặt A",
+    "zh-Hans": "A 面",
+    "zh-Hant": "A 面"
+}
+
 def record_35_access(s, locale):
     # Free includes journeys and pressing metadata. Keep the online photo search separate.
     journey='<details id="rp-journey" data-uses="4 5"><summary>'
@@ -229,6 +283,7 @@ def record_35_access(s, locale):
             elif 'Pro' in photo:
                 photo=re.split(r'(?<=[。.!।۔])\s*| ฟีเจอร์',photo,1)[0]
             parts[-2]=photo+'</p>'
+            parts[-1]='<strong>'+html.escape(RP35_SIDE_A[locale])+'</strong> · '+parts[-1]
             group='<p>'.join(parts)
         s=before+pressing+group+'</details>'+after
     return s

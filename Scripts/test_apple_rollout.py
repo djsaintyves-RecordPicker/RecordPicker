@@ -151,6 +151,7 @@ class Record35GuideTests(TestCase):
                 self.assertIn('<strong>Mac · iPad · ',page.split('id="rp-catalogue"')[1].split('</details>')[0])
                 group=page.split('id="rp-pressing"')[1].split('</details>')[0]
                 self.assertNotIn('<p>Pro · ',group)
+                self.assertTrue(group.split('<p>')[-1].startswith('<strong>'))
                 photo=group.split('<p>')[-2]
                 for side in 'AB':
                     self.assertIn(side,photo)
