@@ -7,6 +7,20 @@
     <description>Les albums sortis à cette date dans l’histoire de la musique.</description>
     <atom:link href="https://recordpicker.app/fr/anniversaires-albums/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Prince — Xpectation · 24 ans</title>
+      <link>https://recordpicker.app/fr/anniversaires-albums/01/#Q8044972</link>
+      <guid isPermaLink="false">https://recordpicker.app/fr/anniversaires-albums/01/#Q8044972/2027</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0100</pubDate>
+      <description>Le 1er janvier 2003 sortait Xpectation de Prince. &lt;a href="https://en.wikipedia.org/wiki/Xpectation"&gt;Source&lt;/a&gt; · &lt;a href="https://recordpicker.app/fr/anniversaires-albums/01/#Q8044972"&gt;Record Picker&lt;/a&gt;</description>
+    </item>
+    <item>
+      <title>Ayumi Hamasaki — (Miss)understood · 21 ans</title>
+      <link>https://recordpicker.app/fr/anniversaires-albums/01/#Q945170</link>
+      <guid isPermaLink="false">https://recordpicker.app/fr/anniversaires-albums/01/#Q945170/2027</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0100</pubDate>
+      <description>Le 1er janvier 2006 sortait (Miss)understood de Ayumi Hamasaki. &lt;a href="https://en.wikipedia.org/wiki/(Miss)understood"&gt;Source&lt;/a&gt; · &lt;a href="https://recordpicker.app/fr/anniversaires-albums/01/#Q945170"&gt;Record Picker&lt;/a&gt;</description>
+    </item>
+    <item>
       <title>George Strait — Ten Strait Hits · 35 ans</title>
       <link>https://recordpicker.app/fr/anniversaires-albums/12/#Q7699327</link>
       <guid isPermaLink="false">https://recordpicker.app/fr/anniversaires-albums/12/#Q7699327/2026</guid>
@@ -579,41 +593,6 @@
       <guid isPermaLink="false">https://recordpicker.app/fr/anniversaires-albums/12/#Q123964749/2026</guid>
       <pubDate>Sat, 19 Dec 2026 00:00:00 +0100</pubDate>
       <description>Le 19 décembre 2023 sortait NJWMX de NewJeans. &lt;a href="https://en.wikipedia.org/wiki/NJWMX"&gt;Source&lt;/a&gt; · &lt;a href="https://recordpicker.app/fr/anniversaires-albums/12/#Q123964749"&gt;Record Picker&lt;/a&gt;</description>
-    </item>
-    <item>
-      <title>The Beach Boys — Wild Honey · 59 ans</title>
-      <link>https://recordpicker.app/fr/anniversaires-albums/12/#Q1051233</link>
-      <guid isPermaLink="false">https://recordpicker.app/fr/anniversaires-albums/12/#Q1051233/2026</guid>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 +0100</pubDate>
-      <description>Le 18 décembre 1967 sortait Wild Honey de The Beach Boys. &lt;a href="https://en.wikipedia.org/wiki/Wild_Honey_(album)"&gt;Source&lt;/a&gt; · &lt;a href="https://recordpicker.app/fr/anniversaires-albums/12/#Q1051233"&gt;Record Picker&lt;/a&gt;</description>
-    </item>
-    <item>
-      <title>Nas — Stillmatic · 25 ans</title>
-      <link>https://recordpicker.app/fr/anniversaires-albums/12/#Q762653</link>
-      <guid isPermaLink="false">https://recordpicker.app/fr/anniversaires-albums/12/#Q762653/2026</guid>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 +0100</pubDate>
-      <description>Le 18 décembre 2001 sortait Stillmatic de Nas. &lt;a href="https://en.wikipedia.org/wiki/Stillmatic"&gt;Source&lt;/a&gt; · &lt;a href="https://recordpicker.app/fr/anniversaires-albums/12/#Q762653"&gt;Record Picker&lt;/a&gt;</description>
-    </item>
-    <item>
-      <title>Wu-Tang Clan — Iron Flag · 25 ans</title>
-      <link>https://recordpicker.app/fr/anniversaires-albums/12/#Q2719502</link>
-      <guid isPermaLink="false">https://recordpicker.app/fr/anniversaires-albums/12/#Q2719502/2026</guid>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 +0100</pubDate>
-      <description>Le 18 décembre 2001 sortait Iron Flag de Wu-Tang Clan. &lt;a href="https://en.wikipedia.org/wiki/Iron_Flag"&gt;Source&lt;/a&gt; · &lt;a href="https://recordpicker.app/fr/anniversaires-albums/12/#Q2719502"&gt;Record Picker&lt;/a&gt;</description>
-    </item>
-    <item>
-      <title>Frank Zappa — Finer Moments · 14 ans</title>
-      <link>https://recordpicker.app/fr/anniversaires-albums/12/#Q9045763</link>
-      <guid isPermaLink="false">https://recordpicker.app/fr/anniversaires-albums/12/#Q9045763/2026</guid>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 +0100</pubDate>
-      <description>Le 18 décembre 2012 sortait Finer Moments de Frank Zappa. &lt;a href="https://en.wikipedia.org/wiki/Finer_Moments"&gt;Source&lt;/a&gt; · &lt;a href="https://recordpicker.app/fr/anniversaires-albums/12/#Q9045763"&gt;Record Picker&lt;/a&gt;</description>
-    </item>
-    <item>
-      <title>Paul McCartney — McCartney III · 6 ans</title>
-      <link>https://recordpicker.app/fr/anniversaires-albums/12/#Q100712088</link>
-      <guid isPermaLink="false">https://recordpicker.app/fr/anniversaires-albums/12/#Q100712088/2026</guid>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 +0100</pubDate>
-      <description>Le 18 décembre 2020 sortait McCartney III de Paul McCartney. &lt;a href="https://en.wikipedia.org/wiki/McCartney_III"&gt;Source&lt;/a&gt; · &lt;a href="https://recordpicker.app/fr/anniversaires-albums/12/#Q100712088"&gt;Record Picker&lt;/a&gt;</description>
     </item>
   </channel>
 </rss>
