@@ -5,7 +5,7 @@
   "effectiveContributingSources": 7,
   "fallback": {
     "eventCount": 2,
-    "feedGeneratedAt": "2026-12-31T00:36:08Z",
+    "feedGeneratedAt": "2026-12-31T06:30:22Z",
     "maximumAgeHours": 72,
     "sourceCount": 2,
     "sources": {
@@ -13,7 +13,7 @@
       "Rolling Stone Music": 1
     }
   },
-  "generatedAt": "2026-12-31T06:30:22Z",
+  "generatedAt": "2026-12-31T12:25:08Z",
   "primaryEditorialDomains": [
     "bbc.co.uk",
     "billboard.com",
@@ -27,13 +27,13 @@
   "requiredContributingSources": 6,
   "sources": {
     "Attack Magazine": {
-      "downloadedArticles": 6,
+      "downloadedArticles": 5,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.attackmagazine.com/feed/"
     },
     "BBC Music": {
-      "downloadedArticles": 28,
+      "downloadedArticles": 27,
       "resolvedEvents": 2,
       "status": "ok",
       "url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml"
@@ -59,9 +59,9 @@
       "url": "https://www.brooklynvegan.com/feed/"
     },
     "Clash": {
-      "downloadedArticles": 10,
+      "downloadedArticles": 0,
       "resolvedEvents": 0,
-      "status": "ok",
+      "status": "noRecentArticles",
       "url": "https://www.clashmusic.com/feed/"
     },
     "Consequence": {
@@ -83,7 +83,7 @@
       "url": "https://electronicgroove.com/feed/"
     },
     "France Musique": {
-      "downloadedArticles": 18,
+      "downloadedArticles": 20,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.radiofrance.fr/francemusique/rss"
@@ -107,7 +107,7 @@
       "url": "https://www.jazzmagazine.com/feed/"
     },
     "Jazz Views": {
-      "downloadedArticles": 8,
+      "downloadedArticles": 5,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.jazzviews.net/feed"
@@ -259,7 +259,7 @@
       "url": "https://theclassicreview.com/feed/"
     },
     "The Guardian Music": {
-      "downloadedArticles": 16,
+      "downloadedArticles": 19,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.theguardian.com/music/rss"
@@ -277,7 +277,7 @@
       "url": "https://themusicuniverse.com/feed/"
     },
     "The Quietus": {
-      "downloadedArticles": 18,
+      "downloadedArticles": 14,
       "resolvedEvents": 1,
       "status": "ok",
       "url": "https://thequietus.com/feed/"
@@ -289,7 +289,7 @@
       "url": "https://www.thewire.co.uk/rss"
     },
     "Tsugi": {
-      "downloadedArticles": 18,
+      "downloadedArticles": 20,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.tsugi.fr/feed/"
