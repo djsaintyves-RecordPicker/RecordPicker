@@ -5,7 +5,7 @@
   "effectiveContributingSources": 7,
   "fallback": {
     "eventCount": 2,
-    "feedGeneratedAt": "2026-12-30T18:22:42Z",
+    "feedGeneratedAt": "2026-12-31T00:36:08Z",
     "maximumAgeHours": 72,
     "sourceCount": 2,
     "sources": {
@@ -13,7 +13,7 @@
       "Rolling Stone Music": 1
     }
   },
-  "generatedAt": "2026-12-31T00:36:08Z",
+  "generatedAt": "2026-12-31T06:30:22Z",
   "primaryEditorialDomains": [
     "bbc.co.uk",
     "billboard.com",
@@ -34,7 +34,7 @@
     },
     "BBC Music": {
       "downloadedArticles": 28,
-      "resolvedEvents": 1,
+      "resolvedEvents": 2,
       "status": "ok",
       "url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml"
     },
@@ -59,9 +59,9 @@
       "url": "https://www.brooklynvegan.com/feed/"
     },
     "Clash": {
-      "downloadedArticles": 0,
+      "downloadedArticles": 10,
       "resolvedEvents": 0,
-      "status": "noRecentArticles",
+      "status": "ok",
       "url": "https://www.clashmusic.com/feed/"
     },
     "Consequence": {
@@ -241,7 +241,7 @@
       "url": "https://slippedisc.com/feed/"
     },
     "Soompi Music": {
-      "downloadedArticles": 40,
+      "downloadedArticles": 39,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.soompi.com/category/music/feed"
@@ -277,7 +277,7 @@
       "url": "https://themusicuniverse.com/feed/"
     },
     "The Quietus": {
-      "downloadedArticles": 19,
+      "downloadedArticles": 18,
       "resolvedEvents": 1,
       "status": "ok",
       "url": "https://thequietus.com/feed/"
