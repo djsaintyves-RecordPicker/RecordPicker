@@ -2,24 +2,13 @@
   "configuredSources": 48,
   "contributingSources": 6,
   "editorialSourceGatePassed": true,
-  "effectiveContributingSources": 7,
-  "fallback": {
-    "eventCount": 2,
-    "feedGeneratedAt": "2026-12-31T06:30:22Z",
-    "maximumAgeHours": 72,
-    "sourceCount": 2,
-    "sources": {
-      "Billboard": 1,
-      "Rolling Stone Music": 1
-    }
-  },
-  "generatedAt": "2026-12-31T12:25:08Z",
+  "effectiveContributingSources": 6,
+  "generatedAt": "2026-12-31T18:22:15Z",
   "primaryEditorialDomains": [
     "bbc.co.uk",
-    "billboard.com",
     "lemonde.fr",
+    "musikexpress.de",
     "pitchfork.com",
-    "rollingstone.com",
     "stereogum.com",
     "thequietus.com"
   ],
@@ -27,7 +16,7 @@
   "requiredContributingSources": 6,
   "sources": {
     "Attack Magazine": {
-      "downloadedArticles": 5,
+      "downloadedArticles": 4,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.attackmagazine.com/feed/"
@@ -39,18 +28,16 @@
       "url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml"
     },
     "Bandcamp Daily": {
-      "downloadedArticles": 6,
+      "downloadedArticles": 3,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://daily.bandcamp.com/feed"
     },
     "Billboard": {
       "downloadedArticles": 10,
-      "fallbackEvents": 1,
       "resolvedEvents": 0,
       "status": "ok",
-      "url": "https://www.billboard.com/feed/",
-      "usingFallback": true
+      "url": "https://www.billboard.com/feed/"
     },
     "BrooklynVegan": {
       "downloadedArticles": 1,
@@ -59,9 +46,9 @@
       "url": "https://www.brooklynvegan.com/feed/"
     },
     "Clash": {
-      "downloadedArticles": 0,
+      "downloadedArticles": 10,
       "resolvedEvents": 0,
-      "status": "noRecentArticles",
+      "status": "ok",
       "url": "https://www.clashmusic.com/feed/"
     },
     "Consequence": {
@@ -107,7 +94,7 @@
       "url": "https://www.jazzmagazine.com/feed/"
     },
     "Jazz Views": {
-      "downloadedArticles": 5,
+      "downloadedArticles": 3,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.jazzviews.net/feed"
@@ -185,8 +172,8 @@
       "url": "https://operawire.com/feed/"
     },
     "Pitchfork News": {
-      "downloadedArticles": 26,
-      "resolvedEvents": 2,
+      "downloadedArticles": 27,
+      "resolvedEvents": 1,
       "status": "ok",
       "url": "https://pitchfork.com/rss/news/"
     },
@@ -216,11 +203,9 @@
     },
     "Rolling Stone Music": {
       "downloadedArticles": 10,
-      "fallbackEvents": 1,
       "resolvedEvents": 0,
       "status": "ok",
-      "url": "https://www.rollingstone.com/music/music-news/feed/",
-      "usingFallback": true
+      "url": "https://www.rollingstone.com/music/music-news/feed/"
     },
     "Rolling Stone en Español": {
       "downloadedArticles": 12,
@@ -229,7 +214,7 @@
       "url": "https://es.rollingstone.com/feed/"
     },
     "Sequenza21": {
-      "downloadedArticles": 1,
+      "downloadedArticles": 2,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.sequenza21.com/feed/"
@@ -241,14 +226,14 @@
       "url": "https://slippedisc.com/feed/"
     },
     "Soompi Music": {
-      "downloadedArticles": 39,
+      "downloadedArticles": 40,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.soompi.com/category/music/feed"
     },
     "Stereogum": {
       "downloadedArticles": 40,
-      "resolvedEvents": 5,
+      "resolvedEvents": 2,
       "status": "ok",
       "url": "https://stereogum.com/feed"
     },
@@ -259,7 +244,7 @@
       "url": "https://theclassicreview.com/feed/"
     },
     "The Guardian Music": {
-      "downloadedArticles": 19,
+      "downloadedArticles": 18,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.theguardian.com/music/rss"
@@ -289,7 +274,7 @@
       "url": "https://www.thewire.co.uk/rss"
     },
     "Tsugi": {
-      "downloadedArticles": 20,
+      "downloadedArticles": 18,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.tsugi.fr/feed/"
@@ -301,9 +286,9 @@
       "url": "https://www.telerama.fr/rss/musique.xml"
     },
     "VAN Magazine": {
-      "downloadedArticles": 3,
+      "downloadedArticles": 0,
       "resolvedEvents": 0,
-      "status": "ok",
+      "status": "noRecentArticles",
       "url": "https://van-magazine.com/feed/"
     },
     "Variety Music": {
