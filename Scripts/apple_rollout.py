@@ -182,6 +182,58 @@ def record_copy(raw):
                 and 'Discogs' in parts[0] and 'Pro' in parts[2], 'Record Picker copy '+locale)
     return notes
 
+def record_35_access(s, locale):
+    # Free includes journeys and pressing metadata. Keep the online photo search separate.
+    journey='<details id="rp-journey" data-uses="4 5"><summary>'
+    pressing='<details id="rp-pressing" data-uses="6 7 8">'
+    if journey+'Pro · ' in s:
+        s=s.replace(journey+'Pro · ',journey,1)
+        title=s.split(journey,1)[1].split('</summary>',1)[0]
+        # Performer lookup belongs to the collection graph on Mac and iPad.
+        graph_name=title.rsplit(' · ',1)[-1]
+        catalogue='<details id="rp-catalogue" data-uses="12 13">'
+        if catalogue in s:
+            before,rest=s.split(catalogue,1)
+            group,after=rest.split('</details>',1)
+            fields,search=group.rsplit('<p>',1)
+            scope='<strong>Mac · iPad · '+graph_name+'</strong> · '
+            s=before+catalogue+fields+'<p>'+scope+search+'</details>'+after
+        # Replace the old Pro introduction, keeping local listening examples.
+        sections=s.split('<h3>')
+        if len(sections)==7 and sections[4].endswith('</p>'):
+            head,body=sections[4].split('</h3>',1)
+            prefix=re.match(r'^4[.、]?\s*',head)
+            examples,graph=body.rsplit('<p>',1)
+            # Retain the localized graph description, omit the obsolete plan claim.
+            graph=re.split(r'(?<=[。.!।۔])| สถิติขั้นสูง',graph,1)[0]
+            sections[4]=(prefix[0] if prefix else '')+title+'</h3>'+examples+'<p>'+graph+'</p>'
+            s='<h3>'.join(sections)
+    if pressing in s:
+        before,rest=s.split(pressing,1)
+        group,after=rest.split('</details>',1)
+        if '<p>Pro · ' in group:
+            group=group.replace('<p>Pro · ','<p>',1)
+            parts=group.split('<p>')
+            # Local photos and cropping are available without the online Pro search.
+            photo=parts[-2].removesuffix('</p>')
+            fixes={
+                'or-IN':'ରେକର୍ଡର A ଓ B ପାର୍ଶ୍ୱର ମଝି ଲେବଲ୍‌ର ଫଟୋ ଯୋଡ଼ନ୍ତୁ ଏବଂ ଆବଶ୍ୟକ ଅନୁସାରେ କାଟନ୍ତୁ।',
+                'te-IN':'రికార్డు A, B వైపుల మధ్యలో ఉన్న లేబుళ్ల ఫోటోలను జోడించి, అవసరమైన మేరకు కత్తిరించండి.',
+                'fr-FR':'Ajoutez vos photos des macarons des faces A et B et ajustez le cadrage avec Free ou Pro. La recherche de photos en ligne nécessite Pro.',
+                'fr-CA':'Ajoutez vos photos des macarons des faces A et B et ajustez le cadrage avec Free ou Pro. La recherche de photos en ligne nécessite Pro.',
+            }
+            if locale in fixes:
+                photo=fixes[locale]
+            elif locale.startswith('en-'):
+                photo='Add and crop your own photos of the labels on sides A and B with Free or Pro. Searching online for photos requires Pro.'
+            elif 'Pro' in photo:
+                photo=re.split(r'(?<=[。.!।۔])\s*| ฟีเจอร์',photo,1)[0]
+            parts[-2]=photo+'</p>'
+            group='<p>'.join(parts)
+        s=before+pressing+group+'</details>'+after
+    return s
+
+
 def record_guides(platforms):
     full=platforms=='iPhone · iPad · Mac'
     for locale,parts in record_copy(os.environ['RP35_GUIDE']).items():
@@ -196,7 +248,7 @@ def record_guides(platforms):
             notice+='<p data-rp-use="'+key+'">'+text+'</p>'
         notice+='</div>'
         s=re.sub(r'<div id="rp-35" data-live-rp35>.*?</div>', '',s,flags=re.S)
-        s=s.replace(anchor,notice+anchor)
+        s=record_35_access(s.replace(anchor,notice+anchor), locale)
         if full:
             plans='<p data-rp-plans><strong>Free</strong> · '+lines[3]+'<br><strong>Pro</strong> · '+lines[4]+'</p>'
             s,n=re.subn(r'<p data-rp-plans>.*?</p>',lambda _:plans,s,flags=re.S)

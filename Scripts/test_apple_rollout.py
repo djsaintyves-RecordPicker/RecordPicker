@@ -133,3 +133,28 @@ class DeviceReviews(TestCase):
             render.assert_called_with(app,['iPhone','Mac'],['iPhone','Mac'])
             step('1.2','1.2')
             self.assertEqual(render.call_count,3)
+
+class Record35GuideTests(TestCase):
+    def test_rights_and_local_photos(self):
+        from apple_rollout import COPY, card_path, record_35_access
+        for locale in COPY:
+            with self.subTest(locale=locale):
+                path=card_path(locale).parent.parent/'record-picker/guides/index.html'
+                original=path.read_text()
+                if 'data-live-rp35' in original:
+                    continue
+                page=record_35_access(original,locale)
+                self.assertEqual(page,record_35_access(page,locale))
+                self.assertEqual(original.count('</p>'),page.count('</p>'))
+                self.assertEqual(original.count('<h3>'),page.count('<h3>'))
+                self.assertNotIn('Pro · ',page.split('id="rp-journey"')[1].split('</details>')[0])
+                self.assertIn('<strong>Mac · iPad · ',page.split('id="rp-catalogue"')[1].split('</details>')[0])
+                group=page.split('id="rp-pressing"')[1].split('</details>')[0]
+                self.assertNotIn('<p>Pro · ',group)
+                photo=group.split('<p>')[-2]
+                for side in 'AB':
+                    self.assertIn(side,photo)
+                if locale.startswith(('fr-','en-')):
+                    self.assertIn('Free',photo)
+                else:
+                    self.assertNotIn('Pro',photo)
