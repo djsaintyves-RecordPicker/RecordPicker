@@ -3,7 +3,7 @@
   "contributingSources": 6,
   "editorialSourceGatePassed": true,
   "effectiveContributingSources": 6,
-  "generatedAt": "2027-01-01T06:30:09Z",
+  "generatedAt": "2027-01-01T12:25:10Z",
   "primaryEditorialDomains": [
     "bbc.co.uk",
     "lemonde.fr",
@@ -22,7 +22,7 @@
       "url": "https://www.attackmagazine.com/feed/"
     },
     "BBC Music": {
-      "downloadedArticles": 27,
+      "downloadedArticles": 24,
       "resolvedEvents": 2,
       "status": "ok",
       "url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml"
@@ -46,9 +46,9 @@
       "url": "https://www.brooklynvegan.com/feed/"
     },
     "Clash": {
-      "downloadedArticles": 10,
+      "downloadedArticles": 0,
       "resolvedEvents": 0,
-      "status": "ok",
+      "status": "noRecentArticles",
       "url": "https://www.clashmusic.com/feed/"
     },
     "Consequence": {
@@ -112,7 +112,7 @@
       "url": "https://jenesaispop.com/feed/"
     },
     "Le Monde Musiques": {
-      "downloadedArticles": 17,
+      "downloadedArticles": 16,
       "resolvedEvents": 1,
       "status": "ok",
       "url": "https://www.lemonde.fr/musiques/rss_full.xml"
@@ -184,7 +184,7 @@
       "url": "https://www.rfi.fr/fr/musique/rss"
     },
     "Rockdelux": {
-      "downloadedArticles": 40,
+      "downloadedArticles": 33,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.rockdelux.com/feed"
@@ -274,7 +274,7 @@
       "url": "https://www.thewire.co.uk/rss"
     },
     "Tsugi": {
-      "downloadedArticles": 18,
+      "downloadedArticles": 17,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.tsugi.fr/feed/"
