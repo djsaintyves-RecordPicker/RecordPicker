@@ -3,7 +3,7 @@
   "contributingSources": 6,
   "editorialSourceGatePassed": true,
   "effectiveContributingSources": 6,
-  "generatedAt": "2026-12-31T18:22:15Z",
+  "generatedAt": "2027-01-01T06:30:09Z",
   "primaryEditorialDomains": [
     "bbc.co.uk",
     "lemonde.fr",
@@ -112,7 +112,7 @@
       "url": "https://jenesaispop.com/feed/"
     },
     "Le Monde Musiques": {
-      "downloadedArticles": 16,
+      "downloadedArticles": 17,
       "resolvedEvents": 1,
       "status": "ok",
       "url": "https://www.lemonde.fr/musiques/rss_full.xml"
@@ -172,7 +172,7 @@
       "url": "https://operawire.com/feed/"
     },
     "Pitchfork News": {
-      "downloadedArticles": 27,
+      "downloadedArticles": 29,
       "resolvedEvents": 1,
       "status": "ok",
       "url": "https://pitchfork.com/rss/news/"
@@ -226,7 +226,7 @@
       "url": "https://slippedisc.com/feed/"
     },
     "Soompi Music": {
-      "downloadedArticles": 40,
+      "downloadedArticles": 39,
       "resolvedEvents": 0,
       "status": "ok",
       "url": "https://www.soompi.com/category/music/feed"
@@ -262,7 +262,7 @@
       "url": "https://themusicuniverse.com/feed/"
     },
     "The Quietus": {
-      "downloadedArticles": 14,
+      "downloadedArticles": 13,
       "resolvedEvents": 1,
       "status": "ok",
       "url": "https://thequietus.com/feed/"
