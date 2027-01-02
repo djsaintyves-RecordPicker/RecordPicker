@@ -166,6 +166,23 @@ def book(platforms):
         require(n==1,str(p))
         locale={'fr':'fr-FR','en':'en-GB'}.get(p.parent.name,p.stem.removeprefix('about-'))
         s=book_notice(s,'</h1>',locale,platforms)
+        camera,cloud,trial,filters,daily=json.loads((ROOT/'data/book-11-conditions.json').read_text())[locale]
+        s,n=re.subn(r'(<details id="filters" [^>]+><summary>.*?</summary>).*?</details>',lambda m:m[1]+'<p>'+html.escape(filters)+'</p></details>',s,flags=re.S)
+        require(n==1,'Book Picker filters '+locale)
+        s=s.replace('une suggestion stable pour la journée','la suggestion du jour').replace('a stable daily suggestion','the daily suggestion')
+        sections=[('catalogue',[camera]),('devices',[cloud,trial])]
+        if daily: sections.append(('reading',[daily]))
+        for section,extras in sections:
+            def qualify(m):
+                body=re.sub(r'<p data-bp-condition>[^<]*</p>','',m[1])
+                parts=body.split('</p>')
+                require(len(parts)>len(extras),'Book Picker conditions '+locale+' '+section)
+                for i,text in enumerate(reversed(extras),2):
+                    parts[-i]+='</p><p data-bp-condition>'+html.escape(text)
+                return '</p>'.join(parts)+'</details>'
+            s,count=re.subn(r'(<details id="'+section+r'" [^>]+>.*?)</details>',qualify,s,flags=re.S)
+            require(count==1,'Book Picker section '+locale+' '+section)
+
         s=s.replace('<p data-bp11="">','<p data-bp11="" id="import-11">')
         if platforms=='iPhone · iPad · Mac':
             s=s.replace('"softwareVersion": "1.0.0"','"softwareVersion": "1.1"')

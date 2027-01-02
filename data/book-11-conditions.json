@@ -1,0 +1,352 @@
+{
+  "ar-SA": [
+    "يتطلب المسح السماح بالوصول إلى الكاميرا.",
+    "فعّل هذا الخيار في Book Picker على كل جهاز. تتطلب المزامنة الوصول إلى iCloud والاتصال بالشبكة، وقد يتأخر ظهور التغييرات.",
+    "بعد انتهاء الفترة التجريبية، يظل بإمكانك عرض كتبك وتصديرها في وضع القراءة فقط حتى من دون الشراء.",
+    "اقصر السحب على الكتب غير المقروءة وصفِّها حسب النوع أو الوسم. في المكتبة، يمكنك التصفية حسب المؤلف أو النوع أو الوسم.",
+    "قد يتغيّر اقتراح اليوم إذا تغيّرت قائمة الكتب التي تستوفي الشروط."
+  ],
+  "bn-BD": [
+    "স্ক্যান করতে ক্যামেরা ব্যবহারের অনুমতি দিন।",
+    "প্রতিটি ডিভাইসে Book Picker-এ এই বিকল্পটি চালু করুন। সিঙ্ক করতে iCloud ব্যবহারের অনুমতি ও নেটওয়ার্ক সংযোগ প্রয়োজন। পরিবর্তন দেখা দিতে কিছুটা সময় লাগতে পারে।",
+    "ট্রায়াল শেষ হলেও না কিনে শুধু পড়ার মোডে বই দেখতে ও এক্সপোর্ট করতে পারবেন।",
+    "শুধু অপঠিত বই থেকে লটারি করুন এবং ধরন বা ট্যাগ দিয়ে ফিল্টার করুন। লাইব্রেরিতে লেখক, ধরন বা ট্যাগ দিয়ে ফিল্টার করুন।",
+    "উপযুক্ত বইয়ের তালিকা বদলালে দিনের পরামর্শও বদলাতে পারে।"
+  ],
+  "ca": [
+    "Per escanejar, permet l’accés a la càmera.",
+    "Activa aquesta opció al Book Picker a cada dispositiu. La sincronització requereix accés a l’iCloud i connexió a la xarxa. Els canvis poden trigar a aparèixer.",
+    "Quan acabi la prova, podràs consultar i exportar els llibres en mode de només lectura encara que no facis la compra.",
+    "Limita el sorteig als llibres no llegits i filtra per gènere o etiqueta. A la biblioteca, filtra per autor, gènere o etiqueta.",
+    "El suggeriment del dia pot canviar si canvia la llista de llibres que compleixen els requisits."
+  ],
+  "cs": [
+    "Skenování vyžaduje přístup k fotoaparátu.",
+    "Zapněte tuto volbu v aplikaci Book Picker na každém zařízení. Synchronizace vyžaduje přístup k iCloudu a připojení k síti. Změny se mohou projevit se zpožděním.",
+    "Po skončení zkušební doby můžete knihy i bez nákupu prohlížet a exportovat v režimu jen pro čtení.",
+    "Losujte jen z nepřečtených knih a filtrujte podle žánru nebo štítku. V knihovně filtrujte podle autora, žánru nebo štítku.",
+    "Pokud se změní výběr vhodných knih, může se změnit i tip na dnešek."
+  ],
+  "da": [
+    "Scanning kræver adgang til kameraet.",
+    "Slå funktionen til i Book Picker på hver enhed. Synkronisering kræver adgang til iCloud og en netværksforbindelse. Der kan gå lidt tid, før ændringerne vises.",
+    "Efter prøveperioden kan du stadig se og eksportere dine bøger i skrivebeskyttet tilstand uden at købe appen.",
+    "Begræns lodtrækningen til ulæste bøger, og filtrer efter genre eller mærke. I biblioteket kan du filtrere efter forfatter, genre eller mærke.",
+    "Dagens forslag kan ændre sig, hvis udvalget af relevante bøger ændres."
+  ],
+  "de-DE": [
+    "Zum Scannen ist der Zugriff auf die Kamera erforderlich.",
+    "Aktiviere diese Option in Book Picker auf jedem Gerät. Die Synchronisierung erfordert Zugriff auf iCloud und eine Netzwerkverbindung. Änderungen können verzögert erscheinen.",
+    "Auch ohne Kauf kannst du deine Bücher nach der Testphase im Lesemodus ansehen und exportieren.",
+    "Beschränke die Auslosung auf ungelesene Bücher und filtere nach Genre oder Schlagwort. In der Bibliothek kannst du nach Autor, Genre oder Schlagwort filtern.",
+    "Ändert sich die Auswahl der infrage kommenden Bücher, kann sich auch der Tagesvorschlag ändern."
+  ],
+  "el": [
+    "Η σάρωση απαιτεί άδεια πρόσβασης στην κάμερα.",
+    "Ενεργοποιήστε αυτή την επιλογή στο Book Picker σε κάθε συσκευή. Ο συγχρονισμός απαιτεί πρόσβαση στο iCloud και σύνδεση στο δίκτυο. Οι αλλαγές μπορεί να εμφανιστούν με καθυστέρηση.",
+    "Μετά τη δοκιμή, ακόμη και χωρίς αγορά, μπορείτε να βλέπετε και να εξάγετε τα βιβλία σας σε λειτουργία μόνο για ανάγνωση.",
+    "Περιορίστε την κλήρωση στα αδιάβαστα βιβλία και φιλτράρετε κατά είδος ή ετικέτα. Στη βιβλιοθήκη φιλτράρετε κατά συγγραφέα, είδος ή ετικέτα.",
+    "Η πρόταση της ημέρας μπορεί να αλλάξει αν αλλάξουν τα βιβλία που πληρούν τα κριτήρια."
+  ],
+  "en-AU": [
+    "Scanning requires camera permission.",
+    "Turn this option on in Book Picker on each device. Sync requires access to iCloud and a network connection. Changes may take time to appear.",
+    "After the trial, you can still view and export your books in read-only mode without buying the app.",
+    "Limit the draw to unread books and narrow it by genre or tag. In the library, filter books by author, genre or tag.",
+    "The daily suggestion may change if the set of eligible books changes."
+  ],
+  "en-CA": [
+    "Scanning requires camera permission.",
+    "Turn this option on in Book Picker on each device. Sync requires access to iCloud and a network connection. Changes may take time to appear.",
+    "After the trial, you can still view and export your books in read-only mode without buying the app.",
+    "Limit the draw to unread books and narrow it by genre or tag. In the library, filter books by author, genre or tag.",
+    "The daily suggestion may change if the set of eligible books changes."
+  ],
+  "en-GB": [
+    "Scanning requires camera permission.",
+    "Turn this option on in Book Picker on each device. Sync requires access to iCloud and a network connection. Changes may take time to appear.",
+    "After the trial, you can still view and export your books in read-only mode without buying the app.",
+    "Limit the draw to unread books and narrow it by genre or tag. In the library, filter books by author, genre or tag.",
+    "The daily suggestion may change if the set of eligible books changes."
+  ],
+  "en-US": [
+    "Scanning requires camera permission.",
+    "Turn this option on in Book Picker on each device. Sync requires access to iCloud and a network connection. Changes may take time to appear.",
+    "After the trial, you can still view and export your books in read-only mode without buying the app.",
+    "Limit the draw to unread books and narrow it by genre or tag. In the library, filter books by author, genre or tag.",
+    "The daily suggestion may change if the set of eligible books changes."
+  ],
+  "es-ES": [
+    "Para escanear, permite el acceso a la cámara.",
+    "Activa esta opción en Book Picker en cada dispositivo. La sincronización requiere acceso a iCloud y conexión a la red. Los cambios pueden tardar en aparecer.",
+    "Al terminar la prueba, puedes seguir consultando y exportando tus libros en modo de solo lectura sin realizar la compra.",
+    "Limita el sorteo a libros sin leer y filtra por género o etiqueta. En la biblioteca, filtra por autor, género o etiqueta.",
+    "La sugerencia del día puede cambiar si cambia la lista de libros que cumplen los requisitos."
+  ],
+  "es-MX": [
+    "Para escanear, permite el acceso a la cámara.",
+    "Activa esta opción en Book Picker en cada dispositivo. La sincronización requiere acceso a iCloud y conexión a la red. Los cambios pueden tardar en aparecer.",
+    "Al terminar la prueba, puedes seguir consultando y exportando tus libros en modo de solo lectura sin realizar la compra.",
+    "Limita el sorteo a libros sin leer y filtra por género o etiqueta. En la biblioteca, filtra por autor, género o etiqueta.",
+    "La sugerencia del día puede cambiar si cambia la lista de libros que cumplen los requisitos."
+  ],
+  "fi": [
+    "Skannaus edellyttää kameran käyttöoikeutta.",
+    "Ota toiminto käyttöön Book Pickerissä jokaisella laitteella. Synkronointi vaatii iCloudin käyttöoikeuden ja verkkoyhteyden. Muutokset voivat näkyä viiveellä.",
+    "Kokeilun jälkeen voit edelleen tarkastella ja viedä kirjoja vain luku -tilassa ilman ostoa.",
+    "Rajaa arvonta lukemattomiin kirjoihin ja suodata lajityypin tai tunnisteen mukaan. Kirjastossa voit suodattaa tekijän, lajityypin tai tunnisteen mukaan.",
+    "Päivän ehdotus voi muuttua, jos ehdot täyttävien kirjojen joukko muuttuu."
+  ],
+  "fr-CA": [
+    "Le scanner nécessite l’autorisation d’utiliser la caméra.",
+    "Activez cette option dans Book Picker sur chaque appareil concerné. La synchronisation nécessite un accès à iCloud et une connexion réseau. Elle peut être différée.",
+    "Sans achat, vous pouvez toujours consulter et exporter vos livres en lecture seule après l’essai.",
+    "Limitez le tirage aux livres non lus et affinez-le par genre ou étiquette. Dans la bibliothèque, filtrez vos livres par auteur, genre ou étiquette.",
+    "La suggestion du jour peut changer si la liste des livres admissibles change."
+  ],
+  "fr-FR": [
+    "Le scanner nécessite l’autorisation d’utiliser la caméra.",
+    "Activez cette option dans Book Picker sur chaque appareil concerné. La synchronisation nécessite un accès à iCloud et une connexion réseau. Elle peut être différée.",
+    "Sans achat, vous pouvez toujours consulter et exporter vos livres en lecture seule après l’essai.",
+    "Limitez le tirage aux livres non lus et affinez-le par genre ou étiquette. Dans la bibliothèque, filtrez vos livres par auteur, genre ou étiquette.",
+    "La suggestion du jour peut changer si la liste des livres admissibles change."
+  ],
+  "gu-IN": [
+    "સ્કૅન કરવા માટે કૅમેરા વાપરવાની મંજૂરી આપો.",
+    "દરેક ડિવાઇસ પર Book Pickerમાં આ વિકલ્પ ચાલુ કરો. સિંક કરવા માટે iCloudનો ઍક્સેસ અને નેટવર્ક કનેક્શન જરૂરી છે. ફેરફારો દેખાવામાં સમય લાગી શકે છે.",
+    "ટ્રાયલ પછી પણ ખરીદી કર્યા વિના તમે ફક્ત વાંચવાના મોડમાં પુસ્તકો જોઈ અને નિકાસ કરી શકો છો.",
+    "માત્ર ન વાંચેલાં પુસ્તકોમાંથી રેન્ડમ પસંદગી કરો અને પ્રકાર કે ટૅગ પ્રમાણે ફિલ્ટર કરો. લાઇબ્રેરીમાં લેખક, પ્રકાર કે ટૅગ પ્રમાણે ફિલ્ટર કરો.",
+    "પાત્ર પુસ્તકોની યાદી બદલાય તો આજનું સૂચન બદલાઈ શકે છે."
+  ],
+  "he": [
+    "לסריקה נדרשת הרשאת גישה למצלמה.",
+    "יש להפעיל את האפשרות ב־Book Picker בכל מכשיר. הסנכרון דורש גישה ל־iCloud וחיבור לרשת. ייתכן שהשינויים יופיעו באיחור.",
+    "בתום תקופת הניסיון אפשר להמשיך לצפות בספרים ולייצא אותם במצב קריאה בלבד, גם ללא רכישה.",
+    "אפשר להגביל את ההגרלה לספרים שטרם נקראו ולסנן לפי סוגה או תגית. בספרייה אפשר לסנן לפי מחבר, סוגה או תגית.",
+    "המלצת היום עשויה להשתנות אם רשימת הספרים המתאימים משתנה."
+  ],
+  "hi": [
+    "स्कैन करने के लिए कैमरे के इस्तेमाल की अनुमति दें।",
+    "हर डिवाइस पर Book Picker में यह विकल्प चालू करें। सिंक करने के लिए iCloud का ऐक्सेस और नेटवर्क कनेक्शन ज़रूरी है। बदलाव दिखने में समय लग सकता है।",
+    "ट्रायल के बाद भी आप बिना खरीदे अपनी किताबें केवल पढ़ने के मोड में देख और एक्सपोर्ट कर सकते हैं।",
+    "केवल बिना पढ़ी किताबों में से चुनें और विधा या टैग के आधार पर फ़िल्टर करें। लाइब्रेरी में लेखक, विधा या टैग के आधार पर फ़िल्टर करें।",
+    "योग्य किताबों की सूची बदलने पर आज का सुझाव बदल सकता है।"
+  ],
+  "hr": [
+    "Za skeniranje dopustite pristup kameri.",
+    "Uključite tu opciju u aplikaciji Book Picker na svakom uređaju. Za sinkronizaciju su potrebni pristup iCloudu i mrežna veza. Promjene se mogu prikazati s odgodom.",
+    "Nakon probnog razdoblja možete i bez kupnje pregledavati i izvoziti knjige u načinu rada samo za čitanje.",
+    "Ograničite izvlačenje na nepročitane knjige i filtrirajte prema žanru ili oznaci. U knjižnici filtrirajte prema autoru, žanru ili oznaci.",
+    "Prijedlog dana može se promijeniti ako se promijeni popis odgovarajućih knjiga."
+  ],
+  "hu": [
+    "A beolvasáshoz engedélyezze a kamera használatát.",
+    "Kapcsolja be ezt a lehetőséget minden eszközön a Book Pickerben. A szinkronizáláshoz iCloud-hozzáférés és hálózati kapcsolat szükséges. A változások késve jelenhetnek meg.",
+    "A próbaidőszak után vásárlás nélkül is megtekintheti és exportálhatja könyveit írásvédett módban.",
+    "Korlátozza a sorsolást az olvasatlan könyvekre, és szűrjön műfaj vagy címke szerint. A könyvtárban szerző, műfaj vagy címke szerint szűrhet.",
+    "A napi ajánlat változhat, ha módosul a feltételeknek megfelelő könyvek köre."
+  ],
+  "id": [
+    "Pemindaian memerlukan izin akses kamera.",
+    "Aktifkan opsi ini di Book Picker pada setiap perangkat. Sinkronisasi memerlukan akses ke iCloud dan koneksi jaringan. Perubahan mungkin baru terlihat setelah beberapa saat.",
+    "Setelah masa uji coba, Anda tetap dapat melihat dan mengekspor buku dalam mode hanya baca tanpa membeli app.",
+    "Batasi undian pada buku yang belum dibaca dan saring menurut genre atau tag. Di perpustakaan, saring menurut penulis, genre, atau tag.",
+    "Saran hari ini dapat berubah jika daftar buku yang memenuhi syarat berubah."
+  ],
+  "it": [
+    "Per la scansione devi consentire l’accesso alla fotocamera.",
+    "Attiva questa opzione in Book Picker su ogni dispositivo. La sincronizzazione richiede l’accesso a iCloud e una connessione di rete. Le modifiche potrebbero apparire in ritardo.",
+    "Dopo la prova, anche senza acquistare l’app, puoi consultare ed esportare i libri in modalità di sola lettura.",
+    "Limita l’estrazione ai libri non letti e filtra per genere o etichetta. Nella biblioteca filtra per autore, genere o etichetta.",
+    "Il suggerimento del giorno può cambiare se cambia l’insieme dei libri idonei."
+  ],
+  "ja": [
+    "スキャンにはカメラへのアクセス許可が必要です。",
+    "各デバイスのBook Pickerでこの設定をオンにしてください。同期にはiCloudへのアクセスとネットワーク接続が必要です。変更の反映に時間がかかることがあります。",
+    "トライアル終了後も、購入せずに読み取り専用モードで本の情報を閲覧、書き出しできます。",
+    "抽選を未読の本に限定し、ジャンルやタグで絞り込めます。ライブラリでは著者、ジャンル、タグで絞り込めます。",
+    "対象となる本が変わると、今日のおすすめも変わることがあります。"
+  ],
+  "kn-IN": [
+    "ಸ್ಕ್ಯಾನ್ ಮಾಡಲು ಕ್ಯಾಮರಾ ಬಳಸಲು ಅನುಮತಿ ನೀಡಿ.",
+    "ಪ್ರತಿ ಸಾಧನದಲ್ಲೂ Book Picker ನಲ್ಲಿ ಈ ಆಯ್ಕೆಯನ್ನು ಆನ್ ಮಾಡಿ. ಸಿಂಕ್ ಮಾಡಲು iCloud ಪ್ರವೇಶ ಮತ್ತು ನೆಟ್‌ವರ್ಕ್ ಸಂಪರ್ಕ ಅಗತ್ಯ. ಬದಲಾವಣೆಗಳು ಕಾಣಿಸಲು ಸಮಯ ಹಿಡಿಯಬಹುದು.",
+    "ಪ್ರಾಯೋಗಿಕ ಅವಧಿ ಮುಗಿದ ನಂತರವೂ ಖರೀದಿಸದೆ ಓದಲು ಮಾತ್ರ ಇರುವ ಮೋಡ್‌ನಲ್ಲಿ ಪುಸ್ತಕಗಳನ್ನು ನೋಡಬಹುದು ಮತ್ತು ರಫ್ತು ಮಾಡಬಹುದು.",
+    "ಓದದ ಪುಸ್ತಕಗಳಿಂದ ಮಾತ್ರ ಯಾದೃಚ್ಛಿಕವಾಗಿ ಆಯ್ಕೆ ಮಾಡಿ ಮತ್ತು ಪ್ರಕಾರ ಅಥವಾ ಟ್ಯಾಗ್ ಆಧರಿಸಿ ಫಿಲ್ಟರ್ ಮಾಡಿ. ಗ್ರಂಥಾಲಯದಲ್ಲಿ ಲೇಖಕ, ಪ್ರಕಾರ ಅಥವಾ ಟ್ಯಾಗ್ ಆಧರಿಸಿ ಫಿಲ್ಟರ್ ಮಾಡಿ.",
+    "ಅರ್ಹ ಪುಸ್ತಕಗಳ ಪಟ್ಟಿ ಬದಲಾದರೆ ಇಂದಿನ ಸಲಹೆಯೂ ಬದಲಾಗಬಹುದು."
+  ],
+  "ko": [
+    "스캔하려면 카메라 접근을 허용해야 합니다.",
+    "각 기기의 Book Picker에서 이 옵션을 켜세요. 동기화하려면 iCloud 접근 권한과 네트워크 연결이 필요합니다. 변경 사항이 늦게 반영될 수 있습니다.",
+    "체험 기간이 끝나도 구매하지 않고 읽기 전용 모드에서 책 정보를 확인하고 내보낼 수 있습니다.",
+    "읽지 않은 책만 추첨하고 장르나 태그로 범위를 좁히세요. 보관함에서는 저자, 장르 또는 태그로 필터링할 수 있습니다.",
+    "조건에 맞는 책이 달라지면 오늘의 추천도 바뀔 수 있습니다."
+  ],
+  "ml-IN": [
+    "സ്കാൻ ചെയ്യാൻ ക്യാമറ ഉപയോഗിക്കാൻ അനുമതി നൽകുക.",
+    "ഓരോ ഉപകരണത്തിലും Book Picker തുറന്ന് ഈ ഓപ്ഷൻ ഓണാക്കുക. സമന്വയത്തിന് iCloud ആക്‌സസും നെറ്റ്‌വർക്ക് കണക്ഷനും ആവശ്യമാണ്. മാറ്റങ്ങൾ കാണാൻ സമയമെടുത്തേക്കാം.",
+    "പരീക്ഷണ കാലയളവിന് ശേഷവും വാങ്ങാതെ തന്നെ വായിക്കാൻ മാത്രമുള്ള മോഡിൽ പുസ്തകങ്ങൾ കാണാനും എക്‌സ്‌പോർട്ട് ചെയ്യാനും കഴിയും.",
+    "വായിക്കാത്ത പുസ്തകങ്ങളിൽ നിന്ന് മാത്രം നറുക്കെടുത്ത് വിഭാഗമോ ടാഗോ അനുസരിച്ച് ഫിൽട്ടർ ചെയ്യുക. ലൈബ്രറിയിൽ രചയിതാവ്, വിഭാഗം അല്ലെങ്കിൽ ടാഗ് അനുസരിച്ച് ഫിൽട്ടർ ചെയ്യാം.",
+    "യോഗ്യമായ പുസ്തകങ്ങളുടെ പട്ടിക മാറിയാൽ ഇന്നത്തെ നിർദ്ദേശവും മാറാം."
+  ],
+  "mr-IN": [
+    "स्कॅन करण्यासाठी कॅमेरा वापरण्याची परवानगी द्या.",
+    "प्रत्येक डिव्हाइसवर Book Picker मध्ये हा पर्याय सुरू करा. सिंक करण्यासाठी iCloud चा ॲक्सेस आणि नेटवर्क कनेक्शन आवश्यक आहे. बदल दिसायला वेळ लागू शकतो.",
+    "चाचणी कालावधीनंतरही खरेदी न करता तुम्ही केवळ वाचन मोडमध्ये पुस्तके पाहू आणि निर्यात करू शकता.",
+    "फक्त न वाचलेल्या पुस्तकांमधून सोडत काढा आणि प्रकार किंवा टॅगनुसार फिल्टर करा. लायब्ररीत लेखक, प्रकार किंवा टॅगनुसार फिल्टर करा.",
+    "पात्र पुस्तकांची यादी बदलल्यास आजची शिफारस बदलू शकते."
+  ],
+  "ms": [
+    "Pengimbasan memerlukan kebenaran untuk mengakses kamera.",
+    "Hidupkan pilihan ini dalam Book Picker pada setiap peranti. Penyelarasan memerlukan akses kepada iCloud dan sambungan rangkaian. Perubahan mungkin lambat dipaparkan.",
+    "Selepas tempoh percubaan, anda masih boleh melihat dan mengeksport buku dalam mod baca sahaja tanpa membuat pembelian.",
+    "Hadkan cabutan kepada buku yang belum dibaca dan tapis mengikut genre atau tag. Dalam pustaka, tapis mengikut pengarang, genre atau tag.",
+    "Cadangan hari ini boleh berubah jika senarai buku yang layak berubah."
+  ],
+  "nl-NL": [
+    "Voor het scannen is toegang tot de camera nodig.",
+    "Schakel deze optie in Book Picker op elk apparaat in. Voor synchronisatie zijn toegang tot iCloud en een netwerkverbinding nodig. Wijzigingen zijn soms pas later zichtbaar.",
+    "Ook zonder aankoop kun je na de proefperiode je boeken nog bekijken en exporteren in de alleen-lezenmodus.",
+    "Beperk de trekking tot ongelezen boeken en filter op genre of tag. In de bibliotheek kun je op auteur, genre of tag filteren.",
+    "De dagsuggestie kan veranderen als er andere boeken in aanmerking komen."
+  ],
+  "no": [
+    "Skanning krever tilgang til kameraet.",
+    "Slå på dette valget i Book Picker på hver enhet. Synkronisering krever tilgang til iCloud og en nettverksforbindelse. Det kan ta litt tid før endringene vises.",
+    "Etter prøveperioden kan du fortsatt se og eksportere bøkene i skrivebeskyttet modus uten å kjøpe appen.",
+    "Begrens trekningen til uleste bøker og filtrer etter sjanger eller merkelapp. I biblioteket kan du filtrere etter forfatter, sjanger eller merkelapp.",
+    "Dagens forslag kan endre seg hvis utvalget av aktuelle bøker endres."
+  ],
+  "or-IN": [
+    "ସ୍କାନ୍ କରିବାକୁ କ୍ୟାମେରା ବ୍ୟବହାର ପାଇଁ ଅନୁମତି ଦିଅନ୍ତୁ।",
+    "ପ୍ରତ୍ୟେକ ଡିଭାଇସ୍‌ରେ Book Picker ରେ ଏହି ବିକଳ୍ପ ଚାଲୁ କରନ୍ତୁ। ସିଙ୍କ୍ ପାଇଁ iCloud ଆକ୍ସେସ୍ ଏବଂ ନେଟୱର୍କ ସଂଯୋଗ ଆବଶ୍ୟକ। ପରିବର୍ତ୍ତନ ଦେଖାଯିବାକୁ ସମୟ ଲାଗିପାରେ।",
+    "ପରୀକ୍ଷଣ ଅବଧି ଶେଷ ହେଲେ ମଧ୍ୟ କିଣିବା ବିନା କେବଳ ପଠନ ମୋଡ୍‌ରେ ବହି ଦେଖି ଓ ରପ୍ତାନି କରିପାରିବେ।",
+    "କେବଳ ପଢ଼ା ହୋଇନଥିବା ବହିରୁ ଯାଦୃଚ୍ଛିକ ଚୟନ କରନ୍ତୁ ଏବଂ ପ୍ରକାର କିମ୍ବା ଟ୍ୟାଗ୍ ଅନୁସାରେ ଫିଲ୍ଟର୍ କରନ୍ତୁ। ଲାଇବ୍ରେରୀରେ ଲେଖକ, ପ୍ରକାର କିମ୍ବା ଟ୍ୟାଗ୍ ଅନୁସାରେ ଫିଲ୍ଟର୍ କରନ୍ତୁ।",
+    "ଯୋଗ୍ୟ ବହିର ତାଲିକା ବଦଳିଲେ ଆଜିର ପରାମର୍ଶ ବଦଳିପାରେ।"
+  ],
+  "pa-IN": [
+    "ਸਕੈਨ ਕਰਨ ਲਈ ਕੈਮਰਾ ਵਰਤਣ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ।",
+    "ਹਰੇਕ ਡਿਵਾਈਸ ਉੱਤੇ Book Picker ਵਿੱਚ ਇਹ ਚੋਣ ਚਾਲੂ ਕਰੋ। ਸਿੰਕ ਕਰਨ ਲਈ iCloud ਤੱਕ ਪਹੁੰਚ ਅਤੇ ਨੈੱਟਵਰਕ ਕਨੈਕਸ਼ਨ ਜ਼ਰੂਰੀ ਹਨ। ਤਬਦੀਲੀਆਂ ਦਿਖਾਈ ਦੇਣ ਵਿੱਚ ਸਮਾਂ ਲੱਗ ਸਕਦਾ ਹੈ।",
+    "ਟ੍ਰਾਇਲ ਤੋਂ ਬਾਅਦ ਵੀ ਖਰੀਦੇ ਬਿਨਾਂ ਤੁਸੀਂ ਸਿਰਫ਼ ਪੜ੍ਹਨ ਵਾਲੇ ਮੋਡ ਵਿੱਚ ਕਿਤਾਬਾਂ ਦੇਖ ਅਤੇ ਐਕਸਪੋਰਟ ਕਰ ਸਕਦੇ ਹੋ।",
+    "ਸਿਰਫ਼ ਅਣਪੜ੍ਹੀਆਂ ਕਿਤਾਬਾਂ ਵਿੱਚੋਂ ਡਰਾਅ ਕੱਢੋ ਅਤੇ ਵਿਧਾ ਜਾਂ ਟੈਗ ਮੁਤਾਬਕ ਫਿਲਟਰ ਕਰੋ। ਲਾਇਬ੍ਰੇਰੀ ਵਿੱਚ ਲੇਖਕ, ਵਿਧਾ ਜਾਂ ਟੈਗ ਮੁਤਾਬਕ ਫਿਲਟਰ ਕਰੋ।",
+    "ਯੋਗ ਕਿਤਾਬਾਂ ਦੀ ਸੂਚੀ ਬਦਲਣ ਨਾਲ ਅੱਜ ਦਾ ਸੁਝਾਅ ਬਦਲ ਸਕਦਾ ਹੈ।"
+  ],
+  "pl": [
+    "Skanowanie wymaga dostępu do aparatu.",
+    "Włącz tę opcję w Book Picker na każdym urządzeniu. Synchronizacja wymaga dostępu do iCloud i połączenia z siecią. Zmiany mogą pojawić się z opóźnieniem.",
+    "Po okresie próbnym nadal możesz bez zakupu przeglądać i eksportować książki w trybie tylko do odczytu.",
+    "Ogranicz losowanie do nieprzeczytanych książek i filtruj według gatunku lub tagu. W bibliotece filtruj według autora, gatunku lub tagu.",
+    "Propozycja dnia może się zmienić, jeśli zmieni się lista pasujących książek."
+  ],
+  "pt-BR": [
+    "Para escanear, permita o acesso à câmera.",
+    "Ative essa opção no Book Picker em cada dispositivo. A sincronização requer acesso ao iCloud e conexão de rede. As alterações podem demorar a aparecer.",
+    "Após o período de teste, mesmo sem comprar o app, você ainda pode consultar e exportar seus livros no modo somente leitura.",
+    "Limite o sorteio aos livros não lidos e filtre por gênero ou etiqueta. Na biblioteca, filtre por autor, gênero ou etiqueta.",
+    "A sugestão do dia pode mudar se a lista de livros elegíveis mudar."
+  ],
+  "pt-PT": [
+    "Para digitalizar, permita o acesso à câmara.",
+    "Ative esta opção no Book Picker em cada dispositivo. A sincronização requer acesso a iCloud e uma ligação à rede. As alterações podem demorar a aparecer.",
+    "Após o período experimental, mesmo sem comprar a aplicação, pode consultar e exportar os livros em modo de leitura.",
+    "Limite o sorteio aos livros por ler e filtre por género ou etiqueta. Na biblioteca, filtre por autor, género ou etiqueta.",
+    "A sugestão do dia pode mudar se a lista de livros elegíveis mudar."
+  ],
+  "ro": [
+    "Scanarea necesită acces la cameră.",
+    "Activează opțiunea în Book Picker pe fiecare dispozitiv. Sincronizarea necesită acces la iCloud și o conexiune la rețea. Modificările pot apărea cu întârziere.",
+    "După perioada de probă poți în continuare să consulți și să exporți cărțile în modul doar pentru citire, fără achiziție.",
+    "Limitează tragerea la sorți la cărțile necitite și filtrează după gen sau etichetă. În bibliotecă, filtrează după autor, gen sau etichetă.",
+    "Sugestia zilei se poate schimba dacă se modifică lista cărților eligibile."
+  ],
+  "ru": [
+    "Для сканирования разрешите доступ к камере.",
+    "Включите эту функцию в Book Picker на каждом устройстве. Для синхронизации нужны доступ к iCloud и подключение к сети. Изменения могут появиться с задержкой.",
+    "После пробного периода без покупки по-прежнему можно просматривать и экспортировать книги в режиме «Только чтение».",
+    "Ограничьте случайный выбор непрочитанными книгами и отфильтруйте их по жанру или метке. В библиотеке доступны фильтры по автору, жанру и метке.",
+    "Рекомендация дня может измениться, если изменится список подходящих книг."
+  ],
+  "sk": [
+    "Skenovanie vyžaduje prístup k fotoaparátu.",
+    "Zapnite túto možnosť v aplikácii Book Picker na každom zariadení. Synchronizácia vyžaduje prístup k iCloudu a sieťové pripojenie. Zmeny sa môžu prejaviť s oneskorením.",
+    "Po skúšobnej dobe si môžete knihy aj bez nákupu prezerať a exportovať v režime iba na čítanie.",
+    "Žrebujte iba z neprečítaných kníh a filtrujte podľa žánru alebo štítku. V knižnici filtrujte podľa autora, žánru alebo štítku.",
+    "Ak sa zmení výber vhodných kníh, môže sa zmeniť aj tip na dnes."
+  ],
+  "sl-SI": [
+    "Za skeniranje dovolite dostop do kamere.",
+    "V vsaki napravi vklopite to možnost v aplikaciji Book Picker. Sinhronizacija zahteva dostop do storitve iCloud in omrežno povezavo. Spremembe se lahko prikažejo z zamikom.",
+    "Po preizkusnem obdobju lahko knjige tudi brez nakupa pregledujete in izvozite v načinu samo za branje.",
+    "Žreb omejite na neprebrane knjige in filtrirajte po zvrsti ali oznaki. V knjižnici filtrirajte po avtorju, zvrsti ali oznaki.",
+    "Dnevni predlog se lahko spremeni, če se spremeni nabor ustreznih knjig."
+  ],
+  "sv": [
+    "Skanning kräver åtkomst till kameran.",
+    "Aktivera alternativet i Book Picker på varje enhet. Synkronisering kräver åtkomst till iCloud och en nätverksanslutning. Det kan dröja innan ändringar visas.",
+    "Efter provperioden kan du fortfarande visa och exportera dina böcker i skrivskyddat läge utan att köpa appen.",
+    "Begränsa lottningen till olästa böcker och filtrera efter genre eller tagg. I biblioteket kan du filtrera efter författare, genre eller tagg.",
+    "Dagens förslag kan ändras om urvalet av möjliga böcker ändras."
+  ],
+  "ta-IN": [
+    "ஸ்கேன் செய்ய கேமராவைப் பயன்படுத்த அனுமதி வழங்கவும்.",
+    "ஒவ்வொரு சாதனத்திலும் Book Picker இல் இந்த விருப்பத்தை இயக்கவும். ஒத்திசைக்க iCloud அணுகலும் நெட்வொர்க் இணைப்பும் தேவை. மாற்றங்கள் தெரியச் சிறிது நேரம் ஆகலாம்.",
+    "சோதனைக் காலத்துக்குப் பிறகும் வாங்காமல், வாசிக்க மட்டும் அனுமதிக்கும் முறையில் புத்தகங்களைப் பார்க்கவும் ஏற்றுமதி செய்யவும் முடியும்.",
+    "படிக்காத புத்தகங்களில் மட்டும் குலுக்கல் நடத்தி, வகை அல்லது குறிச்சொல் மூலம் வடிகட்டவும். நூலகத்தில் ஆசிரியர், வகை அல்லது குறிச்சொல் மூலம் வடிகட்டலாம்.",
+    "தகுதியுள்ள புத்தகங்களின் பட்டியல் மாறினால் இன்றைய பரிந்துரையும் மாறலாம்."
+  ],
+  "te-IN": [
+    "స్కాన్ చేయడానికి కెమెరా వాడేందుకు అనుమతి ఇవ్వండి.",
+    "ప్రతి పరికరంలో Book Pickerలో ఈ ఎంపికను ఆన్ చేయండి. సింక్ చేయడానికి iCloud యాక్సెస్, నెట్‌వర్క్ కనెక్షన్ అవసరం. మార్పులు కనిపించడానికి సమయం పట్టవచ్చు.",
+    "ట్రయల్ తర్వాత కూడా కొనుగోలు చేయకుండానే చదవడానికి మాత్రమే అనుమతించే మోడ్‌లో పుస్తకాలను చూడవచ్చు, ఎగుమతి చేయవచ్చు.",
+    "చదవని పుస్తకాల నుంచే యాదృచ్ఛికంగా ఎంచుకుని, రకం లేదా ట్యాగ్ ఆధారంగా ఫిల్టర్ చేయండి. లైబ్రరీలో రచయిత, రకం లేదా ట్యాగ్ ఆధారంగా ఫిల్టర్ చేయండి.",
+    "అర్హమైన పుస్తకాల జాబితా మారితే నేటి సూచన మారవచ్చు."
+  ],
+  "th": [
+    "ต้องอนุญาตให้เข้าถึงกล้องเพื่อสแกน",
+    "เปิดตัวเลือกนี้ใน Book Picker บนอุปกรณ์แต่ละเครื่อง การเชื่อมข้อมูลต้องใช้สิทธิ์เข้าถึง iCloud และการเชื่อมต่อเครือข่าย การเปลี่ยนแปลงอาจปรากฏล่าช้า",
+    "เมื่อสิ้นสุดช่วงทดลองใช้ คุณยังดูและส่งออกหนังสือในโหมดอ่านอย่างเดียวได้โดยไม่ต้องซื้อ",
+    "จำกัดการสุ่มเฉพาะหนังสือที่ยังไม่ได้อ่านและกรองตามประเภทหรือแท็ก ในคลังหนังสือ คุณกรองตามผู้เขียน ประเภท หรือแท็กได้",
+    "คำแนะนำประจำวันอาจเปลี่ยนเมื่อรายการหนังสือที่เข้าเกณฑ์เปลี่ยนไป"
+  ],
+  "tr": [
+    "Tarama için kameraya erişim izni gerekir.",
+    "Her aygıtta Book Picker içinden bu seçeneği açın. Eşzamanlama için iCloud erişimi ve ağ bağlantısı gerekir. Değişiklikler gecikmeli görünebilir.",
+    "Deneme süresi bitince satın alma yapmadan da kitaplarınızı salt okunur modda görüntüleyebilir ve dışa aktarabilirsiniz.",
+    "Kurayı okunmamış kitaplarla sınırlayın ve türe veya etikete göre filtreleyin. Kitaplıkta yazara, türe veya etikete göre filtreleyin.",
+    "Koşullara uyan kitaplar değişirse günün önerisi de değişebilir."
+  ],
+  "uk": [
+    "Для сканування дозвольте доступ до камери.",
+    "Увімкніть цю функцію в Book Picker на кожному пристрої. Для синхронізації потрібні доступ до iCloud і підключення до мережі. Зміни можуть з’явитися із затримкою.",
+    "Після пробного періоду ви й без покупки зможете переглядати й експортувати книги в режимі «Лише читання».",
+    "Обмежте випадковий вибір непрочитаними книжками й відфільтруйте їх за жанром або міткою. У бібліотеці доступні фільтри за автором, жанром і міткою.",
+    "Рекомендація дня може змінитися, якщо зміниться перелік відповідних книжок."
+  ],
+  "ur-PK": [
+    "اسکین کرنے کے لیے کیمرے کے استعمال کی اجازت دیں۔",
+    "ہر ڈیوائس پر Book Picker میں یہ اختیار فعال کریں۔ مطابقت پذیری کے لیے iCloud تک رسائی اور نیٹ ورک کنکشن ضروری ہیں۔ تبدیلیاں ظاہر ہونے میں وقت لگ سکتا ہے۔",
+    "آزمائش کے بعد بھی خریداری کیے بغیر آپ صرف پڑھنے کے موڈ میں کتابیں دیکھ اور برآمد کر سکتے ہیں۔",
+    "قرعہ اندازی کو ان پڑھی کتابوں تک محدود کریں اور صنف یا ٹیگ کے لحاظ سے فلٹر کریں۔ لائبریری میں مصنف، صنف یا ٹیگ کے لحاظ سے فلٹر کریں۔",
+    "اہل کتابوں کی فہرست بدلنے سے آج کی تجویز بدل سکتی ہے۔"
+  ],
+  "vi": [
+    "Bạn cần cho phép truy cập camera để quét.",
+    "Bật tùy chọn này trong Book Picker trên từng thiết bị. Việc đồng bộ hóa cần quyền truy cập iCloud và kết nối mạng. Các thay đổi có thể xuất hiện chậm.",
+    "Sau thời gian dùng thử, bạn vẫn có thể xem và xuất sách ở chế độ chỉ đọc mà không cần mua ứng dụng.",
+    "Giới hạn lượt chọn ngẫu nhiên ở sách chưa đọc và lọc theo thể loại hoặc thẻ. Trong thư viện, lọc theo tác giả, thể loại hoặc thẻ.",
+    "Gợi ý trong ngày có thể thay đổi nếu danh sách sách phù hợp thay đổi."
+  ],
+  "zh-Hans": [
+    "扫描前需允许访问相机。",
+    "请在每台设备的 Book Picker 中开启此选项。同步需要能够访问 iCloud 并连接网络。更改可能稍后才会显示。",
+    "试用结束后，即使不购买，你仍可在只读模式下查看和导出图书信息。",
+    "只从未读的书中抽选，并按类型或标签缩小范围。在书库中，可以按作者、类型或标签筛选。",
+    ""
+  ],
+  "zh-Hant": [
+    "掃描前須允許取用相機。",
+    "請在每部裝置的 Book Picker 中開啟此選項。同步需要能取用 iCloud 並連上網路。變更可能稍後才會顯示。",
+    "試用結束後，即使不購買，你仍可在唯讀模式下檢視和匯出書籍資訊。",
+    "只從未讀的書中抽選，並按類型或標籤縮小範圍。在書庫中，可以按作者、類型或標籤篩選。",
+    ""
+  ]
+}
